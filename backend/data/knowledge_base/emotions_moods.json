@@ -1,0 +1,100 @@
+[
+  {
+    "id": "emo_melancholy_01",
+    "category": "emotions_moods",
+    "title": "Melancholy & Quiet Grief",
+    "tags": ["sad", "melancholy", "grief", "loss", "lonely", "heartbreak", "bittersweet"],
+    "content": "Valence: Low (0.15-0.30). Arousal: Low (0.20-0.38). Modes: Natural minor (Aeolian), Dorian for bittersweet warmth. Tempo: 56-76 BPM. Instruments: Felt piano, solo cello, muted violin, soft ambient pad, subtle room reverb. Harmony: Minor 9th chords, suspended 2nd/4th resolutions, slow descending bass lines. Dynamics: Soft, sparse, intimate phrasing."
+  },
+  {
+    "id": "emo_awe_wonder_01",
+    "category": "emotions_moods",
+    "title": "Awe, Cosmic Scale & Wonder",
+    "tags": ["awe", "wonder", "cosmic", "space", "majestic", "vast", "transcendent"],
+    "content": "Valence: Moderate-High (0.55-0.80). Arousal: Low-Medium to High (0.35-0.75). Modes: Lydian (raised 4th creates dreamlike wonder), Mixolydian. Tempo: 60-88 BPM. Instruments: Wide analog synth pads, French horns, harp arpeggios, glass harmonica, choir ahhs, distant chimes. Harmony: Open fifths, major 7th swells, slow pedal points. Dynamics: Gradual cinematic crescendos."
+  },
+  {
+    "id": "emo_suspense_tension_01",
+    "category": "emotions_moods",
+    "title": "Suspense & Rising Tension",
+    "tags": ["suspense", "tension", "thriller", "mystery", "nervous", "danger", "anticipation"],
+    "content": "Valence: Low (0.15-0.35). Arousal: Medium-High (0.60-0.82). Modes: Phrygian, Harmonic minor, diminished/tritone intervals. Tempo: 72-104 BPM or ticking 110-128 BPM ostinato. Instruments: Tremolo strings, sub-bass pulse, muted braams, ticking percussion, prepared piano, low woodwinds. Harmony: Unresolved pedal drones, minor 2nd clusters, chromatic climbs."
+  },
+  {
+    "id": "emo_triumph_heroic_01",
+    "category": "emotions_moods",
+    "title": "Triumph, Courage & Victory",
+    "tags": ["triumph", "heroic", "epic", "victory", "inspirational", "powerful", "proud"],
+    "content": "Valence: High (0.78-0.95). Arousal: High (0.75-0.95). Modes: Major (Ionian), Mixolydian. Tempo: 96-132 BPM. Instruments: Full brass section, sweeping legato strings, taiko/cinematic timpani, snare builds, soaring choir. Harmony: Heroic bVI-bVII-I cadences, strong tonic brass fanfares, rising fourths and fifths."
+  },
+  {
+    "id": "emo_nostalgia_01",
+    "category": "emotions_moods",
+    "title": "Nostalgia & Warm Memories",
+    "tags": ["nostalgic", "memories", "childhood", "warm", "vintage", "bittersweet", "summer"],
+    "content": "Valence: Moderate (0.50-0.72). Arousal: Low-Medium (0.28-0.48). Modes: Major 7th / Lydian-tinged major, soft relative minor transitions. Tempo: 70-92 BPM. Instruments: Warm upright piano, tape-saturated electric piano, acoustic guitar fingerpicking, subtle vinyl crackle, solo oboe or muted flugelhorn. Harmony: I-IVmaj7-vi-V9 progressions with gentle vibrato."
+  },
+  {
+    "id": "emo_serene_calm_01",
+    "category": "emotions_moods",
+    "title": "Serene, Peaceful & Restorative",
+    "tags": ["calm", "peaceful", "serene", "relaxing", "meditative", "tranquil", "healing"],
+    "content": "Valence: High-Calm (0.65-0.85). Arousal: Very Low (0.10-0.28). Modes: Pentatonic major, Ionian, gentle Dorian. Tempo: 50-72 BPM or beatless ambient. Instruments: Warm sine/analog pads, kalimba, nylon-string guitar, bamboo flute, soft Rhodes, subtle nature textures. Harmony: Static warm drones, gentle maj9 intervals, zero harsh transients."
+  },
+  {
+    "id": "emo_horror_eerie_01",
+    "category": "emotions_moods",
+    "title": "Dread, Eerie & Psychological Horror",
+    "tags": ["horror", "eerie", "creepy", "haunted", "dread", "ghost", "unsettling", "dark"],
+    "content": "Valence: Very Low (0.05-0.20). Arousal: Medium-High (0.55-0.85). Modes: Locrian, atonal clusters, microtonal bends. Tempo: 48-78 BPM or irregular free time. Instruments: Bowed metal, sul ponticello strings, detuned music box, reversed piano tails, low contrabassoon, eerie breathy textures. Harmony: Dissonant minor 2nds, tritones, sudden silence before swells."
+  },
+  {
+    "id": "emo_euphoria_joy_01",
+    "category": "emotions_moods",
+    "title": "Joyful, Euphoric & Uplifting",
+    "tags": ["happy", "joy", "euphoric", "uplifting", "celebration", "energetic", "optimistic"],
+    "content": "Valence: Very High (0.82-0.98). Arousal: High (0.72-0.92). Modes: Major, Pentatonic major. Tempo: 112-128 BPM. Instruments: Bright piano chords, crisp handclaps, plucky synths, punchy bassline, brass stabs, shimmering shakers. Harmony: Uplifting I-V-vi-IV or IV-V-iii-vi progressions with crisp syncopated rhythms."
+  },
+  {
+    "id": "emo_rage_adrenaline_01",
+    "category": "emotions_moods",
+    "title": "Fierce, Angry & High-Adrenaline",
+    "tags": ["angry", "rage", "adrenaline", "intense", "aggressive", "battle", "fury"],
+    "content": "Valence: Low (0.12-0.30). Arousal: Very High (0.85-0.98). Modes: Phrygian dominant, minor pentatonic, drop-tuned riffs. Tempo: 128-172 BPM. Instruments: Distorted electric guitar, heavy sub-bass, punchy industrial drums, brass stabs, aggressive hybrid synth leads. Harmony: Power chords, chromatic chugs, sharp downbeat accents."
+  },
+  {
+    "id": "emo_romantic_tender_01",
+    "category": "emotions_moods",
+    "title": "Romantic, Intimate & Tender",
+    "tags": ["romantic", "love", "tender", "intimate", "affection", "gentle", "dreamy"],
+    "content": "Valence: High (0.72-0.90). Arousal: Low-Medium (0.28-0.52). Modes: Major, Ionian with tasteful minor iv borrowings. Tempo: 64-86 BPM (or 3/4 waltz at 90-108 BPM). Instruments: Expressive solo piano, lush warm string quartet, nylon acoustic guitar, soft breathy saxophone. Harmony: Lush maj7, add9, and suspended voicings."
+  },
+  {
+    "id": "emo_anxiety_panic_01",
+    "category": "emotions_moods",
+    "title": "Anxiety, Urgency & Mental Overload",
+    "tags": ["anxious", "anxiety", "panic", "urgent", "stressed", "racing", "claustrophobic"],
+    "content": "Valence: Low (0.15-0.32). Arousal: Very High (0.78-0.94). Modes: Diminished, minor with chromatic passing tones. Tempo: 118-148 BPM. Instruments: Rapid marimba/synth arpeggios, tight hi-hats, heartbeat kick drum, staccato cello, high ringing synth drone. Harmony: Repeating off-beat polyrhythms (5/4 or 7/8 feel), rising tension."
+  },
+  {
+    "id": "emo_hopeful_dawn_01",
+    "category": "emotions_moods",
+    "title": "Hopeful, Quiet Optimism & Renewal",
+    "tags": ["hopeful", "hope", "optimism", "renewal", "morning", "sunrise", "growth"],
+    "content": "Valence: High (0.68-0.85). Arousal: Medium (0.42-0.65). Modes: Major transitioning from relative minor, Lydian accents. Tempo: 82-108 BPM. Instruments: Bright acoustic guitar, gentle piano arpeggios, warm rising strings, soft shaker and kick pulse, glockenspiel highlights. Harmony: Moving from vi minor to bright IV and I resolutions."
+  },
+  {
+    "id": "emo_curious_playful_01",
+    "category": "emotions_moods",
+    "title": "Curious, Quirky & Playful",
+    "tags": ["curious", "playful", "quirky", "comedy", "mischievous", "lighthearted", "puzzle"],
+    "content": "Valence: High-Moderate (0.65-0.82). Arousal: Medium (0.48-0.68). Modes: Dorian, Lydian, chromatic pizzicato runs. Tempo: 100-124 BPM. Instruments: Pizzicato strings, marimba, bassoon, xylophone, light brushed drums, ukulele, clavinet. Harmony: Bouncy syncopation, unexpected playful chromatic steps."
+  },
+  {
+    "id": "emo_solitude_isolation_01",
+    "category": "emotions_moods",
+    "title": "Solitude, Isolation & Quiet Reflection",
+    "tags": ["solitude", "alone", "isolation", "quiet", "reflection", "introspective", "deserted"],
+    "content": "Valence: Low-Neutral (0.30-0.48). Arousal: Very Low (0.12-0.30). Modes: Dorian, Aeolian, open quartal voicings. Tempo: 52-70 BPM. Instruments: Distant reverb-soaked piano, bowed vibraphone, subtle wind-like synth pad, sparse acoustic notes. Harmony: Wide empty spacing between bass and melody, lots of silence."
+  }
+]

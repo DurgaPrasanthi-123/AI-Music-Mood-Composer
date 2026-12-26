@@ -1,0 +1,38 @@
+services:
+  - type: web
+    name: ai-music-mood-composer-api
+    env: python
+    rootDir: backend
+    plan: starter
+    buildCommand: pip install --upgrade pip && pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.11
+      - key: APP_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false
+      - key: MONGODB_DB_NAME
+        value: ai_music_composer
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL_PRIMARY
+        value: openai/gpt-oss-120b
+      - key: GROQ_MODEL_FAST
+        value: openai/gpt-oss-20b
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ALLOWED_ORIGINS
+        sync: false
+      - key: AUDIO_PROVIDER
+        value: mock
+      - key: DEMO_MODE_ENABLED
+        value: "true"
+      - key: REPLICATE_API_TOKEN
+        sync: false
+      - key: ELEVENLABS_API_KEY
+        sync: false
+      - key: STABILITY_API_KEY
+        sync: false

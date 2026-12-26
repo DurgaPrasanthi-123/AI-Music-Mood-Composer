@@ -1,0 +1,774 @@
+[
+  {
+    "id": "emo_melancholy_01",
+    "category": "emotions_moods",
+    "title": "Melancholy & Quiet Grief",
+    "tags": [
+      "sad",
+      "melancholy",
+      "grief",
+      "loss",
+      "lonely",
+      "heartbreak",
+      "bittersweet"
+    ],
+    "content": "Valence: Low (0.15-0.30). Arousal: Low (0.20-0.38). Modes: Natural minor (Aeolian), Dorian for bittersweet warmth. Tempo: 56-76 BPM. Instruments: Felt piano, solo cello, muted violin, soft ambient pad, subtle room reverb. Harmony: Minor 9th chords, suspended 2nd/4th resolutions, slow descending bass lines. Dynamics: Soft, sparse, intimate phrasing.",
+    "embed_text": "Melancholy & Quiet Grief. Category: emotions_moods. Tags: sad, melancholy, grief, loss, lonely, heartbreak, bittersweet. Valence: Low (0.15-0.30). Arousal: Low (0.20-0.38). Modes: Natural minor (Aeolian), Dorian for bittersweet warmth. Tempo: 56-76 BPM. Instruments: Felt piano, solo cello, muted violin, soft ambient pad, subtle room reverb. Harmony: Minor 9th chords, suspended 2nd/4th resolutions, slow descending bass lines. Dynamics: Soft, sparse, intimate phrasing."
+  },
+  {
+    "id": "emo_awe_wonder_01",
+    "category": "emotions_moods",
+    "title": "Awe, Cosmic Scale & Wonder",
+    "tags": [
+      "awe",
+      "wonder",
+      "cosmic",
+      "space",
+      "majestic",
+      "vast",
+      "transcendent"
+    ],
+    "content": "Valence: Moderate-High (0.55-0.80). Arousal: Low-Medium to High (0.35-0.75). Modes: Lydian (raised 4th creates dreamlike wonder), Mixolydian. Tempo: 60-88 BPM. Instruments: Wide analog synth pads, French horns, harp arpeggios, glass harmonica, choir ahhs, distant chimes. Harmony: Open fifths, major 7th swells, slow pedal points. Dynamics: Gradual cinematic crescendos.",
+    "embed_text": "Awe, Cosmic Scale & Wonder. Category: emotions_moods. Tags: awe, wonder, cosmic, space, majestic, vast, transcendent. Valence: Moderate-High (0.55-0.80). Arousal: Low-Medium to High (0.35-0.75). Modes: Lydian (raised 4th creates dreamlike wonder), Mixolydian. Tempo: 60-88 BPM. Instruments: Wide analog synth pads, French horns, harp arpeggios, glass harmonica, choir ahhs, distant chimes. Harmony: Open fifths, major 7th swells, slow pedal points. Dynamics: Gradual cinematic crescendos."
+  },
+  {
+    "id": "emo_suspense_tension_01",
+    "category": "emotions_moods",
+    "title": "Suspense & Rising Tension",
+    "tags": [
+      "suspense",
+      "tension",
+      "thriller",
+      "mystery",
+      "nervous",
+      "danger",
+      "anticipation"
+    ],
+    "content": "Valence: Low (0.15-0.35). Arousal: Medium-High (0.60-0.82). Modes: Phrygian, Harmonic minor, diminished/tritone intervals. Tempo: 72-104 BPM or ticking 110-128 BPM ostinato. Instruments: Tremolo strings, sub-bass pulse, muted braams, ticking percussion, prepared piano, low woodwinds. Harmony: Unresolved pedal drones, minor 2nd clusters, chromatic climbs.",
+    "embed_text": "Suspense & Rising Tension. Category: emotions_moods. Tags: suspense, tension, thriller, mystery, nervous, danger, anticipation. Valence: Low (0.15-0.35). Arousal: Medium-High (0.60-0.82). Modes: Phrygian, Harmonic minor, diminished/tritone intervals. Tempo: 72-104 BPM or ticking 110-128 BPM ostinato. Instruments: Tremolo strings, sub-bass pulse, muted braams, ticking percussion, prepared piano, low woodwinds. Harmony: Unresolved pedal drones, minor 2nd clusters, chromatic climbs."
+  },
+  {
+    "id": "emo_triumph_heroic_01",
+    "category": "emotions_moods",
+    "title": "Triumph, Courage & Victory",
+    "tags": [
+      "triumph",
+      "heroic",
+      "epic",
+      "victory",
+      "inspirational",
+      "powerful",
+      "proud"
+    ],
+    "content": "Valence: High (0.78-0.95). Arousal: High (0.75-0.95). Modes: Major (Ionian), Mixolydian. Tempo: 96-132 BPM. Instruments: Full brass section, sweeping legato strings, taiko/cinematic timpani, snare builds, soaring choir. Harmony: Heroic bVI-bVII-I cadences, strong tonic brass fanfares, rising fourths and fifths.",
+    "embed_text": "Triumph, Courage & Victory. Category: emotions_moods. Tags: triumph, heroic, epic, victory, inspirational, powerful, proud. Valence: High (0.78-0.95). Arousal: High (0.75-0.95). Modes: Major (Ionian), Mixolydian. Tempo: 96-132 BPM. Instruments: Full brass section, sweeping legato strings, taiko/cinematic timpani, snare builds, soaring choir. Harmony: Heroic bVI-bVII-I cadences, strong tonic brass fanfares, rising fourths and fifths."
+  },
+  {
+    "id": "emo_nostalgia_01",
+    "category": "emotions_moods",
+    "title": "Nostalgia & Warm Memories",
+    "tags": [
+      "nostalgic",
+      "memories",
+      "childhood",
+      "warm",
+      "vintage",
+      "bittersweet",
+      "summer"
+    ],
+    "content": "Valence: Moderate (0.50-0.72). Arousal: Low-Medium (0.28-0.48). Modes: Major 7th / Lydian-tinged major, soft relative minor transitions. Tempo: 70-92 BPM. Instruments: Warm upright piano, tape-saturated electric piano, acoustic guitar fingerpicking, subtle vinyl crackle, solo oboe or muted flugelhorn. Harmony: I-IVmaj7-vi-V9 progressions with gentle vibrato.",
+    "embed_text": "Nostalgia & Warm Memories. Category: emotions_moods. Tags: nostalgic, memories, childhood, warm, vintage, bittersweet, summer. Valence: Moderate (0.50-0.72). Arousal: Low-Medium (0.28-0.48). Modes: Major 7th / Lydian-tinged major, soft relative minor transitions. Tempo: 70-92 BPM. Instruments: Warm upright piano, tape-saturated electric piano, acoustic guitar fingerpicking, subtle vinyl crackle, solo oboe or muted flugelhorn. Harmony: I-IVmaj7-vi-V9 progressions with gentle vibrato."
+  },
+  {
+    "id": "emo_serene_calm_01",
+    "category": "emotions_moods",
+    "title": "Serene, Peaceful & Restorative",
+    "tags": [
+      "calm",
+      "peaceful",
+      "serene",
+      "relaxing",
+      "meditative",
+      "tranquil",
+      "healing"
+    ],
+    "content": "Valence: High-Calm (0.65-0.85). Arousal: Very Low (0.10-0.28). Modes: Pentatonic major, Ionian, gentle Dorian. Tempo: 50-72 BPM or beatless ambient. Instruments: Warm sine/analog pads, kalimba, nylon-string guitar, bamboo flute, soft Rhodes, subtle nature textures. Harmony: Static warm drones, gentle maj9 intervals, zero harsh transients.",
+    "embed_text": "Serene, Peaceful & Restorative. Category: emotions_moods. Tags: calm, peaceful, serene, relaxing, meditative, tranquil, healing. Valence: High-Calm (0.65-0.85). Arousal: Very Low (0.10-0.28). Modes: Pentatonic major, Ionian, gentle Dorian. Tempo: 50-72 BPM or beatless ambient. Instruments: Warm sine/analog pads, kalimba, nylon-string guitar, bamboo flute, soft Rhodes, subtle nature textures. Harmony: Static warm drones, gentle maj9 intervals, zero harsh transients."
+  },
+  {
+    "id": "emo_horror_eerie_01",
+    "category": "emotions_moods",
+    "title": "Dread, Eerie & Psychological Horror",
+    "tags": [
+      "horror",
+      "eerie",
+      "creepy",
+      "haunted",
+      "dread",
+      "ghost",
+      "unsettling",
+      "dark"
+    ],
+    "content": "Valence: Very Low (0.05-0.20). Arousal: Medium-High (0.55-0.85). Modes: Locrian, atonal clusters, microtonal bends. Tempo: 48-78 BPM or irregular free time. Instruments: Bowed metal, sul ponticello strings, detuned music box, reversed piano tails, low contrabassoon, eerie breathy textures. Harmony: Dissonant minor 2nds, tritones, sudden silence before swells.",
+    "embed_text": "Dread, Eerie & Psychological Horror. Category: emotions_moods. Tags: horror, eerie, creepy, haunted, dread, ghost, unsettling, dark. Valence: Very Low (0.05-0.20). Arousal: Medium-High (0.55-0.85). Modes: Locrian, atonal clusters, microtonal bends. Tempo: 48-78 BPM or irregular free time. Instruments: Bowed metal, sul ponticello strings, detuned music box, reversed piano tails, low contrabassoon, eerie breathy textures. Harmony: Dissonant minor 2nds, tritones, sudden silence before swells."
+  },
+  {
+    "id": "emo_euphoria_joy_01",
+    "category": "emotions_moods",
+    "title": "Joyful, Euphoric & Uplifting",
+    "tags": [
+      "happy",
+      "joy",
+      "euphoric",
+      "uplifting",
+      "celebration",
+      "energetic",
+      "optimistic"
+    ],
+    "content": "Valence: Very High (0.82-0.98). Arousal: High (0.72-0.92). Modes: Major, Pentatonic major. Tempo: 112-128 BPM. Instruments: Bright piano chords, crisp handclaps, plucky synths, punchy bassline, brass stabs, shimmering shakers. Harmony: Uplifting I-V-vi-IV or IV-V-iii-vi progressions with crisp syncopated rhythms.",
+    "embed_text": "Joyful, Euphoric & Uplifting. Category: emotions_moods. Tags: happy, joy, euphoric, uplifting, celebration, energetic, optimistic. Valence: Very High (0.82-0.98). Arousal: High (0.72-0.92). Modes: Major, Pentatonic major. Tempo: 112-128 BPM. Instruments: Bright piano chords, crisp handclaps, plucky synths, punchy bassline, brass stabs, shimmering shakers. Harmony: Uplifting I-V-vi-IV or IV-V-iii-vi progressions with crisp syncopated rhythms."
+  },
+  {
+    "id": "emo_rage_adrenaline_01",
+    "category": "emotions_moods",
+    "title": "Fierce, Angry & High-Adrenaline",
+    "tags": [
+      "angry",
+      "rage",
+      "adrenaline",
+      "intense",
+      "aggressive",
+      "battle",
+      "fury"
+    ],
+    "content": "Valence: Low (0.12-0.30). Arousal: Very High (0.85-0.98). Modes: Phrygian dominant, minor pentatonic, drop-tuned riffs. Tempo: 128-172 BPM. Instruments: Distorted electric guitar, heavy sub-bass, punchy industrial drums, brass stabs, aggressive hybrid synth leads. Harmony: Power chords, chromatic chugs, sharp downbeat accents.",
+    "embed_text": "Fierce, Angry & High-Adrenaline. Category: emotions_moods. Tags: angry, rage, adrenaline, intense, aggressive, battle, fury. Valence: Low (0.12-0.30). Arousal: Very High (0.85-0.98). Modes: Phrygian dominant, minor pentatonic, drop-tuned riffs. Tempo: 128-172 BPM. Instruments: Distorted electric guitar, heavy sub-bass, punchy industrial drums, brass stabs, aggressive hybrid synth leads. Harmony: Power chords, chromatic chugs, sharp downbeat accents."
+  },
+  {
+    "id": "emo_romantic_tender_01",
+    "category": "emotions_moods",
+    "title": "Romantic, Intimate & Tender",
+    "tags": [
+      "romantic",
+      "love",
+      "tender",
+      "intimate",
+      "affection",
+      "gentle",
+      "dreamy"
+    ],
+    "content": "Valence: High (0.72-0.90). Arousal: Low-Medium (0.28-0.52). Modes: Major, Ionian with tasteful minor iv borrowings. Tempo: 64-86 BPM (or 3/4 waltz at 90-108 BPM). Instruments: Expressive solo piano, lush warm string quartet, nylon acoustic guitar, soft breathy saxophone. Harmony: Lush maj7, add9, and suspended voicings.",
+    "embed_text": "Romantic, Intimate & Tender. Category: emotions_moods. Tags: romantic, love, tender, intimate, affection, gentle, dreamy. Valence: High (0.72-0.90). Arousal: Low-Medium (0.28-0.52). Modes: Major, Ionian with tasteful minor iv borrowings. Tempo: 64-86 BPM (or 3/4 waltz at 90-108 BPM). Instruments: Expressive solo piano, lush warm string quartet, nylon acoustic guitar, soft breathy saxophone. Harmony: Lush maj7, add9, and suspended voicings."
+  },
+  {
+    "id": "emo_anxiety_panic_01",
+    "category": "emotions_moods",
+    "title": "Anxiety, Urgency & Mental Overload",
+    "tags": [
+      "anxious",
+      "anxiety",
+      "panic",
+      "urgent",
+      "stressed",
+      "racing",
+      "claustrophobic"
+    ],
+    "content": "Valence: Low (0.15-0.32). Arousal: Very High (0.78-0.94). Modes: Diminished, minor with chromatic passing tones. Tempo: 118-148 BPM. Instruments: Rapid marimba/synth arpeggios, tight hi-hats, heartbeat kick drum, staccato cello, high ringing synth drone. Harmony: Repeating off-beat polyrhythms (5/4 or 7/8 feel), rising tension.",
+    "embed_text": "Anxiety, Urgency & Mental Overload. Category: emotions_moods. Tags: anxious, anxiety, panic, urgent, stressed, racing, claustrophobic. Valence: Low (0.15-0.32). Arousal: Very High (0.78-0.94). Modes: Diminished, minor with chromatic passing tones. Tempo: 118-148 BPM. Instruments: Rapid marimba/synth arpeggios, tight hi-hats, heartbeat kick drum, staccato cello, high ringing synth drone. Harmony: Repeating off-beat polyrhythms (5/4 or 7/8 feel), rising tension."
+  },
+  {
+    "id": "emo_hopeful_dawn_01",
+    "category": "emotions_moods",
+    "title": "Hopeful, Quiet Optimism & Renewal",
+    "tags": [
+      "hopeful",
+      "hope",
+      "optimism",
+      "renewal",
+      "morning",
+      "sunrise",
+      "growth"
+    ],
+    "content": "Valence: High (0.68-0.85). Arousal: Medium (0.42-0.65). Modes: Major transitioning from relative minor, Lydian accents. Tempo: 82-108 BPM. Instruments: Bright acoustic guitar, gentle piano arpeggios, warm rising strings, soft shaker and kick pulse, glockenspiel highlights. Harmony: Moving from vi minor to bright IV and I resolutions.",
+    "embed_text": "Hopeful, Quiet Optimism & Renewal. Category: emotions_moods. Tags: hopeful, hope, optimism, renewal, morning, sunrise, growth. Valence: High (0.68-0.85). Arousal: Medium (0.42-0.65). Modes: Major transitioning from relative minor, Lydian accents. Tempo: 82-108 BPM. Instruments: Bright acoustic guitar, gentle piano arpeggios, warm rising strings, soft shaker and kick pulse, glockenspiel highlights. Harmony: Moving from vi minor to bright IV and I resolutions."
+  },
+  {
+    "id": "emo_curious_playful_01",
+    "category": "emotions_moods",
+    "title": "Curious, Quirky & Playful",
+    "tags": [
+      "curious",
+      "playful",
+      "quirky",
+      "comedy",
+      "mischievous",
+      "lighthearted",
+      "puzzle"
+    ],
+    "content": "Valence: High-Moderate (0.65-0.82). Arousal: Medium (0.48-0.68). Modes: Dorian, Lydian, chromatic pizzicato runs. Tempo: 100-124 BPM. Instruments: Pizzicato strings, marimba, bassoon, xylophone, light brushed drums, ukulele, clavinet. Harmony: Bouncy syncopation, unexpected playful chromatic steps.",
+    "embed_text": "Curious, Quirky & Playful. Category: emotions_moods. Tags: curious, playful, quirky, comedy, mischievous, lighthearted, puzzle. Valence: High-Moderate (0.65-0.82). Arousal: Medium (0.48-0.68). Modes: Dorian, Lydian, chromatic pizzicato runs. Tempo: 100-124 BPM. Instruments: Pizzicato strings, marimba, bassoon, xylophone, light brushed drums, ukulele, clavinet. Harmony: Bouncy syncopation, unexpected playful chromatic steps."
+  },
+  {
+    "id": "emo_solitude_isolation_01",
+    "category": "emotions_moods",
+    "title": "Solitude, Isolation & Quiet Reflection",
+    "tags": [
+      "solitude",
+      "alone",
+      "isolation",
+      "quiet",
+      "reflection",
+      "introspective",
+      "deserted"
+    ],
+    "content": "Valence: Low-Neutral (0.30-0.48). Arousal: Very Low (0.12-0.30). Modes: Dorian, Aeolian, open quartal voicings. Tempo: 52-70 BPM. Instruments: Distant reverb-soaked piano, bowed vibraphone, subtle wind-like synth pad, sparse acoustic notes. Harmony: Wide empty spacing between bass and melody, lots of silence.",
+    "embed_text": "Solitude, Isolation & Quiet Reflection. Category: emotions_moods. Tags: solitude, alone, isolation, quiet, reflection, introspective, deserted. Valence: Low-Neutral (0.30-0.48). Arousal: Very Low (0.12-0.30). Modes: Dorian, Aeolian, open quartal voicings. Tempo: 52-70 BPM. Instruments: Distant reverb-soaked piano, bowed vibraphone, subtle wind-like synth pad, sparse acoustic notes. Harmony: Wide empty spacing between bass and melody, lots of silence."
+  },
+  {
+    "id": "genre_ambient_cinematic_01",
+    "category": "genres_instruments",
+    "title": "Ambient Cinematic Underscore",
+    "tags": [
+      "ambient",
+      "cinematic",
+      "atmospheric",
+      "drone",
+      "underscore",
+      "slow",
+      "meditative"
+    ],
+    "content": "Best for background storytelling, sci-fi vistas, documentaries, and emotional pauses. Signature instruments: Evolving analog synth pads, granular textures, sub-bass drone, distant felt piano, bowed guitar. Tempo: 50-76 BPM. Production: Wide stereo image, long hall reverb, zero intrusive drums.",
+    "embed_text": "Ambient Cinematic Underscore. Category: genres_instruments. Tags: ambient, cinematic, atmospheric, drone, underscore, slow, meditative. Best for background storytelling, sci-fi vistas, documentaries, and emotional pauses. Signature instruments: Evolving analog synth pads, granular textures, sub-bass drone, distant felt piano, bowed guitar. Tempo: 50-76 BPM. Production: Wide stereo image, long hall reverb, zero intrusive drums."
+  },
+  {
+    "id": "genre_lofi_hiphop_01",
+    "category": "genres_instruments",
+    "title": "Lo-Fi Hip-Hop / Chillhop",
+    "tags": [
+      "lofi",
+      "chill",
+      "study",
+      "cafe",
+      "cozy",
+      "relaxing",
+      "beats",
+      "rain"
+    ],
+    "content": "Best for study sessions, cozy indoor scenes, urban night walks, and vlogs. Signature instruments: Warm Rhodes electric piano, dusty boom-bap drums, jazzy guitar chords, muted bass, vinyl crackle, soft rain foley. Tempo: 70-88 BPM. Production: Gentle tape wobble, rolled-off highs, warm compression.",
+    "embed_text": "Lo-Fi Hip-Hop / Chillhop. Category: genres_instruments. Tags: lofi, chill, study, cafe, cozy, relaxing, beats, rain. Best for study sessions, cozy indoor scenes, urban night walks, and vlogs. Signature instruments: Warm Rhodes electric piano, dusty boom-bap drums, jazzy guitar chords, muted bass, vinyl crackle, soft rain foley. Tempo: 70-88 BPM. Production: Gentle tape wobble, rolled-off highs, warm compression."
+  },
+  {
+    "id": "genre_synthwave_01",
+    "category": "genres_instruments",
+    "title": "Synthwave / Retrowave",
+    "tags": [
+      "synthwave",
+      "retro",
+      "80s",
+      "neon",
+      "cyberpunk",
+      "night drive",
+      "electronic"
+    ],
+    "content": "Best for neon night drives, retro-futuristic cities, nostalgic sci-fi, and gaming. Signature instruments: Juno-style sawtooth pads, punchy gated reverb snare, rolling 16th-note analog bassline, sparkling lead synth arpeggios. Tempo: 88-118 BPM. Production: Crisp analog warmth, wide chorus effects.",
+    "embed_text": "Synthwave / Retrowave. Category: genres_instruments. Tags: synthwave, retro, 80s, neon, cyberpunk, night drive, electronic. Best for neon night drives, retro-futuristic cities, nostalgic sci-fi, and gaming. Signature instruments: Juno-style sawtooth pads, punchy gated reverb snare, rolling 16th-note analog bassline, sparkling lead synth arpeggios. Tempo: 88-118 BPM. Production: Crisp analog warmth, wide chorus effects."
+  },
+  {
+    "id": "genre_neoclassical_01",
+    "category": "genres_instruments",
+    "title": "Neo-Classical / Minimalist Piano & Strings",
+    "tags": [
+      "neoclassical",
+      "piano",
+      "strings",
+      "emotional",
+      "minimalist",
+      "drama",
+      "intimate"
+    ],
+    "content": "Best for dramatic dialogue, bittersweet endings, biographies, and introspective montage. Signature instruments: Intimate upright or felt piano, warm legato cello, violin swells, subtle viola harmony. Tempo: 62-96 BPM. Production: Close-miked hammer/breath realism with warm chamber reverb.",
+    "embed_text": "Neo-Classical / Minimalist Piano & Strings. Category: genres_instruments. Tags: neoclassical, piano, strings, emotional, minimalist, drama, intimate. Best for dramatic dialogue, bittersweet endings, biographies, and introspective montage. Signature instruments: Intimate upright or felt piano, warm legato cello, violin swells, subtle viola harmony. Tempo: 62-96 BPM. Production: Close-miked hammer/breath realism with warm chamber reverb."
+  },
+  {
+    "id": "genre_orchestral_epic_01",
+    "category": "genres_instruments",
+    "title": "Epic Orchestral Trailer Score",
+    "tags": [
+      "orchestral",
+      "epic",
+      "trailer",
+      "battle",
+      "heroic",
+      "cinematic",
+      "action"
+    ],
+    "content": "Best for climactic reveals, boss battles, heroic journeys, and theatrical trailers. Signature instruments: Staccato low strings ostinato, French horns, brass swells, taiko drums, timpani, hybrid sub hits, soaring choir. Tempo: 92-136 BPM. Production: Massive dynamic range, structured build from quiet motif to climax.",
+    "embed_text": "Epic Orchestral Trailer Score. Category: genres_instruments. Tags: orchestral, epic, trailer, battle, heroic, cinematic, action. Best for climactic reveals, boss battles, heroic journeys, and theatrical trailers. Signature instruments: Staccato low strings ostinato, French horns, brass swells, taiko drums, timpani, hybrid sub hits, soaring choir. Tempo: 92-136 BPM. Production: Massive dynamic range, structured build from quiet motif to climax."
+  },
+  {
+    "id": "genre_jazz_noir_01",
+    "category": "genres_instruments",
+    "title": "Jazz Noir / Dark Lounge",
+    "tags": [
+      "jazz",
+      "noir",
+      "detective",
+      "midnight",
+      "smoke",
+      "mystery",
+      "urban"
+    ],
+    "content": "Best for crime dramas, rainy city alleys, late-night bars, and vintage mystery. Signature instruments: Muted trumpet, walking upright bass, brushed snare swing, sultry Rhodes or grand piano, tenor saxophone. Tempo: 60-84 BPM. Production: Smoky room ambience, sparse solo lines, swung triplet groove.",
+    "embed_text": "Jazz Noir / Dark Lounge. Category: genres_instruments. Tags: jazz, noir, detective, midnight, smoke, mystery, urban. Best for crime dramas, rainy city alleys, late-night bars, and vintage mystery. Signature instruments: Muted trumpet, walking upright bass, brushed snare swing, sultry Rhodes or grand piano, tenor saxophone. Tempo: 60-84 BPM. Production: Smoky room ambience, sparse solo lines, swung triplet groove."
+  },
+  {
+    "id": "genre_acoustic_folk_01",
+    "category": "genres_instruments",
+    "title": "Indie Acoustic Folk",
+    "tags": [
+      "folk",
+      "acoustic",
+      "indie",
+      "warm",
+      "nature",
+      "travel",
+      "organic",
+      "campfire"
+    ],
+    "content": "Best for road trips, sunrise nature scenes, heartfelt friendships, and cozy storytelling. Signature instruments: Fingerpicked acoustic guitar, warm mandolin, soft brushed snare, upright bass, gentle harmonica or cello pad. Tempo: 78-112 BPM. Production: Natural wood resonance, intimate dry-warm mix.",
+    "embed_text": "Indie Acoustic Folk. Category: genres_instruments. Tags: folk, acoustic, indie, warm, nature, travel, organic, campfire. Best for road trips, sunrise nature scenes, heartfelt friendships, and cozy storytelling. Signature instruments: Fingerpicked acoustic guitar, warm mandolin, soft brushed snare, upright bass, gentle harmonica or cello pad. Tempo: 78-112 BPM. Production: Natural wood resonance, intimate dry-warm mix."
+  },
+  {
+    "id": "genre_cyberpunk_industrial_01",
+    "category": "genres_instruments",
+    "title": "Cyberpunk / Dark Industrial Techno",
+    "tags": [
+      "cyberpunk",
+      "industrial",
+      "dark",
+      "dystopian",
+      "electronic",
+      "action",
+      "chase"
+    ],
+    "content": "Best for dystopian chases, hacking montages, futuristic combat, and gritty nightlife. Signature instruments: Distorted reese bass, metallic percussive hits, gritty modular synth leads, driving 4-on-the-floor kick, glitch textures. Tempo: 110-136 BPM. Production: Heavy sidechain compression, sharp transients, dark reverb.",
+    "embed_text": "Cyberpunk / Dark Industrial Techno. Category: genres_instruments. Tags: cyberpunk, industrial, dark, dystopian, electronic, action, chase. Best for dystopian chases, hacking montages, futuristic combat, and gritty nightlife. Signature instruments: Distorted reese bass, metallic percussive hits, gritty modular synth leads, driving 4-on-the-floor kick, glitch textures. Tempo: 110-136 BPM. Production: Heavy sidechain compression, sharp transients, dark reverb."
+  },
+  {
+    "id": "genre_world_ethnic_01",
+    "category": "genres_instruments",
+    "title": "Global Acoustic / World Fusion",
+    "tags": [
+      "world",
+      "travel",
+      "desert",
+      "bamboo",
+      "flute",
+      "ancient",
+      "cultural",
+      "spiritual"
+    ],
+    "content": "Best for ancient temples, expansive deserts, cultural journeys, and historical epics. Signature instruments: Duduk, oud, sitar, bansuri flute, frame drums (djembe/darbuka), atmospheric string drone. Tempo: 70-108 BPM. Production: Organic hand-percussion groove, modal phrasing, spacious hall decay.",
+    "embed_text": "Global Acoustic / World Fusion. Category: genres_instruments. Tags: world, travel, desert, bamboo, flute, ancient, cultural, spiritual. Best for ancient temples, expansive deserts, cultural journeys, and historical epics. Signature instruments: Duduk, oud, sitar, bansuri flute, frame drums (djembe/darbuka), atmospheric string drone. Tempo: 70-108 BPM. Production: Organic hand-percussion groove, modal phrasing, spacious hall decay."
+  },
+  {
+    "id": "genre_corporate_uplifting_01",
+    "category": "genres_instruments",
+    "title": "Modern Uplifting Indie-Electronic",
+    "tags": [
+      "corporate",
+      "tech",
+      "product",
+      "modern",
+      "inspiring",
+      "startup",
+      "energetic"
+    ],
+    "content": "Best for product launches, tutorials, keynote intros, and optimistic brand videos. Signature instruments: Muted electric guitar harmonics, bright synth plucks, warm piano, tight electronic kick and clap, deep clean bass. Tempo: 108-124 BPM. Production: Polished, crisp midrange, clean non-fatiguing dynamics.",
+    "embed_text": "Modern Uplifting Indie-Electronic. Category: genres_instruments. Tags: corporate, tech, product, modern, inspiring, startup, energetic. Best for product launches, tutorials, keynote intros, and optimistic brand videos. Signature instruments: Muted electric guitar harmonics, bright synth plucks, warm piano, tight electronic kick and clap, deep clean bass. Tempo: 108-124 BPM. Production: Polished, crisp midrange, clean non-fatiguing dynamics."
+  },
+  {
+    "id": "genre_dark_ambient_drone_01",
+    "category": "genres_instruments",
+    "title": "Dark Ambient / Sound Design Drone",
+    "tags": [
+      "dark ambient",
+      "horror",
+      "cave",
+      "void",
+      "ominous",
+      "dungeon",
+      "drone"
+    ],
+    "content": "Best for horror corridors, underground ruins, psychological thrillers, and suspenseful intros. Signature instruments: Sub-bass rumbles, metallic bowed textures, distant resonant wind, ghostly stretched choirs, sparse low hits. Tempo: 40-62 BPM (mostly beatless). Production: Deep cavernous reverb, eerie stereo movement.",
+    "embed_text": "Dark Ambient / Sound Design Drone. Category: genres_instruments. Tags: dark ambient, horror, cave, void, ominous, dungeon, drone. Best for horror corridors, underground ruins, psychological thrillers, and suspenseful intros. Signature instruments: Sub-bass rumbles, metallic bowed textures, distant resonant wind, ghostly stretched choirs, sparse low hits. Tempo: 40-62 BPM (mostly beatless). Production: Deep cavernous reverb, eerie stereo movement."
+  },
+  {
+    "id": "genre_post_rock_01",
+    "category": "genres_instruments",
+    "title": "Post-Rock / Atmospheric Build",
+    "tags": [
+      "post-rock",
+      "crescendo",
+      "guitar",
+      "emotional",
+      "epic",
+      "journey",
+      "sweeping"
+    ],
+    "content": "Best for emotional transformations, mountain summits, sports documentaries, and triumphant finales. Signature instruments: Delay-drenched clean electric guitars, soaring tremolo chords, driving live drums, warm bass, optional subtle glockenspiel. Tempo: 92-128 BPM. Production: Slow build from whisper quiet to massive wall of sound.",
+    "embed_text": "Post-Rock / Atmospheric Build. Category: genres_instruments. Tags: post-rock, crescendo, guitar, emotional, epic, journey, sweeping. Best for emotional transformations, mountain summits, sports documentaries, and triumphant finales. Signature instruments: Delay-drenched clean electric guitars, soaring tremolo chords, driving live drums, warm bass, optional subtle glockenspiel. Tempo: 92-128 BPM. Production: Slow build from whisper quiet to massive wall of sound."
+  },
+  {
+    "id": "scene_rainy_noir_01",
+    "category": "scene_soundtracks",
+    "title": "Rainy Noir Alleyway / Detective Investigation",
+    "tags": [
+      "rain",
+      "noir",
+      "detective",
+      "alley",
+      "night",
+      "neon",
+      "mystery",
+      "city"
+    ],
+    "content": "Scene: Lone investigator walking through wet neon streets at midnight. Sound blueprint: Slow jazz noir or dark ambient underscore, 64-78 BPM, C minor / Dorian. Instruments: Muted trumpet, upright walking bass, brushed snare, soft Fender Rhodes, distant rain/vinyl texture. Intensity: Low to Medium-Low (3-4/10).",
+    "embed_text": "Rainy Noir Alleyway / Detective Investigation. Category: scene_soundtracks. Tags: rain, noir, detective, alley, night, neon, mystery, city. Scene: Lone investigator walking through wet neon streets at midnight. Sound blueprint: Slow jazz noir or dark ambient underscore, 64-78 BPM, C minor / Dorian. Instruments: Muted trumpet, upright walking bass, brushed snare, soft Fender Rhodes, distant rain/vinyl texture. Intensity: Low to Medium-Low (3-4/10)."
+  },
+  {
+    "id": "scene_space_isolation_01",
+    "category": "scene_soundtracks",
+    "title": "Deep Space Isolation & Earth Vista",
+    "tags": [
+      "space",
+      "astronaut",
+      "orbit",
+      "stars",
+      "cosmic",
+      "lonely",
+      "sci-fi",
+      "cockpit"
+    ],
+    "content": "Scene: Astronaut drifting silently above Earth or gazing across nebulae. Sound blueprint: Ambient cinematic sci-fi, 54-70 BPM, D minor / Lydian swells. Instruments: Wide analog synth pads, distant felt piano, glass harmonica, sub-bass drone, ethereal wordless texture. Intensity: Low (2-3/10) with gentle wonder swell.",
+    "embed_text": "Deep Space Isolation & Earth Vista. Category: scene_soundtracks. Tags: space, astronaut, orbit, stars, cosmic, lonely, sci-fi, cockpit. Scene: Astronaut drifting silently above Earth or gazing across nebulae. Sound blueprint: Ambient cinematic sci-fi, 54-70 BPM, D minor / Lydian swells. Instruments: Wide analog synth pads, distant felt piano, glass harmonica, sub-bass drone, ethereal wordless texture. Intensity: Low (2-3/10) with gentle wonder swell."
+  },
+  {
+    "id": "scene_rooftop_chase_01",
+    "category": "scene_soundtracks",
+    "title": "High-Speed Urban / Rooftop Chase",
+    "tags": [
+      "chase",
+      "action",
+      "running",
+      "rooftop",
+      "escape",
+      "fast",
+      "thriller",
+      "urgent"
+    ],
+    "content": "Scene: Sprinting across crowded streets or rain-slick rooftops under pursuit. Sound blueprint: Hybrid action electronic-orchestral, 128-146 BPM, E minor / Phrygian. Instruments: Driving 16th-note synth bass, tight breakbeat/taiko percussion, staccato low strings, aggressive brass stabs. Intensity: High (8-9/10).",
+    "embed_text": "High-Speed Urban / Rooftop Chase. Category: scene_soundtracks. Tags: chase, action, running, rooftop, escape, fast, thriller, urgent. Scene: Sprinting across crowded streets or rain-slick rooftops under pursuit. Sound blueprint: Hybrid action electronic-orchestral, 128-146 BPM, E minor / Phrygian. Instruments: Driving 16th-note synth bass, tight breakbeat/taiko percussion, staccato low strings, aggressive brass stabs. Intensity: High (8-9/10)."
+  },
+  {
+    "id": "scene_cozy_cafe_study_01",
+    "category": "scene_soundtracks",
+    "title": "Cozy Rainy Cafe & Late-Night Study",
+    "tags": [
+      "cafe",
+      "coffee",
+      "study",
+      "reading",
+      "cozy",
+      "warm",
+      "rainy",
+      "evening"
+    ],
+    "content": "Scene: Warm wooden coffee shop with glowing lamps, rain tapping the window, focused reading. Sound blueprint: Lo-fi chillhop, 72-84 BPM, F major 7 / D minor 9. Instruments: Warm Rhodes chords, mellow jazz guitar, dusty boom-bap drums, soft bass, gentle vinyl crackle. Intensity: Low (2-3/10).",
+    "embed_text": "Cozy Rainy Cafe & Late-Night Study. Category: scene_soundtracks. Tags: cafe, coffee, study, reading, cozy, warm, rainy, evening. Scene: Warm wooden coffee shop with glowing lamps, rain tapping the window, focused reading. Sound blueprint: Lo-fi chillhop, 72-84 BPM, F major 7 / D minor 9. Instruments: Warm Rhodes chords, mellow jazz guitar, dusty boom-bap drums, soft bass, gentle vinyl crackle. Intensity: Low (2-3/10)."
+  },
+  {
+    "id": "scene_sunrise_summit_01",
+    "category": "scene_soundtracks",
+    "title": "Sunrise Over Mountain Summit / New Beginning",
+    "tags": [
+      "sunrise",
+      "mountain",
+      "morning",
+      "summit",
+      "nature",
+      "hopeful",
+      "journey",
+      "victory"
+    ],
+    "content": "Scene: Golden sunlight breaking over misty peaks after a long climb. Sound blueprint: Sweeping post-rock or uplifting orchestral-folk, 86-112 BPM, G major / Lydian. Instruments: Acoustic guitar harmonics, felt piano building into lush strings, French horn melody, warm rolling toms. Intensity: Builds from 3/10 to 8/10.",
+    "embed_text": "Sunrise Over Mountain Summit / New Beginning. Category: scene_soundtracks. Tags: sunrise, mountain, morning, summit, nature, hopeful, journey, victory. Scene: Golden sunlight breaking over misty peaks after a long climb. Sound blueprint: Sweeping post-rock or uplifting orchestral-folk, 86-112 BPM, G major / Lydian. Instruments: Acoustic guitar harmonics, felt piano building into lush strings, French horn melody, warm rolling toms. Intensity: Builds from 3/10 to 8/10."
+  },
+  {
+    "id": "scene_haunted_corridor_01",
+    "category": "scene_soundtracks",
+    "title": "Haunted Corridor / Abandoned Mansion",
+    "tags": [
+      "haunted",
+      "corridor",
+      "abandoned",
+      "horror",
+      "ghost",
+      "flashlight",
+      "dark",
+      "tension"
+    ],
+    "content": "Scene: Slow footsteps down a flickering hallway in an abandoned building. Sound blueprint: Dark ambient horror underscore, 48-68 BPM free time, atonal/Locrian. Instruments: Bowed metal, sul ponticello string tremolos, detuned music box motif, low sub rumble, sudden empty silences. Intensity: Medium-High dread (6-7/10).",
+    "embed_text": "Haunted Corridor / Abandoned Mansion. Category: scene_soundtracks. Tags: haunted, corridor, abandoned, horror, ghost, flashlight, dark, tension. Scene: Slow footsteps down a flickering hallway in an abandoned building. Sound blueprint: Dark ambient horror underscore, 48-68 BPM free time, atonal/Locrian. Instruments: Bowed metal, sul ponticello string tremolos, detuned music box motif, low sub rumble, sudden empty silences. Intensity: Medium-High dread (6-7/10)."
+  },
+  {
+    "id": "scene_cyberpunk_nightdrive_01",
+    "category": "scene_soundtracks",
+    "title": "Neon Cyberpunk Highway Night Drive",
+    "tags": [
+      "cyberpunk",
+      "night drive",
+      "highway",
+      "neon",
+      "car",
+      "futuristic",
+      "rain",
+      "tokyo"
+    ],
+    "content": "Scene: Gliding down a rain-soaked futuristic freeway lit by holographic billboards. Sound blueprint: Synthwave / dark cyberpunk, 96-116 BPM, A minor. Instruments: Rolling analog arpeggiator, lush detuned synth pads, punchy gated snare, deep sub bass, shimmering lead hook. Intensity: Medium-High (6-7/10).",
+    "embed_text": "Neon Cyberpunk Highway Night Drive. Category: scene_soundtracks. Tags: cyberpunk, night drive, highway, neon, car, futuristic, rain, tokyo. Scene: Gliding down a rain-soaked futuristic freeway lit by holographic billboards. Sound blueprint: Synthwave / dark cyberpunk, 96-116 BPM, A minor. Instruments: Rolling analog arpeggiator, lush detuned synth pads, punchy gated snare, deep sub bass, shimmering lead hook. Intensity: Medium-High (6-7/10)."
+  },
+  {
+    "id": "scene_boss_battle_01",
+    "category": "scene_soundtracks",
+    "title": "Climactic Boss Battle / Final Showdown",
+    "tags": [
+      "boss",
+      "battle",
+      "fight",
+      "showdown",
+      "final",
+      "game",
+      "epic",
+      "war"
+    ],
+    "content": "Scene: Hero confronting a colossal foe in a burning arena. Sound blueprint: Epic hybrid orchestral metal/electronic, 138-165 BPM, D minor / Harmonic minor. Instruments: Massive taiko and industrial drums, chugging low strings/guitar, booming choir chants, heroic yet desperate brass fanfares. Intensity: Maximum (9-10/10).",
+    "embed_text": "Climactic Boss Battle / Final Showdown. Category: scene_soundtracks. Tags: boss, battle, fight, showdown, final, game, epic, war. Scene: Hero confronting a colossal foe in a burning arena. Sound blueprint: Epic hybrid orchestral metal/electronic, 138-165 BPM, D minor / Harmonic minor. Instruments: Massive taiko and industrial drums, chugging low strings/guitar, booming choir chants, heroic yet desperate brass fanfares. Intensity: Maximum (9-10/10)."
+  },
+  {
+    "id": "scene_farewell_dialogue_01",
+    "category": "scene_soundtracks",
+    "title": "Emotional Farewell / Quiet Goodbye",
+    "tags": [
+      "farewell",
+      "goodbye",
+      "train station",
+      "tears",
+      "emotional",
+      "ending",
+      "drama"
+    ],
+    "content": "Scene: Two friends or lovers parting ways at dusk with unspoken words. Sound blueprint: Minimalist neo-classical, 58-72 BPM, E minor / G major relative shift. Instruments: Solo felt piano with natural pedal noise, entering solo cello counter-melody, delicate string swell near exit. Intensity: Low-Medium (3-5/10).",
+    "embed_text": "Emotional Farewell / Quiet Goodbye. Category: scene_soundtracks. Tags: farewell, goodbye, train station, tears, emotional, ending, drama. Scene: Two friends or lovers parting ways at dusk with unspoken words. Sound blueprint: Minimalist neo-classical, 58-72 BPM, E minor / G major relative shift. Instruments: Solo felt piano with natural pedal noise, entering solo cello counter-melody, delicate string swell near exit. Intensity: Low-Medium (3-5/10)."
+  },
+  {
+    "id": "scene_forest_exploration_01",
+    "category": "scene_soundtracks",
+    "title": "Enchanted Forest Exploration",
+    "tags": [
+      "forest",
+      "magical",
+      "fantasy",
+      "exploration",
+      "nature",
+      "trees",
+      "adventure",
+      "glow"
+    ],
+    "content": "Scene: Wandering through sunlit ancient woods filled with glowing spores and mystery. Sound blueprint: Fantasy orchestral folk, 80-98 BPM in 6/8 or 3/4, C Lydian / D Dorian. Instruments: Harp arpeggios, wooden flute, pizzicato strings, celesta sparkles, soft hand percussion. Intensity: Low-Medium (3-5/10).",
+    "embed_text": "Enchanted Forest Exploration. Category: scene_soundtracks. Tags: forest, magical, fantasy, exploration, nature, trees, adventure, glow. Scene: Wandering through sunlit ancient woods filled with glowing spores and mystery. Sound blueprint: Fantasy orchestral folk, 80-98 BPM in 6/8 or 3/4, C Lydian / D Dorian. Instruments: Harp arpeggios, wooden flute, pizzicato strings, celesta sparkles, soft hand percussion. Intensity: Low-Medium (3-5/10)."
+  },
+  {
+    "id": "scene_product_launch_01",
+    "category": "scene_soundtracks",
+    "title": "Tech Product Reveal / Startup Keynote",
+    "tags": [
+      "product",
+      "launch",
+      "tech",
+      "keynote",
+      "demo",
+      "reveal",
+      "modern",
+      "sleek"
+    ],
+    "content": "Scene: Sleek hardware or software unveiling with crisp kinetic typography. Sound blueprint: Modern uplifting electronic/indie-tech, 114-126 BPM, A major. Instruments: Clean pulsing synth plucks, muted electric guitar, crisp minimalist beat, deep clean bass, rising filter sweeps on reveal. Intensity: Medium-High (6-7/10).",
+    "embed_text": "Tech Product Reveal / Startup Keynote. Category: scene_soundtracks. Tags: product, launch, tech, keynote, demo, reveal, modern, sleek. Scene: Sleek hardware or software unveiling with crisp kinetic typography. Sound blueprint: Modern uplifting electronic/indie-tech, 114-126 BPM, A major. Instruments: Clean pulsing synth plucks, muted electric guitar, crisp minimalist beat, deep clean bass, rising filter sweeps on reveal. Intensity: Medium-High (6-7/10)."
+  },
+  {
+    "id": "scene_desert_caravan_01",
+    "category": "scene_soundtracks",
+    "title": "Vast Desert Horizon / Ancient Journey",
+    "tags": [
+      "desert",
+      "sand",
+      "dunes",
+      "ancient",
+      "caravan",
+      "heat",
+      "sun",
+      "journey"
+    ],
+    "content": "Scene: Travelers crossing golden dunes under a blazing sky toward distant ruins. Sound blueprint: World cinematic fusion, 74-92 BPM, D Phrygian / Harmonic minor. Instruments: Solo duduk or oud melody, atmospheric low string drone, frame drum/darbuka pulse, airy shimmer pad. Intensity: Medium (4-6/10).",
+    "embed_text": "Vast Desert Horizon / Ancient Journey. Category: scene_soundtracks. Tags: desert, sand, dunes, ancient, caravan, heat, sun, journey. Scene: Travelers crossing golden dunes under a blazing sky toward distant ruins. Sound blueprint: World cinematic fusion, 74-92 BPM, D Phrygian / Harmonic minor. Instruments: Solo duduk or oud melody, atmospheric low string drone, frame drum/darbuka pulse, airy shimmer pad. Intensity: Medium (4-6/10)."
+  },
+  {
+    "id": "theory_tempo_largo_01",
+    "category": "tempo_rhythm_harmony",
+    "title": "Slow / Largo Tempo Band (40-66 BPM)",
+    "tags": [
+      "slow",
+      "largo",
+      "adagio",
+      "ambient",
+      "sad",
+      "calm",
+      "meditative",
+      "grief"
+    ],
+    "content": "Tempo 40-66 BPM feels spacious, solemn, contemplative, or dreamlike. Works best for grief, isolation, cosmic awe, sleep/meditation, and quiet dramatic reveals. Use sustained legato notes, sparse phrasing, and minimal percussion.",
+    "embed_text": "Slow / Largo Tempo Band (40-66 BPM). Category: tempo_rhythm_harmony. Tags: slow, largo, adagio, ambient, sad, calm, meditative, grief. Tempo 40-66 BPM feels spacious, solemn, contemplative, or dreamlike. Works best for grief, isolation, cosmic awe, sleep/meditation, and quiet dramatic reveals. Use sustained legato notes, sparse phrasing, and minimal percussion."
+  },
+  {
+    "id": "theory_tempo_andante_01",
+    "category": "tempo_rhythm_harmony",
+    "title": "Walking / Andante Tempo Band (68-92 BPM)",
+    "tags": [
+      "andante",
+      "moderate",
+      "walking",
+      "lofi",
+      "nostalgic",
+      "romantic",
+      "steady"
+    ],
+    "content": "Tempo 68-92 BPM matches a calm heartbeat or leisurely walk. Ideal for lo-fi chillhop, nostalgic memories, intimate dialogue, jazz noir, and romantic underscores. Gentle swung 8th notes or brushed percussion keep movement unhurried.",
+    "embed_text": "Walking / Andante Tempo Band (68-92 BPM). Category: tempo_rhythm_harmony. Tags: andante, moderate, walking, lofi, nostalgic, romantic, steady. Tempo 68-92 BPM matches a calm heartbeat or leisurely walk. Ideal for lo-fi chillhop, nostalgic memories, intimate dialogue, jazz noir, and romantic underscores. Gentle swung 8th notes or brushed percussion keep movement unhurried."
+  },
+  {
+    "id": "theory_tempo_moderato_01",
+    "category": "tempo_rhythm_harmony",
+    "title": "Moderato / Groove Tempo Band (94-118 BPM)",
+    "tags": [
+      "moderato",
+      "groove",
+      "synthwave",
+      "journey",
+      "adventure",
+      "playful",
+      "optimistic"
+    ],
+    "content": "Tempo 94-118 BPM creates forward momentum without panic. Ideal for exploration, road trips, synthwave night drives, upbeat podcasts, and lighthearted montage sequences.",
+    "embed_text": "Moderato / Groove Tempo Band (94-118 BPM). Category: tempo_rhythm_harmony. Tags: moderato, groove, synthwave, journey, adventure, playful, optimistic. Tempo 94-118 BPM creates forward momentum without panic. Ideal for exploration, road trips, synthwave night drives, upbeat podcasts, and lighthearted montage sequences."
+  },
+  {
+    "id": "theory_tempo_allegro_01",
+    "category": "tempo_rhythm_harmony",
+    "title": "Energetic / Allegro Tempo Band (120-144 BPM)",
+    "tags": [
+      "fast",
+      "allegro",
+      "energetic",
+      "dance",
+      "action",
+      "chase",
+      "workout",
+      "cyberpunk"
+    ],
+    "content": "Tempo 120-144 BPM elevates heart rate and urgency. Ideal for chase scenes, cyberpunk combat, euphoric dance moments, sports montages, and high-energy tech reveals. Tight 16th-note hi-hats and driving kick patterns reinforce intensity.",
+    "embed_text": "Energetic / Allegro Tempo Band (120-144 BPM). Category: tempo_rhythm_harmony. Tags: fast, allegro, energetic, dance, action, chase, workout, cyberpunk. Tempo 120-144 BPM elevates heart rate and urgency. Ideal for chase scenes, cyberpunk combat, euphoric dance moments, sports montages, and high-energy tech reveals. Tight 16th-note hi-hats and driving kick patterns reinforce intensity."
+  },
+  {
+    "id": "theory_tempo_presto_01",
+    "category": "tempo_rhythm_harmony",
+    "title": "Frantic / Presto Tempo Band (146-180 BPM)",
+    "tags": [
+      "presto",
+      "frantic",
+      "boss battle",
+      "dnb",
+      "panic",
+      "high adrenaline",
+      "metal"
+    ],
+    "content": "Tempo 146-180 BPM delivers maximum adrenaline, chaos, or precision speed. Suited for drum-and-bass escapes, climactic boss battles, thriller sprints, and intense action finales.",
+    "embed_text": "Frantic / Presto Tempo Band (146-180 BPM). Category: tempo_rhythm_harmony. Tags: presto, frantic, boss battle, dnb, panic, high adrenaline, metal. Tempo 146-180 BPM delivers maximum adrenaline, chaos, or precision speed. Suited for drum-and-bass escapes, climactic boss battles, thriller sprints, and intense action finales."
+  },
+  {
+    "id": "theory_meter_waltz_01",
+    "category": "tempo_rhythm_harmony",
+    "title": "3/4 Waltz & 6/8 Compound Sway Meters",
+    "tags": [
+      "waltz",
+      "3/4",
+      "6/8",
+      "sway",
+      "magical",
+      "fairy tale",
+      "romantic",
+      "folk"
+    ],
+    "content": "Triple meter (3/4) evokes graceful dancing, fairy-tale mystery, romance, and vintage elegance. Compound meter (6/8) adds a flowing emotional roll suited for sea voyages, folk ballads, dramatic sweeps, and lullabies.",
+    "embed_text": "3/4 Waltz & 6/8 Compound Sway Meters. Category: tempo_rhythm_harmony. Tags: waltz, 3/4, 6/8, sway, magical, fairy tale, romantic, folk. Triple meter (3/4) evokes graceful dancing, fairy-tale mystery, romance, and vintage elegance. Compound meter (6/8) adds a flowing emotional roll suited for sea voyages, folk ballads, dramatic sweeps, and lullabies."
+  },
+  {
+    "id": "theory_meter_odd_01",
+    "category": "tempo_rhythm_harmony",
+    "title": "Odd Meters (5/4, 7/8) for Tension & Intrigue",
+    "tags": [
+      "5/4",
+      "7/8",
+      "odd meter",
+      "spy",
+      "tension",
+      "uneasy",
+      "progressive",
+      "puzzle"
+    ],
+    "content": "Asymmetrical meters disrupt listener expectation, making them powerful for espionage thrillers, cerebral sci-fi, uneasy psychological suspense, and intricate stealth gameplay.",
+    "embed_text": "Odd Meters (5/4, 7/8) for Tension & Intrigue. Category: tempo_rhythm_harmony. Tags: 5/4, 7/8, odd meter, spy, tension, uneasy, progressive, puzzle. Asymmetrical meters disrupt listener expectation, making them powerful for espionage thrillers, cerebral sci-fi, uneasy psychological suspense, and intricate stealth gameplay."
+  },
+  {
+    "id": "theory_harmony_modes_01",
+    "category": "tempo_rhythm_harmony",
+    "title": "Emotional Guide to Musical Modes",
+    "tags": [
+      "modes",
+      "dorian",
+      "lydian",
+      "phrygian",
+      "minor",
+      "major",
+      "harmony",
+      "key"
+    ],
+    "content": "Ionian (Major): bright, hopeful, resolved. Lydian: wondrous, magical, sci-fi awe. Mixolydian: heroic, adventurous, open road. Dorian: moody yet hopeful, noir, bittersweet. Aeolian (Natural Minor): sad, serious, emotional. Phrygian: dark, exotic, menacing tension. Locrian: unstable, dread, horror.",
+    "embed_text": "Emotional Guide to Musical Modes. Category: tempo_rhythm_harmony. Tags: modes, dorian, lydian, phrygian, minor, major, harmony, key. Ionian (Major): bright, hopeful, resolved. Lydian: wondrous, magical, sci-fi awe. Mixolydian: heroic, adventurous, open road. Dorian: moody yet hopeful, noir, bittersweet. Aeolian (Natural Minor): sad, serious, emotional. Phrygian: dark, exotic, menacing tension. Locrian: unstable, dread, horror."
+  },
+  {
+    "id": "theory_scene_transitions_01",
+    "category": "tempo_rhythm_harmony",
+    "title": "Multi-Scene Musical Continuity Techniques",
+    "tags": [
+      "transition",
+      "continuity",
+      "storyboard",
+      "key",
+      "bpm",
+      "scene-wise",
+      "leitmotif"
+    ],
+    "content": "To score consecutive scenes smoothly: (1) Stay in the same or relative/neighboring key (Circle of Fifths) unless signalling a dramatic shock. (2) Shift BPM gradually by 8-18 BPM between connected beats. (3) Carry one shared anchor instrument (e.g., cello or analog pad) while evolving percussion and harmony for intensity progression.",
+    "embed_text": "Multi-Scene Musical Continuity Techniques. Category: tempo_rhythm_harmony. Tags: transition, continuity, storyboard, key, bpm, scene-wise, leitmotif. To score consecutive scenes smoothly: (1) Stay in the same or relative/neighboring key (Circle of Fifths) unless signalling a dramatic shock. (2) Shift BPM gradually by 8-18 BPM between connected beats. (3) Carry one shared anchor instrument (e.g., cello or analog pad) while evolving percussion and harmony for intensity progression."
+  }
+]

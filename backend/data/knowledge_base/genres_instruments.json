@@ -1,0 +1,86 @@
+[
+  {
+    "id": "genre_ambient_cinematic_01",
+    "category": "genres_instruments",
+    "title": "Ambient Cinematic Underscore",
+    "tags": ["ambient", "cinematic", "atmospheric", "drone", "underscore", "slow", "meditative"],
+    "content": "Best for background storytelling, sci-fi vistas, documentaries, and emotional pauses. Signature instruments: Evolving analog synth pads, granular textures, sub-bass drone, distant felt piano, bowed guitar. Tempo: 50-76 BPM. Production: Wide stereo image, long hall reverb, zero intrusive drums."
+  },
+  {
+    "id": "genre_lofi_hiphop_01",
+    "category": "genres_instruments",
+    "title": "Lo-Fi Hip-Hop / Chillhop",
+    "tags": ["lofi", "chill", "study", "cafe", "cozy", "relaxing", "beats", "rain"],
+    "content": "Best for study sessions, cozy indoor scenes, urban night walks, and vlogs. Signature instruments: Warm Rhodes electric piano, dusty boom-bap drums, jazzy guitar chords, muted bass, vinyl crackle, soft rain foley. Tempo: 70-88 BPM. Production: Gentle tape wobble, rolled-off highs, warm compression."
+  },
+  {
+    "id": "genre_synthwave_01",
+    "category": "genres_instruments",
+    "title": "Synthwave / Retrowave",
+    "tags": ["synthwave", "retro", "80s", "neon", "cyberpunk", "night drive", "electronic"],
+    "content": "Best for neon night drives, retro-futuristic cities, nostalgic sci-fi, and gaming. Signature instruments: Juno-style sawtooth pads, punchy gated reverb snare, rolling 16th-note analog bassline, sparkling lead synth arpeggios. Tempo: 88-118 BPM. Production: Crisp analog warmth, wide chorus effects."
+  },
+  {
+    "id": "genre_neoclassical_01",
+    "category": "genres_instruments",
+    "title": "Neo-Classical / Minimalist Piano & Strings",
+    "tags": ["neoclassical", "piano", "strings", "emotional", "minimalist", "drama", "intimate"],
+    "content": "Best for dramatic dialogue, bittersweet endings, biographies, and introspective montage. Signature instruments: Intimate upright or felt piano, warm legato cello, violin swells, subtle viola harmony. Tempo: 62-96 BPM. Production: Close-miked hammer/breath realism with warm chamber reverb."
+  },
+  {
+    "id": "genre_orchestral_epic_01",
+    "category": "genres_instruments",
+    "title": "Epic Orchestral Trailer Score",
+    "tags": ["orchestral", "epic", "trailer", "battle", "heroic", "cinematic", "action"],
+    "content": "Best for climactic reveals, boss battles, heroic journeys, and theatrical trailers. Signature instruments: Staccato low strings ostinato, French horns, brass swells, taiko drums, timpani, hybrid sub hits, soaring choir. Tempo: 92-136 BPM. Production: Massive dynamic range, structured build from quiet motif to climax."
+  },
+  {
+    "id": "genre_jazz_noir_01",
+    "category": "genres_instruments",
+    "title": "Jazz Noir / Dark Lounge",
+    "tags": ["jazz", "noir", "detective", "midnight", "smoke", "mystery", "urban"],
+    "content": "Best for crime dramas, rainy city alleys, late-night bars, and vintage mystery. Signature instruments: Muted trumpet, walking upright bass, brushed snare swing, sultry Rhodes or grand piano, tenor saxophone. Tempo: 60-84 BPM. Production: Smoky room ambience, sparse solo lines, swung triplet groove."
+  },
+  {
+    "id": "genre_acoustic_folk_01",
+    "category": "genres_instruments",
+    "title": "Indie Acoustic Folk",
+    "tags": ["folk", "acoustic", "indie", "warm", "nature", "travel", "organic", "campfire"],
+    "content": "Best for road trips, sunrise nature scenes, heartfelt friendships, and cozy storytelling. Signature instruments: Fingerpicked acoustic guitar, warm mandolin, soft brushed snare, upright bass, gentle harmonica or cello pad. Tempo: 78-112 BPM. Production: Natural wood resonance, intimate dry-warm mix."
+  },
+  {
+    "id": "genre_cyberpunk_industrial_01",
+    "category": "genres_instruments",
+    "title": "Cyberpunk / Dark Industrial Techno",
+    "tags": ["cyberpunk", "industrial", "dark", "dystopian", "electronic", "action", "chase"],
+    "content": "Best for dystopian chases, hacking montages, futuristic combat, and gritty nightlife. Signature instruments: Distorted reese bass, metallic percussive hits, gritty modular synth leads, driving 4-on-the-floor kick, glitch textures. Tempo: 110-136 BPM. Production: Heavy sidechain compression, sharp transients, dark reverb."
+  },
+  {
+    "id": "genre_world_ethnic_01",
+    "category": "genres_instruments",
+    "title": "Global Acoustic / World Fusion",
+    "tags": ["world", "travel", "desert", "bamboo", "flute", "ancient", "cultural", "spiritual"],
+    "content": "Best for ancient temples, expansive deserts, cultural journeys, and historical epics. Signature instruments: Duduk, oud, sitar, bansuri flute, frame drums (djembe/darbuka), atmospheric string drone. Tempo: 70-108 BPM. Production: Organic hand-percussion groove, modal phrasing, spacious hall decay."
+  },
+  {
+    "id": "genre_corporate_uplifting_01",
+    "category": "genres_instruments",
+    "title": "Modern Uplifting Indie-Electronic",
+    "tags": ["corporate", "tech", "product", "modern", "inspiring", "startup", "energetic"],
+    "content": "Best for product launches, tutorials, keynote intros, and optimistic brand videos. Signature instruments: Muted electric guitar harmonics, bright synth plucks, warm piano, tight electronic kick and clap, deep clean bass. Tempo: 108-124 BPM. Production: Polished, crisp midrange, clean non-fatiguing dynamics."
+  },
+  {
+    "id": "genre_dark_ambient_drone_01",
+    "category": "genres_instruments",
+    "title": "Dark Ambient / Sound Design Drone",
+    "tags": ["dark ambient", "horror", "cave", "void", "ominous", "dungeon", "drone"],
+    "content": "Best for horror corridors, underground ruins, psychological thrillers, and suspenseful intros. Signature instruments: Sub-bass rumbles, metallic bowed textures, distant resonant wind, ghostly stretched choirs, sparse low hits. Tempo: 40-62 BPM (mostly beatless). Production: Deep cavernous reverb, eerie stereo movement."
+  },
+  {
+    "id": "genre_post_rock_01",
+    "category": "genres_instruments",
+    "title": "Post-Rock / Atmospheric Build",
+    "tags": ["post-rock", "crescendo", "guitar", "emotional", "epic", "journey", "sweeping"],
+    "content": "Best for emotional transformations, mountain summits, sports documentaries, and triumphant finales. Signature instruments: Delay-drenched clean electric guitars, soaring tremolo chords, driving live drums, warm bass, optional subtle glockenspiel. Tempo: 92-128 BPM. Production: Slow build from whisper quiet to massive wall of sound."
+  }
+]

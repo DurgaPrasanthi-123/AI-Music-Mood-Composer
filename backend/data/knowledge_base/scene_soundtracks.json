@@ -1,0 +1,86 @@
+[
+  {
+    "id": "scene_rainy_noir_01",
+    "category": "scene_soundtracks",
+    "title": "Rainy Noir Alleyway / Detective Investigation",
+    "tags": ["rain", "noir", "detective", "alley", "night", "neon", "mystery", "city"],
+    "content": "Scene: Lone investigator walking through wet neon streets at midnight. Sound blueprint: Slow jazz noir or dark ambient underscore, 64-78 BPM, C minor / Dorian. Instruments: Muted trumpet, upright walking bass, brushed snare, soft Fender Rhodes, distant rain/vinyl texture. Intensity: Low to Medium-Low (3-4/10)."
+  },
+  {
+    "id": "scene_space_isolation_01",
+    "category": "scene_soundtracks",
+    "title": "Deep Space Isolation & Earth Vista",
+    "tags": ["space", "astronaut", "orbit", "stars", "cosmic", "lonely", "sci-fi", "cockpit"],
+    "content": "Scene: Astronaut drifting silently above Earth or gazing across nebulae. Sound blueprint: Ambient cinematic sci-fi, 54-70 BPM, D minor / Lydian swells. Instruments: Wide analog synth pads, distant felt piano, glass harmonica, sub-bass drone, ethereal wordless texture. Intensity: Low (2-3/10) with gentle wonder swell."
+  },
+  {
+    "id": "scene_rooftop_chase_01",
+    "category": "scene_soundtracks",
+    "title": "High-Speed Urban / Rooftop Chase",
+    "tags": ["chase", "action", "running", "rooftop", "escape", "fast", "thriller", "urgent"],
+    "content": "Scene: Sprinting across crowded streets or rain-slick rooftops under pursuit. Sound blueprint: Hybrid action electronic-orchestral, 128-146 BPM, E minor / Phrygian. Instruments: Driving 16th-note synth bass, tight breakbeat/taiko percussion, staccato low strings, aggressive brass stabs. Intensity: High (8-9/10)."
+  },
+  {
+    "id": "scene_cozy_cafe_study_01",
+    "category": "scene_soundtracks",
+    "title": "Cozy Rainy Cafe & Late-Night Study",
+    "tags": ["cafe", "coffee", "study", "reading", "cozy", "warm", "rainy", "evening"],
+    "content": "Scene: Warm wooden coffee shop with glowing lamps, rain tapping the window, focused reading. Sound blueprint: Lo-fi chillhop, 72-84 BPM, F major 7 / D minor 9. Instruments: Warm Rhodes chords, mellow jazz guitar, dusty boom-bap drums, soft bass, gentle vinyl crackle. Intensity: Low (2-3/10)."
+  },
+  {
+    "id": "scene_sunrise_summit_01",
+    "category": "scene_soundtracks",
+    "title": "Sunrise Over Mountain Summit / New Beginning",
+    "tags": ["sunrise", "mountain", "morning", "summit", "nature", "hopeful", "journey", "victory"],
+    "content": "Scene: Golden sunlight breaking over misty peaks after a long climb. Sound blueprint: Sweeping post-rock or uplifting orchestral-folk, 86-112 BPM, G major / Lydian. Instruments: Acoustic guitar harmonics, felt piano building into lush strings, French horn melody, warm rolling toms. Intensity: Builds from 3/10 to 8/10."
+  },
+  {
+    "id": "scene_haunted_corridor_01",
+    "category": "scene_soundtracks",
+    "title": "Haunted Corridor / Abandoned Mansion",
+    "tags": ["haunted", "corridor", "abandoned", "horror", "ghost", "flashlight", "dark", "tension"],
+    "content": "Scene: Slow footsteps down a flickering hallway in an abandoned building. Sound blueprint: Dark ambient horror underscore, 48-68 BPM free time, atonal/Locrian. Instruments: Bowed metal, sul ponticello string tremolos, detuned music box motif, low sub rumble, sudden empty silences. Intensity: Medium-High dread (6-7/10)."
+  },
+  {
+    "id": "scene_cyberpunk_nightdrive_01",
+    "category": "scene_soundtracks",
+    "title": "Neon Cyberpunk Highway Night Drive",
+    "tags": ["cyberpunk", "night drive", "highway", "neon", "car", "futuristic", "rain", "tokyo"],
+    "content": "Scene: Gliding down a rain-soaked futuristic freeway lit by holographic billboards. Sound blueprint: Synthwave / dark cyberpunk, 96-116 BPM, A minor. Instruments: Rolling analog arpeggiator, lush detuned synth pads, punchy gated snare, deep sub bass, shimmering lead hook. Intensity: Medium-High (6-7/10)."
+  },
+  {
+    "id": "scene_boss_battle_01",
+    "category": "scene_soundtracks",
+    "title": "Climactic Boss Battle / Final Showdown",
+    "tags": ["boss", "battle", "fight", "showdown", "final", "game", "epic", "war"],
+    "content": "Scene: Hero confronting a colossal foe in a burning arena. Sound blueprint: Epic hybrid orchestral metal/electronic, 138-165 BPM, D minor / Harmonic minor. Instruments: Massive taiko and industrial drums, chugging low strings/guitar, booming choir chants, heroic yet desperate brass fanfares. Intensity: Maximum (9-10/10)."
+  },
+  {
+    "id": "scene_farewell_dialogue_01",
+    "category": "scene_soundtracks",
+    "title": "Emotional Farewell / Quiet Goodbye",
+    "tags": ["farewell", "goodbye", "train station", "tears", "emotional", "ending", "drama"],
+    "content": "Scene: Two friends or lovers parting ways at dusk with unspoken words. Sound blueprint: Minimalist neo-classical, 58-72 BPM, E minor / G major relative shift. Instruments: Solo felt piano with natural pedal noise, entering solo cello counter-melody, delicate string swell near exit. Intensity: Low-Medium (3-5/10)."
+  },
+  {
+    "id": "scene_forest_exploration_01",
+    "category": "scene_soundtracks",
+    "title": "Enchanted Forest Exploration",
+    "tags": ["forest", "magical", "fantasy", "exploration", "nature", "trees", "adventure", "glow"],
+    "content": "Scene: Wandering through sunlit ancient woods filled with glowing spores and mystery. Sound blueprint: Fantasy orchestral folk, 80-98 BPM in 6/8 or 3/4, C Lydian / D Dorian. Instruments: Harp arpeggios, wooden flute, pizzicato strings, celesta sparkles, soft hand percussion. Intensity: Low-Medium (3-5/10)."
+  },
+  {
+    "id": "scene_product_launch_01",
+    "category": "scene_soundtracks",
+    "title": "Tech Product Reveal / Startup Keynote",
+    "tags": ["product", "launch", "tech", "keynote", "demo", "reveal", "modern", "sleek"],
+    "content": "Scene: Sleek hardware or software unveiling with crisp kinetic typography. Sound blueprint: Modern uplifting electronic/indie-tech, 114-126 BPM, A major. Instruments: Clean pulsing synth plucks, muted electric guitar, crisp minimalist beat, deep clean bass, rising filter sweeps on reveal. Intensity: Medium-High (6-7/10)."
+  },
+  {
+    "id": "scene_desert_caravan_01",
+    "category": "scene_soundtracks",
+    "title": "Vast Desert Horizon / Ancient Journey",
+    "tags": ["desert", "sand", "dunes", "ancient", "caravan", "heat", "sun", "journey"],
+    "content": "Scene: Travelers crossing golden dunes under a blazing sky toward distant ruins. Sound blueprint: World cinematic fusion, 74-92 BPM, D Phrygian / Harmonic minor. Instruments: Solo duduk or oud melody, atmospheric low string drone, frame drum/darbuka pulse, airy shimmer pad. Intensity: Medium (4-6/10)."
+  }
+]

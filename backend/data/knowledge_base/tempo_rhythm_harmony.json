@@ -1,0 +1,65 @@
+[
+  {
+    "id": "theory_tempo_largo_01",
+    "category": "tempo_rhythm_harmony",
+    "title": "Slow / Largo Tempo Band (40-66 BPM)",
+    "tags": ["slow", "largo", "adagio", "ambient", "sad", "calm", "meditative", "grief"],
+    "content": "Tempo 40-66 BPM feels spacious, solemn, contemplative, or dreamlike. Works best for grief, isolation, cosmic awe, sleep/meditation, and quiet dramatic reveals. Use sustained legato notes, sparse phrasing, and minimal percussion."
+  },
+  {
+    "id": "theory_tempo_andante_01",
+    "category": "tempo_rhythm_harmony",
+    "title": "Walking / Andante Tempo Band (68-92 BPM)",
+    "tags": ["andante", "moderate", "walking", "lofi", "nostalgic", "romantic", "steady"],
+    "content": "Tempo 68-92 BPM matches a calm heartbeat or leisurely walk. Ideal for lo-fi chillhop, nostalgic memories, intimate dialogue, jazz noir, and romantic underscores. Gentle swung 8th notes or brushed percussion keep movement unhurried."
+  },
+  {
+    "id": "theory_tempo_moderato_01",
+    "category": "tempo_rhythm_harmony",
+    "title": "Moderato / Groove Tempo Band (94-118 BPM)",
+    "tags": ["moderato", "groove", "synthwave", "journey", "adventure", "playful", "optimistic"],
+    "content": "Tempo 94-118 BPM creates forward momentum without panic. Ideal for exploration, road trips, synthwave night drives, upbeat podcasts, and lighthearted montage sequences."
+  },
+  {
+    "id": "theory_tempo_allegro_01",
+    "category": "tempo_rhythm_harmony",
+    "title": "Energetic / Allegro Tempo Band (120-144 BPM)",
+    "tags": ["fast", "allegro", "energetic", "dance", "action", "chase", "workout", "cyberpunk"],
+    "content": "Tempo 120-144 BPM elevates heart rate and urgency. Ideal for chase scenes, cyberpunk combat, euphoric dance moments, sports montages, and high-energy tech reveals. Tight 16th-note hi-hats and driving kick patterns reinforce intensity."
+  },
+  {
+    "id": "theory_tempo_presto_01",
+    "category": "tempo_rhythm_harmony",
+    "title": "Frantic / Presto Tempo Band (146-180 BPM)",
+    "tags": ["presto", "frantic", "boss battle", "dnb", "panic", "high adrenaline", "metal"],
+    "content": "Tempo 146-180 BPM delivers maximum adrenaline, chaos, or precision speed. Suited for drum-and-bass escapes, climactic boss battles, thriller sprints, and intense action finales."
+  },
+  {
+    "id": "theory_meter_waltz_01",
+    "category": "tempo_rhythm_harmony",
+    "title": "3/4 Waltz & 6/8 Compound Sway Meters",
+    "tags": ["waltz", "3/4", "6/8", "sway", "magical", "fairy tale", "romantic", "folk"],
+    "content": "Triple meter (3/4) evokes graceful dancing, fairy-tale mystery, romance, and vintage elegance. Compound meter (6/8) adds a flowing emotional roll suited for sea voyages, folk ballads, dramatic sweeps, and lullabies."
+  },
+  {
+    "id": "theory_meter_odd_01",
+    "category": "tempo_rhythm_harmony",
+    "title": "Odd Meters (5/4, 7/8) for Tension & Intrigue",
+    "tags": ["5/4", "7/8", "odd meter", "spy", "tension", "uneasy", "progressive", "puzzle"],
+    "content": "Asymmetrical meters disrupt listener expectation, making them powerful for espionage thrillers, cerebral sci-fi, uneasy psychological suspense, and intricate stealth gameplay."
+  },
+  {
+    "id": "theory_harmony_modes_01",
+    "category": "tempo_rhythm_harmony",
+    "title": "Emotional Guide to Musical Modes",
+    "tags": ["modes", "dorian", "lydian", "phrygian", "minor", "major", "harmony", "key"],
+    "content": "Ionian (Major): bright, hopeful, resolved. Lydian: wondrous, magical, sci-fi awe. Mixolydian: heroic, adventurous, open road. Dorian: moody yet hopeful, noir, bittersweet. Aeolian (Natural Minor): sad, serious, emotional. Phrygian: dark, exotic, menacing tension. Locrian: unstable, dread, horror."
+  },
+  {
+    "id": "theory_scene_transitions_01",
+    "category": "tempo_rhythm_harmony",
+    "title": "Multi-Scene Musical Continuity Techniques",
+    "tags": ["transition", "continuity", "storyboard", "key", "bpm", "scene-wise", "leitmotif"],
+    "content": "To score consecutive scenes smoothly: (1) Stay in the same or relative/neighboring key (Circle of Fifths) unless signalling a dramatic shock. (2) Shift BPM gradually by 8-18 BPM between connected beats. (3) Carry one shared anchor instrument (e.g., cello or analog pad) while evolving percussion and harmony for intensity progression."
+  }
+]
