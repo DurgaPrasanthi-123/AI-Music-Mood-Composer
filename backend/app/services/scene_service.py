@@ -14,6 +14,7 @@ from app.ai.prompt_templates import (
 )
 from app.core.database import db_manager, parse_object_id, serialize_doc
 from app.core.exceptions import AppError, NotFoundError
+from app.core.languages import normalize_language
 from app.models.composition_schemas import AnalyzeRequest
 from app.models.scene_schemas import (
     ContinuityPlanResponse,
@@ -45,6 +46,77 @@ _TRANSITION_LABELS: Dict[str, str] = {
     "energy_shift": "Gradual emotional/energy transition",
     "harmonic_bridge": "Harmonic key bridge",
     "silence_break": "Brief silence / dramatic break",
+}
+
+_LOCALIZED_TRANSITION_LABELS: Dict[str, Dict[str, str]] = {
+    "en": _TRANSITION_LABELS,
+    "te": {
+        "crossfade": "క్రాస్‌ఫేడ్",
+        "smooth_fade": "మృదువైన ఫేడ్-అవుట్ & ఫేడ్-ఇన్",
+        "tempo_ramp": "క్రమేణా టెంపో మార్పు",
+        "energy_shift": "క్రమేణా భావోద్వేగ/శక్తి మార్పు",
+        "harmonic_bridge": "హార్మోనిక్ కీ బ్రిడ్జ్",
+        "silence_break": "చిన్న నిశ్శబ్దం / నాటకీయ విరామం",
+    },
+    "hi": {
+        "crossfade": "क्रॉसफ़ेड",
+        "smooth_fade": "स्मूद फ़ेड-आउट और फ़ेड-इन",
+        "tempo_ramp": "क्रमिक टेम्पो परिवर्तन",
+        "energy_shift": "क्रमिक भावना/ऊर्जा परिवर्तन",
+        "harmonic_bridge": "हार्मोनिक की ब्रिज",
+        "silence_break": "संक्षिप्त मौन / नाटकीय विराम",
+    },
+    "ta": {
+        "crossfade": "கிராஸ்ஃபேட்",
+        "smooth_fade": "மென்மையான ஃபேட்-அவுட் & ஃபேட்-இன்",
+        "tempo_ramp": "படிப்படியான டெம்போ மாற்றம்",
+        "energy_shift": "படிப்படியான உணர்வு/ஆற்றல் மாற்றம்",
+        "harmonic_bridge": "ஹார்மோனிக் கீ பாலம்",
+        "silence_break": "குறுகிய அமைதி / நாடக இடைவெளி",
+    },
+    "es": {
+        "crossfade": "Fundido cruzado",
+        "smooth_fade": "Fundido de salida y entrada suave",
+        "tempo_ramp": "Transición gradual de tempo",
+        "energy_shift": "Transición gradual de emoción/energía",
+        "harmonic_bridge": "Puente armónico de tonalidad",
+        "silence_break": "Silencio breve / pausa dramática",
+    },
+    "fr": {
+        "crossfade": "Fondu enchaîné",
+        "smooth_fade": "Fondu sortant et entrant doux",
+        "tempo_ramp": "Transition progressive de tempo",
+        "energy_shift": "Transition progressive d'émotion/énergie",
+        "harmonic_bridge": "Pont harmonique de tonalité",
+        "silence_break": "Bref silence / pause dramatique",
+    },
+}
+
+_FALLBACK_ARC_TEMPLATES: Dict[str, tuple[str, str]] = {
+    "en": (
+        "Add at least two scenes to generate scene-to-scene transition guidance.",
+        "'{title}' progresses across {count} scenes from {first_emo} to {last_emo} using {t_count} planned musical transition(s).",
+    ),
+    "te": (
+        "సన్నివేశం నుండి సన్నివేశానికి మార్పు మార్గదర్శకత్వం కోసం కనీసం రెండు సన్నివేశాలను జోడించండి.",
+        "'{title}' {count} సన్నివేశాల ద్వారా {first_emo} నుండి {last_emo} వరకు {t_count} ప్రణాళికాబద్ధమైన సంగీత మార్పులతో సాగుతుంది.",
+    ),
+    "hi": (
+        "दृश्य-दर-दृश्य संक्रमण मार्गदर्शन बनाने के लिए कम से कम दो दृश्य जोड़ें।",
+        "'{title}' {count} दृश्यों में {first_emo} से {last_emo} तक {t_count} नियोजित संगीत संक्रमण(ओं) के साथ आगे बढ़ता है।",
+    ),
+    "ta": (
+        "காட்சியிலிருந்து காட்சிக்கு மாற்ற வழிகாட்டுதலை உருவாக்க குறைந்தது இரண்டு காட்சிகளைச் சேர்க்கவும்.",
+        "'{title}' {count} காட்சிகள் வழியாக {first_emo} இலிருந்து {last_emo} வரை {t_count} திட்டமிட்ட இசை மாற்றங்களுடன் செல்கிறது.",
+    ),
+    "es": (
+        "Añade al menos dos escenas para generar una guía de transición entre escenas.",
+        "'{title}' avanza a través de {count} escenas desde {first_emo} hasta {last_emo} con {t_count} transición(es) musical(es) planificada(s).",
+    ),
+    "fr": (
+        "Ajoutez au moins deux scènes pour générer un guide de transition entre scènes.",
+        "'{title}' progresse sur {count} scènes de {first_emo} à {last_emo} avec {t_count} transition(s) musicale(s) planifiée(s).",
+    ),
 }
 
 _PITCH_CLASS = {
@@ -227,6 +299,7 @@ async def create_project(user_id: str, payload: ProjectCreateRequest) -> Project
         "description": (payload.description or "").strip(),
         "project_type": payload.project_type,
         "overall_mood": (payload.overall_mood or "").strip(),
+        "language": normalize_language(payload.language),
         "scene_count": 0,
         "created_at": now,
         "updated_at": now,
@@ -293,6 +366,8 @@ async def update_project(user_id: str, project_id: str, payload: ProjectUpdateRe
     pid = parse_object_id(project_id, "project_id")
     uid = parse_object_id(user_id, "user_id")
     updates = {k: v for k, v in payload.model_dump(exclude_none=True).items()}
+    if "language" in updates:
+        updates["language"] = normalize_language(updates["language"])
     updates["updated_at"] = datetime.now(timezone.utc)
     res = await db.projects.find_one_and_update(
         {"_id": pid, "user_id": uid},
@@ -465,6 +540,7 @@ async def suggest_scene_music(
     if current.get("transition_note"):
         continuity_lines.append(f"Transition Goal: {current['transition_note']}")
 
+    lang = normalize_language(payload.language or proj.get("language"))
     prefs = payload.preferences.model_copy(
         update={"duration_sec": min(120, max(5, current.get("target_duration_sec", 30)))}
     )
@@ -472,6 +548,7 @@ async def suggest_scene_music(
         description=current["description"],
         scene_title=current["title"],
         desired_mood_hint=current.get("desired_mood_hint") or proj.get("overall_mood") or None,
+        language=lang,
         preferences=prefs,
         project_id=project_id,
         scene_id=scene_id,
@@ -537,7 +614,7 @@ def _scene_primary_concept(scene: SceneResponse):
     return None
 
 
-def _build_pair_metrics(a: SceneResponse, b: SceneResponse) -> SceneTransitionItem:
+def _build_pair_metrics(a: SceneResponse, b: SceneResponse, language: str = "en") -> SceneTransitionItem:
     """Compute exact musical deltas and a sensible fallback transition recommendation for A -> B."""
     ca = _scene_primary_concept(a)
     cb = _scene_primary_concept(b)
@@ -556,8 +633,72 @@ def _build_pair_metrics(a: SceneResponse, b: SceneResponse) -> SceneTransitionIt
     key_to = mpb.key_signature if mpb else None
     key_rel = _describe_key_relationship(key_from, key_to)
 
-    emo_a = (a.analysis.emotions.primary if a.analysis else None) or a.desired_mood_hint or "Unscored"
-    emo_b = (b.analysis.emotions.primary if b.analysis else None) or b.desired_mood_hint or "Unscored"
+    lang = normalize_language(language)
+    labels = _LOCALIZED_TRANSITION_LABELS.get(lang, _TRANSITION_LABELS)
+
+    unscored_map: Dict[str, str] = {
+        "en": "Unscored",
+        "te": "స్కోర్ చేయనిది",
+        "hi": "बिना स्कोर",
+        "ta": "இசைக்கப்படாதது",
+        "es": "Sin música",
+        "fr": "Sans musique",
+    }
+    key_rel_map: Dict[str, Dict[str, str]] = {
+        "en": {
+            "Same key": "Same key",
+            "Relative major/minor": "Relative major/minor",
+            "Adjacent fifth (smooth)": "Adjacent fifth (smooth)",
+            "Parallel major/minor": "Parallel major/minor",
+            "Contrasting key shift": "Contrasting key shift",
+            "Key change": "Key change",
+        },
+        "te": {
+            "Same key": "అదే కీ",
+            "Relative major/minor": "సంబంధిత మేజర్/మైనర్",
+            "Adjacent fifth (smooth)": "సమీప ఐదవ స్వరం (మృదువైనది)",
+            "Parallel major/minor": "సమాంతర మేజర్/మైనర్",
+            "Contrasting key shift": "విభిన్న కీ మార్పు",
+            "Key change": "కీ మార్పు",
+        },
+        "hi": {
+            "Same key": "वही की",
+            "Relative major/minor": "रिलेटिव मेजर/माइनर",
+            "Adjacent fifth (smooth)": "सन्निकट पंचम (सहज)",
+            "Parallel major/minor": "समानांतर मेजर/माइनर",
+            "Contrasting key shift": "विपरीत की परिवर्तन",
+            "Key change": "की परिवर्तन",
+        },
+        "ta": {
+            "Same key": "அதே கீ",
+            "Relative major/minor": "தொடர்புடைய மேஜர்/மைனர்",
+            "Adjacent fifth (smooth)": "அருகிலுள்ள ஐந்தாவது (மென்மையானது)",
+            "Parallel major/minor": "இணை மேஜர்/மைனர்",
+            "Contrasting key shift": "மாறுபட்ட கீ மாற்றம்",
+            "Key change": "கீ மாற்றம்",
+        },
+        "es": {
+            "Same key": "Misma tonalidad",
+            "Relative major/minor": "Relativa mayor/menor",
+            "Adjacent fifth (smooth)": "Quinta adyacente (suave)",
+            "Parallel major/minor": "Paralela mayor/menor",
+            "Contrasting key shift": "Cambio de tonalidad contrastante",
+            "Key change": "Cambio de tonalidad",
+        },
+        "fr": {
+            "Same key": "Même tonalité",
+            "Relative major/minor": "Relative majeure/mineure",
+            "Adjacent fifth (smooth)": "Quinte voisine (douce)",
+            "Parallel major/minor": "Parallèle majeure/mineure",
+            "Contrasting key shift": "Changement de tonalité contrasté",
+            "Key change": "Changement de tonalité",
+        },
+    }
+    unscored_label = unscored_map.get(lang, "Unscored")
+    key_rel_display = key_rel_map.get(lang, key_rel_map["en"]).get(key_rel, key_rel) if key_rel else None
+
+    emo_a = (a.analysis.emotions.primary if a.analysis else None) or a.desired_mood_hint or unscored_label
+    emo_b = (b.analysis.emotions.primary if b.analysis else None) or b.desired_mood_hint or unscored_label
     emotion_shift = f"{emo_a} → {emo_b}"
 
     inst_a = {i.lower(): i for i in (ca.instruments if ca else [])}
@@ -568,85 +709,429 @@ def _build_pair_metrics(a: SceneResponse, b: SceneResponse) -> SceneTransitionIt
     if any(w in note_lower for w in ("silence", "pause", "stop", "breath")):
         t_type = "silence_break"
         dur = 2
-        desc = (
-            f"Let '{a.title}' resolve to a brief pause before introducing '{b.title}' ({emotion_shift}) "
-            "for maximum dramatic contrast."
-        )
-        steps = [
-            f"Fade out '{a.title}' tail naturally over 1–2s into a brief quiet gap.",
-            f"Begin '{b.title}' cleanly on its opening motif.",
-        ]
+        if lang == "te":
+            desc = (
+                f"అత్యధిక నాటకీయ వ్యత్యాసం కోసం '{b.title}' ({emotion_shift}) ప్రారంభించే ముందు "
+                f"'{a.title}'ను చిన్న విరామానికి తీసుకురండి."
+            )
+            steps = [
+                f"'{a.title}' చివరి భాగాన్ని 1–2 సెకన్లలో సహజంగా తగ్గించి చిన్న నిశ్శబ్దం ఇవ్వండి.",
+                f"'{b.title}'ను దాని ప్రారంభ మోటిఫ్‌తో స్పష్టంగా మొదలుపెట్టండి.",
+            ]
+        elif lang == "hi":
+            desc = (
+                f"अधिकतम नाटकीय प्रभाव के लिए '{b.title}' ({emotion_shift}) शुरू करने से पहले "
+                f"'{a.title}' को एक संक्षिप्त विराम तक जाने दें।"
+            )
+            steps = [
+                f"'{a.title}' के अंतिम हिस्से को 1–2 सेकंड में स्वाभाविक रूप से धीमा कर संक्षिप्त मौन दें।",
+                f"'{b.title}' को उसके शुरुआती मोटिफ के साथ साफ़ तरीके से शुरू करें।",
+            ]
+        elif lang == "ta":
+            desc = (
+                f"அதிகபட்ச நாடக வேறுபாட்டிற்காக '{b.title}' ({emotion_shift}) தொடங்கும் முன் "
+                f"'{a.title}'ஐ ஒரு குறுகிய இடைவெளிக்கு கொண்டு வாருங்கள்."
+            )
+            steps = [
+                f"'{a.title}'ன் இறுதிப் பகுதியை 1–2 விநாடிகளில் இயல்பாகக் குறைத்து குறுகிய அமைதி கொடுங்கள்.",
+                f"'{b.title}'ஐ அதன் தொடக்க மோட்டிஃபுடன் தெளிவாக ஆரம்பிக்கவும்.",
+            ]
+        elif lang == "es":
+            desc = (
+                f"Deja que '{a.title}' se resuelva en una breve pausa antes de introducir "
+                f"'{b.title}' ({emotion_shift}) para lograr el máximo contraste dramático."
+            )
+            steps = [
+                f"Atenúa el final de '{a.title}' de forma natural durante 1–2s hacia un breve silencio.",
+                f"Inicia '{b.title}' con claridad desde su motivo de apertura.",
+            ]
+        elif lang == "fr":
+            desc = (
+                f"Laissez '{a.title}' se conclure sur une brève pause avant d'introduire "
+                f"'{b.title}' ({emotion_shift}) pour un contraste dramatique maximal."
+            )
+            steps = [
+                f"Faites décroître naturellement la fin de '{a.title}' sur 1–2s vers un bref silence.",
+                f"Lancez '{b.title}' nettement sur son motif d'ouverture.",
+            ]
+        else:
+            desc = (
+                f"Let '{a.title}' resolve to a brief pause before introducing '{b.title}' ({emotion_shift}) "
+                "for maximum dramatic contrast."
+            )
+            steps = [
+                f"Fade out '{a.title}' tail naturally over 1–2s into a brief quiet gap.",
+                f"Begin '{b.title}' cleanly on its opening motif.",
+            ]
     elif any(w in note_lower for w in ("fade out", "fade-out", "fade in", "fade-in")):
         t_type = "smooth_fade"
         dur = 3
-        desc = (
-            f"Use a gentle fade-out from '{a.title}' into a soft fade-in for '{b.title}' "
-            f"to give listeners space across the mood shift ({emotion_shift})."
-        )
-        steps = [
-            f"Apply a 2–3s fade-out at the end of '{a.title}'.",
-            f"Bring '{b.title}' in smoothly over 1.5–2.5s.",
-        ]
+        if lang == "te":
+            desc = (
+                f"భావోద్వేగ మార్పు ({emotion_shift}) మధ్య శ్రోతలకు విరామం ఇవ్వడానికి "
+                f"'{a.title}' నుండి '{b.title}'కు మృదువైన ఫేడ్-అవుట్ మరియు ఫేడ్-ఇన్ ఉపయోగించండి."
+            )
+            steps = [
+                f"'{a.title}' చివరిలో 2–3 సెకన్ల ఫేడ్-అవుట్ వర్తింపజేయండి.",
+                f"'{b.title}'ను 1.5–2.5 సెకన్లలో మృదువుగా ప్రవేశపెట్టండి.",
+            ]
+        elif lang == "hi":
+            desc = (
+                f"मनोदशा परिवर्तन ({emotion_shift}) के बीच श्रोताओं को स्थान देने के लिए "
+                f"'{a.title}' से '{b.title}' में हल्का फ़ेड-आउट और फ़ेड-इन उपयोग करें।"
+            )
+            steps = [
+                f"'{a.title}' के अंत में 2–3 सेकंड का फ़ेड-आउट लागू करें।",
+                f"'{b.title}' को 1.5–2.5 सेकंड में धीरे-धीरे प्रवेश कराएँ।",
+            ]
+        elif lang == "ta":
+            desc = (
+                f"உணர்வு மாற்றத்திற்கு ({emotion_shift}) இடமளிக்க '{a.title}' இலிருந்து "
+                f"'{b.title}'க்கு மென்மையான ஃபேட்-அவுட் மற்றும் ஃபேட்-இன் பயன்படுத்தவும்."
+            )
+            steps = [
+                f"'{a.title}'ன் இறுதியில் 2–3 விநாடி ஃபேட்-அவுட் செய்யவும்.",
+                f"'{b.title}'ஐ 1.5–2.5 விநாடிகளில் மென்மையாகக் கொண்டு வரவும்.",
+            ]
+        elif lang == "es":
+            desc = (
+                f"Usa un fundido de salida suave desde '{a.title}' hacia un fundido de entrada en '{b.title}' "
+                f"para dar respiro al cambio de ánimo ({emotion_shift})."
+            )
+            steps = [
+                f"Aplica un fundido de salida de 2–3s al final de '{a.title}'.",
+                f"Introduce '{b.title}' suavemente durante 1.5–2.5s.",
+            ]
+        elif lang == "fr":
+            desc = (
+                f"Utilisez un fondu sortant doux de '{a.title}' vers un fondu entrant pour '{b.title}' "
+                f"afin de laisser respirer le changement d'atmosphère ({emotion_shift})."
+            )
+            steps = [
+                f"Appliquez un fondu sortant de 2–3s à la fin de '{a.title}'.",
+                f"Faites entrer '{b.title}' en douceur sur 1.5–2.5s.",
+            ]
+        else:
+            desc = (
+                f"Use a gentle fade-out from '{a.title}' into a soft fade-in for '{b.title}' "
+                f"to give listeners space across the mood shift ({emotion_shift})."
+            )
+            steps = [
+                f"Apply a 2–3s fade-out at the end of '{a.title}'.",
+                f"Bring '{b.title}' in smoothly over 1.5–2.5s.",
+            ]
     elif energy_delta is not None and abs(energy_delta) >= 4:
         direction = "ramp up" if energy_delta > 0 else "ease down"
         t_type = "energy_shift"
         dur = 4
-        desc = (
-            f"Gradually {direction} energy from {energy_from}/10 to {energy_to}/10 between "
-            f"'{a.title}' and '{b.title}' ({emotion_shift})."
-        )
-        steps = [
-            f"Automate volume and layering to {direction} dynamics over the final 3–4s of '{a.title}'.",
-            f"Introduce or thin out percussion at the entry of '{b.title}'.",
-        ]
+        if lang == "te":
+            dir_te = "పెంచండి" if energy_delta > 0 else "తగ్గించండి"
+            desc = (
+                f"'{a.title}' మరియు '{b.title}' మధ్య శక్తిని {energy_from}/10 నుండి {energy_to}/10 వరకు "
+                f"క్రమేణా {dir_te} ({emotion_shift})."
+            )
+            steps = [
+                f"'{a.title}' చివరి 3–4 సెకన్లలో వాల్యూమ్ మరియు లేయరింగ్‌ను క్రమేణా {dir_te}.",
+                f"'{b.title}' ప్రారంభంలో పెర్కషన్‌ను ప్రవేశపెట్టండి లేదా తగ్గించండి.",
+            ]
+        elif lang == "hi":
+            dir_hi = "बढ़ाएँ" if energy_delta > 0 else "कम करें"
+            desc = (
+                f"'{a.title}' और '{b.title}' के बीच ऊर्जा को {energy_from}/10 से {energy_to}/10 तक "
+                f"धीरे-धीरे {dir_hi} ({emotion_shift})।"
+            )
+            steps = [
+                f"'{a.title}' के अंतिम 3–4 सेकंड में वॉल्यूम और लेयरिंग को धीरे-धीरे {dir_hi}।",
+                f"'{b.title}' की शुरुआत में परकशन को जोड़ें या हल्का करें।",
+            ]
+        elif lang == "ta":
+            dir_ta = "உயர்த்துங்கள்" if energy_delta > 0 else "குறையுங்கள்"
+            desc = (
+                f"'{a.title}' மற்றும் '{b.title}' இடையே ஆற்றலை {energy_from}/10 இலிருந்து {energy_to}/10 வரை "
+                f"படிப்படியாக {dir_ta} ({emotion_shift})."
+            )
+            steps = [
+                f"'{a.title}'ன் இறுதி 3–4 விநாடிகளில் ஒலியளவு மற்றும் அடுக்குகளை படிப்படியாக {dir_ta}.",
+                f"'{b.title}' தொடக்கத்தில் தாள வாத்தியங்களைச் சேர்க்கவும் அல்லது குறைக்கவும்.",
+            ]
+        elif lang == "es":
+            dir_es = "aumenta" if energy_delta > 0 else "reduce"
+            desc = (
+                f"De forma gradual {dir_es} la energía de {energy_from}/10 a {energy_to}/10 entre "
+                f"'{a.title}' y '{b.title}' ({emotion_shift})."
+            )
+            steps = [
+                f"Automatiza el volumen y las capas para ajustar la dinámica durante los últimos 3–4s de '{a.title}'.",
+                f"Introduce o aligera la percusión al entrar '{b.title}'.",
+            ]
+        elif lang == "fr":
+            dir_fr = "faites monter" if energy_delta > 0 else "faites descendre"
+            desc = (
+                f"Progressivement, {dir_fr} l'énergie de {energy_from}/10 à {energy_to}/10 entre "
+                f"'{a.title}' et '{b.title}' ({emotion_shift})."
+            )
+            steps = [
+                f"Automatisez le volume et les couches pour moduler la dynamique sur les 3–4 dernières secondes de '{a.title}'.",
+                f"Introduisez ou allégez les percussions à l'entrée de '{b.title}'.",
+            ]
+        else:
+            desc = (
+                f"Gradually {direction} energy from {energy_from}/10 to {energy_to}/10 between "
+                f"'{a.title}' and '{b.title}' ({emotion_shift})."
+            )
+            steps = [
+                f"Automate volume and layering to {direction} dynamics over the final 3–4s of '{a.title}'.",
+                f"Introduce or thin out percussion at the entry of '{b.title}'.",
+            ]
     elif bpm_delta is not None and abs(bpm_delta) >= 20:
         direction = "accelerate" if bpm_delta > 0 else "decelerate"
         t_type = "tempo_ramp"
         dur = 4
-        desc = (
-            f"Bridge the tempo shift ({bpm_from} BPM → {bpm_to} BPM) with a gentle {direction} cue "
-            f"or sustained pad before '{b.title}' locks into its groove."
-        )
-        steps = [
-            f"Drop hard beats on the final bar of '{a.title}' and hold a sustained harmonic bed.",
-            f"Re-enter rhythmic pulse at {bpm_to} BPM for '{b.title}'.",
-        ]
+        if lang == "te":
+            dir_te = "వేగాన్ని పెంచుతూ" if bpm_delta > 0 else "వేగాన్ని తగ్గిస్తూ"
+            desc = (
+                f"'{b.title}' తన లయలోకి రావడానికి ముందు టెంపో మార్పును ({bpm_from} BPM → {bpm_to} BPM) "
+                f"{dir_te} మృదువైన ప్యాడ్‌తో అనుసంధానించండి."
+            )
+            steps = [
+                f"'{a.title}' చివరి బార్‌లో కఠిన బీట్‌లను తగ్గించి స్థిరమైన హార్మోనిక్ ప్యాడ్ ఉంచండి.",
+                f"'{b.title}' కోసం {bpm_to} BPM వద్ద లయను మళ్లీ ప్రారంభించండి.",
+            ]
+        elif lang == "hi":
+            dir_hi = "तेज़" if bpm_delta > 0 else "धीमा"
+            desc = (
+                f"'{b.title}' के अपनी लय में आने से पहले टेम्पो परिवर्तन ({bpm_from} BPM → {bpm_to} BPM) को "
+                f"धीरे-धीरे {dir_hi} करते हुए सस्टेन्ड पैड से जोड़ें।"
+            )
+            steps = [
+                f"'{a.title}' के अंतिम बार में तेज़ बीट हटाकर स्थिर हार्मोनिक पैड रखें।",
+                f"'{b.title}' के लिए {bpm_to} BPM पर ताल फिर से शुरू करें।",
+            ]
+        elif lang == "ta":
+            dir_ta = "வேகப்படுத்தி" if bpm_delta > 0 else "மெதுவாக்கி"
+            desc = (
+                f"'{b.title}' தன் தாளத்தில் நுழைவதற்கு முன் டெம்போ மாற்றத்தை ({bpm_from} BPM → {bpm_to} BPM) "
+                f"மென்மையாக {dir_ta} ஒரு நீடித்த பேடுடன் இணையுங்கள்."
+            )
+            steps = [
+                f"'{a.title}'ன் இறுதி பாரில் கடுமையான பீட்களை நிறுத்தி நிலையான ஹார்மோனிக் பேட் வைத்திருக்கவும்.",
+                f"'{b.title}'க்காக {bpm_to} BPM இல் தாளத்தை மீண்டும் தொடங்கவும்.",
+            ]
+        elif lang == "es":
+            dir_es = "acelerar" if bpm_delta > 0 else "desacelerar"
+            desc = (
+                f"Suaviza el cambio de tempo ({bpm_from} BPM → {bpm_to} BPM) con un matiz para {dir_es} "
+                f"o un pad sostenido antes de que '{b.title}' entre en su ritmo."
+            )
+            steps = [
+                f"Retira los golpes fuertes en el último compás de '{a.title}' y mantén una base armónica.",
+                f"Retoma el pulso rítmico a {bpm_to} BPM para '{b.title}'.",
+            ]
+        elif lang == "fr":
+            dir_fr = "accélérer" if bpm_delta > 0 else "ralentir"
+            desc = (
+                f"Assurez la transition de tempo ({bpm_from} BPM → {bpm_to} BPM) avec un indice pour {dir_fr} "
+                f"ou une nappe tenue avant que '{b.title}' ne s'installe."
+            )
+            steps = [
+                f"Retirez les percussions marquées sur la dernière mesure de '{a.title}' et tenez un lit harmonique.",
+                f"Relancez la pulsation rythmique à {bpm_to} BPM pour '{b.title}'.",
+            ]
+        else:
+            desc = (
+                f"Bridge the tempo shift ({bpm_from} BPM → {bpm_to} BPM) with a gentle {direction} cue "
+                f"or sustained pad before '{b.title}' locks into its groove."
+            )
+            steps = [
+                f"Drop hard beats on the final bar of '{a.title}' and hold a sustained harmonic bed.",
+                f"Re-enter rhythmic pulse at {bpm_to} BPM for '{b.title}'.",
+            ]
     elif key_rel in {"Same key", "Relative major/minor", "Adjacent fifth (smooth)"}:
         t_type = "crossfade"
         dur = 3
-        desc = (
-            f"Smoothly crossfade '{a.title}' into '{b.title}' — compatible harmony ({key_rel}) "
-            f"supports a seamless overlap ({emotion_shift})."
-        )
-        steps = [
-            f"Overlap the final 3s of '{a.title}' with the first 3s of '{b.title}'.",
-            "Use an equal-power crossfade curve so perceived loudness stays even.",
-        ]
+        if lang == "te":
+            desc = (
+                f"'{a.title}'ను '{b.title}'లోకి మృదువుగా క్రాస్‌ఫేడ్ చేయండి — అనుకూల హార్మొనీ ({key_rel_display}) "
+                f"అతుకులు లేని మార్పును ({emotion_shift}) ఇస్తుంది."
+            )
+            steps = [
+                f"'{a.title}' చివరి 3 సెకన్లను '{b.title}' మొదటి 3 సెకన్లతో ఓవర్‌ల్యాప్ చేయండి.",
+                "శబ్ద స్థాయి సమానంగా ఉండేలా ఈక్వల్-పవర్ క్రాస్‌ఫేడ్ కర్వ్ ఉపయోగించండి.",
+            ]
+        elif lang == "hi":
+            desc = (
+                f"'{a.title}' को '{b.title}' में स्मूद क्रॉसफ़ेड करें — अनुकूल हार्मनी ({key_rel_display}) "
+                f"सहज ओवरलैप ({emotion_shift}) में मदद करती है।"
+            )
+            steps = [
+                f"'{a.title}' के अंतिम 3 सेकंड को '{b.title}' के पहले 3 सेकंड के साथ ओवरलैप करें।",
+                "ध्वनि स्तर संतुलित रखने के लिए इक्वल-पावर क्रॉसफ़ेड कर्व उपयोग करें।",
+            ]
+        elif lang == "ta":
+            desc = (
+                f"'{a.title}'ஐ '{b.title}'க்குள் மென்மையாக கிராஸ்ஃபேட் செய்யவும் — இணக்கமான ஹார்மனி ({key_rel_display}) "
+                f"இயல்பான மாற்றத்தை ({emotion_shift}) வழங்குகிறது."
+            )
+            steps = [
+                f"'{a.title}'ன் இறுதி 3 விநாடிகளை '{b.title}'ன் முதல் 3 விநாடிகளுடன் இணைக்கவும்.",
+                "ஒலி அளவு சமமாக இருக்க ஈக்வல்-பவர் கிராஸ்ஃபேட் வளைவைப் பயன்படுத்தவும்.",
+            ]
+        elif lang == "es":
+            desc = (
+                f"Realiza un fundido cruzado suave de '{a.title}' a '{b.title}' — la armonía compatible ({key_rel_display}) "
+                f"permite una superposición fluida ({emotion_shift})."
+            )
+            steps = [
+                f"Superpón los últimos 3s de '{a.title}' con los primeros 3s de '{b.title}'.",
+                "Usa una curva de fundido cruzado de igual potencia para mantener el volumen parejo.",
+            ]
+        elif lang == "fr":
+            desc = (
+                f"Effectuez un fondu enchaîné fluide de '{a.title}' vers '{b.title}' — l'harmonie compatible ({key_rel_display}) "
+                f"favorise un recouvrement naturel ({emotion_shift})."
+            )
+            steps = [
+                f"Superposez les 3 dernières secondes de '{a.title}' avec les 3 premières de '{b.title}'.",
+                "Utilisez une courbe de fondu à puissance égale pour conserver un niveau perçu constant.",
+            ]
+        else:
+            desc = (
+                f"Smoothly crossfade '{a.title}' into '{b.title}' — compatible harmony ({key_rel}) "
+                f"supports a seamless overlap ({emotion_shift})."
+            )
+            steps = [
+                f"Overlap the final 3s of '{a.title}' with the first 3s of '{b.title}'.",
+                "Use an equal-power crossfade curve so perceived loudness stays even.",
+            ]
     elif key_from and key_to and key_rel == "Contrasting key shift":
         t_type = "harmonic_bridge"
         dur = 3
-        desc = (
-            f"Soften the key change ({key_from} → {key_to}) with a neutral pad or reverb tail "
-            f"before bringing in '{b.title}'."
-        )
-        steps = [
-            f"Filter out bright melodic leads near the end of '{a.title}'.",
-            f"Let a reverb tail or neutral drone bridge into '{b.title}' ({key_to}).",
-        ]
+        if lang == "te":
+            desc = (
+                f"'{b.title}' ప్రారంభించే ముందు తటస్థ ప్యాడ్ లేదా రివర్బ్ టెయిల్‌తో "
+                f"కీ మార్పును ({key_from} → {key_to}) మృదువుగా చేయండి."
+            )
+            steps = [
+                f"'{a.title}' చివరలో ప్రకాశవంతమైన మెలోడీ లీడ్స్‌ను ఫిల్టర్ చేయండి.",
+                f"రివర్బ్ టెయిల్ లేదా న్యూట్రల్ డ్రోన్‌తో '{b.title}' ({key_to})లోకి మార్చండి.",
+            ]
+        elif lang == "hi":
+            desc = (
+                f"'{b.title}' लाने से पहले न्यूट्रल पैड या रीवर्ब टेल के साथ "
+                f"की परिवर्तन ({key_from} → {key_to}) को मुलायम बनाएँ।"
+            )
+            steps = [
+                f"'{a.title}' के अंत में चमकदार मेलॉडी लीड्स को फ़िल्टर करें।",
+                f"रीवर्ब टेल या न्यूट्रल ड्रोन से '{b.title}' ({key_to}) में प्रवेश कराएँ।",
+            ]
+        elif lang == "ta":
+            desc = (
+                f"'{b.title}'ஐ கொண்டு வரும் முன் நியூட்ரல் பேட் அல்லது ரிவெர்ப் டெயில் கொண்டு "
+                f"கீ மாற்றத்தை ({key_from} → {key_to}) மென்மையாக்குங்கள்."
+            )
+            steps = [
+                f"'{a.title}'ன் இறுதியில் பிரகாசமான மெலோடி லீடுகளை வடிகட்டவும்.",
+                f"ரிவெர்ப் டெயில் அல்லது நியூட்ரல் ட்ரோன் மூலம் '{b.title}' ({key_to})க்குள் நுழையவும்.",
+            ]
+        elif lang == "es":
+            desc = (
+                f"Suaviza el cambio de tonalidad ({key_from} → {key_to}) con un pad neutro o cola de reverb "
+                f"antes de introducir '{b.title}'."
+            )
+            steps = [
+                f"Filtra las melodías brillantes cerca del final de '{a.title}'.",
+                f"Deja que una cola de reverb o drone neutro enlace con '{b.title}' ({key_to}).",
+            ]
+        elif lang == "fr":
+            desc = (
+                f"Adoucissez le changement de tonalité ({key_from} → {key_to}) avec une nappe neutre ou une réverbération "
+                f"avant d'introduire '{b.title}'."
+            )
+            steps = [
+                f"Filtrez les mélodies brillantes vers la fin de '{a.title}'.",
+                f"Laissez une queue de réverbération ou un bourdon neutre relier vers '{b.title}' ({key_to}).",
+            ]
+        else:
+            desc = (
+                f"Soften the key change ({key_from} → {key_to}) with a neutral pad or reverb tail "
+                f"before bringing in '{b.title}'."
+            )
+            steps = [
+                f"Filter out bright melodic leads near the end of '{a.title}'.",
+                f"Let a reverb tail or neutral drone bridge into '{b.title}' ({key_to}).",
+            ]
     else:
         t_type = "smooth_fade"
         dur = 3
-        desc = (
-            f"Transition smoothly from '{a.title}' to '{b.title}' ({emotion_shift}) "
-            "using a gentle fade-out and fade-in."
-        )
-        steps = [
-            f"Fade '{a.title}' out cleanly over the final 2–3s.",
-            f"Fade '{b.title}' in smoothly to establish the new mood.",
-        ]
+        if lang == "te":
+            desc = (
+                f"మృదువైన ఫేడ్-అవుట్ మరియు ఫేడ్-ఇన్ ఉపయోగించి '{a.title}' నుండి "
+                f"'{b.title}'కు ({emotion_shift}) సున్నితంగా మారండి."
+            )
+            steps = [
+                f"'{a.title}'ను చివరి 2–3 సెకన్లలో స్పష్టంగా ఫేడ్-అవుట్ చేయండి.",
+                f"కొత్త మూడ్‌ను ఏర్పరచడానికి '{b.title}'ను మృదువుగా ఫేడ్-ఇన్ చేయండి.",
+            ]
+        elif lang == "hi":
+            desc = (
+                f"हल्के फ़ेड-आउट और फ़ेड-इन के साथ '{a.title}' से "
+                f"'{b.title}' ({emotion_shift}) में सहजता से जाएँ।"
+            )
+            steps = [
+                f"'{a.title}' को अंतिम 2–3 सेकंड में साफ़ तरीके से फ़ेड-आउट करें।",
+                f"नए मूड को स्थापित करने के लिए '{b.title}' को धीरे-धीरे फ़ेड-इन करें।",
+            ]
+        elif lang == "ta":
+            desc = (
+                f"மென்மையான ஃபேட்-அவுட் மற்றும் ஃபேட்-இன் மூலம் '{a.title}' இலிருந்து "
+                f"'{b.title}'க்கு ({emotion_shift}) சீராக மாறவும்."
+            )
+            steps = [
+                f"'{a.title}'ஐ இறுதி 2–3 விநாடிகளில் தெளிவாக ஃபேட்-அவுட் செய்யவும்.",
+                f"புதிய உணர்வை உருவாக்க '{b.title}'ஐ மென்மையாக ஃபேட்-இன் செய்யவும்.",
+            ]
+        elif lang == "es":
+            desc = (
+                f"Realiza una transición fluida de '{a.title}' a '{b.title}' ({emotion_shift}) "
+                "mediante un fundido de salida y entrada suave."
+            )
+            steps = [
+                f"Atenúa '{a.title}' limpiamente durante los últimos 2–3s.",
+                f"Introduce '{b.title}' suavemente para establecer el nuevo ambiente.",
+            ]
+        elif lang == "fr":
+            desc = (
+                f"Passez en douceur de '{a.title}' à '{b.title}' ({emotion_shift}) "
+                "avec un fondu sortant et entrant progressif."
+            )
+            steps = [
+                f"Faites disparaître '{a.title}' proprement sur les 2–3 dernières secondes.",
+                f"Faites entrer '{b.title}' en douceur pour installer la nouvelle ambiance.",
+            ]
+        else:
+            desc = (
+                f"Transition smoothly from '{a.title}' to '{b.title}' ({emotion_shift}) "
+                "using a gentle fade-out and fade-in."
+            )
+            steps = [
+                f"Fade '{a.title}' out cleanly over the final 2–3s.",
+                f"Fade '{b.title}' in smoothly to establish the new mood.",
+            ]
 
     if shared_instruments:
-        steps.append(f"Carry {', '.join(shared_instruments)} forward as an anchor timbre.")
+        joined = ", ".join(shared_instruments)
+        if lang == "te":
+            steps.append(f"{joined}ను అనుసంధాన వాయిద్యంగా ముందుకు తీసుకెళ్లండి.")
+        elif lang == "hi":
+            steps.append(f"{joined} को एंकर वाद्ययंत्र के रूप में आगे बढ़ाएँ।")
+        elif lang == "ta":
+            steps.append(f"{joined}ஐ இணைக்கும் இசைக்கருவியாகத் தொடர்ந்து பயன்படுத்துங்கள்.")
+        elif lang == "es":
+            steps.append(f"Mantén {joined} como timbre de anclaje.")
+        elif lang == "fr":
+            steps.append(f"Conservez {joined} comme timbre d'ancrage.")
+        else:
+            steps.append(f"Carry {joined} forward as an anchor timbre.")
 
     return SceneTransitionItem(
         from_scene_id=a.id,
@@ -656,7 +1141,7 @@ def _build_pair_metrics(a: SceneResponse, b: SceneResponse) -> SceneTransitionIt
         from_title=a.title,
         to_title=b.title,
         transition_type=t_type,  # type: ignore[arg-type]
-        transition_label=_TRANSITION_LABELS[t_type],
+        transition_label=labels.get(t_type, _TRANSITION_LABELS[t_type]),
         recommended_duration_sec=dur,
         bpm_from=bpm_from,
         bpm_to=bpm_to,
@@ -678,23 +1163,30 @@ def build_fallback_continuity_plan(
     project_id: str,
     project_title: str,
     scenes: List[SceneResponse],
+    language: str = "en",
 ) -> ContinuityPlanResponse:
     """Build a deterministic local continuity plan when Groq is unavailable or unconfigured."""
+    lang = normalize_language(language)
     ordered = sorted(scenes, key=lambda s: (s.order_index, s.created_at))
     transitions = [
-        _build_pair_metrics(ordered[i], ordered[i + 1]) for i in range(len(ordered) - 1)
+        _build_pair_metrics(ordered[i], ordered[i + 1], language=lang) for i in range(len(ordered) - 1)
     ]
+    empty_tpl, summary_tpl = _FALLBACK_ARC_TEMPLATES.get(lang, _FALLBACK_ARC_TEMPLATES["en"])
     if not transitions:
-        summary = "Add at least two scenes to generate scene-to-scene transition guidance."
+        summary = empty_tpl
     else:
         first_emo = (ordered[0].analysis.emotions.primary if ordered[0].analysis else None) or ordered[0].desired_mood_hint or "opening mood"
         last_emo = (ordered[-1].analysis.emotions.primary if ordered[-1].analysis else None) or ordered[-1].desired_mood_hint or "closing mood"
-        summary = (
-            f"'{project_title}' progresses across {len(ordered)} scenes from {first_emo} to {last_emo} "
-            f"using {len(transitions)} planned musical transition(s)."
+        summary = summary_tpl.format(
+            title=project_title,
+            count=len(ordered),
+            first_emo=first_emo,
+            last_emo=last_emo,
+            t_count=len(transitions),
         )
     return ContinuityPlanResponse(
         project_id=project_id,
+        language=lang,
         source="fallback",
         model_used=None,
         overall_arc_summary=summary,
@@ -720,11 +1212,13 @@ async def generate_project_continuity_plan(
         .sort([("order_index", 1), ("created_at", 1)])
         .to_list(length=200)
     )
+    lang = normalize_language(proj.get("language"))
     scenes = await _hydrate_scenes(db, user_id, scene_docs)
     plan = build_fallback_continuity_plan(
         project_id=project_id,
         project_title=proj.get("title", "Project"),
         scenes=scenes,
+        language=lang,
     )
 
     if plan.transitions and groq_client.is_configured:
@@ -749,6 +1243,7 @@ async def generate_project_continuity_plan(
                     project_title=proj.get("title", "Project"),
                     overall_mood=proj.get("overall_mood", ""),
                     pairs_summary="\n".join(pair_lines),
+                    language=lang,
                 ),
                 temperature=0.5,
                 max_tokens=1600,
