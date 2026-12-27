@@ -2,15 +2,15 @@ import { Loader2 } from 'lucide-react';
 
 const VARIANTS = {
   primary:
-    'bg-gradient-to-r from-indigo-500 to-violet-500 text-white shadow-lg shadow-indigo-500/25 hover:from-indigo-400 hover:to-violet-400 border border-indigo-400/30',
+    'bg-gradient-to-r from-ocean-600 to-ocean-500 text-white shadow-ocean hover:from-ocean-500 hover:to-ocean-400 border border-ocean-500/40 dark:from-ocean-500 dark:to-sky-500 dark:hover:from-ocean-400 dark:hover:to-sky-400 dark:border-ocean-300/30',
   secondary:
-    'bg-studio-800 text-slate-100 hover:bg-studio-700 border border-studio-600/80',
+    'bg-surface-card text-ink-primary hover:bg-surface-card-alt hover:border-ocean-400/60 border border-line shadow-sm',
   ghost:
-    'bg-transparent text-slate-300 hover:bg-studio-800/80 hover:text-white border border-transparent',
+    'bg-transparent text-ink-secondary hover:bg-ocean-soft/60 hover:text-ink-primary border border-transparent',
   danger:
-    'bg-rose-500/15 text-rose-300 hover:bg-rose-500/25 border border-rose-500/30',
+    'bg-rose-50 text-rose-700 hover:bg-rose-100 border border-rose-200 dark:bg-rose-500/15 dark:text-rose-200 dark:hover:bg-rose-500/25 dark:border-rose-500/35',
   cyan:
-    'bg-cyan-500/15 text-cyan-200 hover:bg-cyan-500/25 border border-cyan-400/30',
+    'bg-ocean-soft text-ocean-800 hover:bg-ocean-200/80 border border-ocean-200 dark:bg-ocean-500/15 dark:text-ocean-200 dark:hover:bg-ocean-500/25 dark:border-ocean-400/35',
 };
 
 const SIZES = {
@@ -33,7 +33,7 @@ export default function Button({
     <button
       type={type}
       disabled={disabled || loading}
-      className={`inline-flex items-center justify-center font-medium transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 ${VARIANTS[variant] || VARIANTS.primary} ${SIZES[size] || SIZES.md} ${className}`}
+      className={`inline-flex items-center justify-center font-medium transition-all duration-200 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 ${VARIANTS[variant] || VARIANTS.primary} ${SIZES[size] || SIZES.md} ${className}`}
       {...props}
     >
       {loading && <Loader2 className="h-4 w-4 animate-spin" />}

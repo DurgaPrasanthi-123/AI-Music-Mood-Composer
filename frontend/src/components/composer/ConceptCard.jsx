@@ -8,43 +8,49 @@ export default function ConceptCard({ concept, active, onSelect }) {
     <button
       type="button"
       onClick={() => onSelect(concept.concept_id)}
-      className={`group flex h-full flex-col rounded-2xl border p-4 text-left transition ${
+      aria-pressed={active}
+      className={`group flex h-full flex-col rounded-2xl border p-5 text-left transition-all duration-200 ${
         active
-          ? 'border-indigo-400 bg-indigo-500/10 shadow-lg shadow-indigo-500/15 ring-1 ring-indigo-400/40'
-          : 'border-studio-700/80 bg-studio-900/70 hover:border-studio-600 hover:bg-studio-850'
+          ? 'border-ocean-500 bg-ocean-soft/45 shadow-ocean ring-2 ring-ocean-500/20 dark:border-ocean-400 dark:bg-ocean-500/15 dark:ring-ocean-400/25'
+          : 'border-line-subtle bg-surface-card shadow-card hover:-translate-y-0.5 hover:border-ocean-400/60 hover:shadow-ocean dark:bg-surface-card/90 dark:shadow-card-dark'
       }`}
     >
       <div className="flex items-start justify-between gap-2">
-        <Badge tone={active ? 'indigo' : 'cyan'}>{concept.style_label}</Badge>
+        <Badge tone={active ? 'ocean' : 'cyan'}>{concept.style_label}</Badge>
         {active && (
-          <span className="flex h-5 w-5 items-center justify-center rounded-full bg-indigo-500 text-white">
-            <Check className="h-3 w-3" />
+          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-gradient-to-br from-ocean-600 to-ocean-400 text-white shadow-sm">
+            <Check className="h-3.5 w-3.5" />
           </span>
         )}
       </div>
 
-      <h4 className="mt-3 text-base font-semibold text-white">{concept.title}</h4>
-      <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-slate-400">{concept.rationale}</p>
+      <h4 className="mt-3 text-base font-semibold text-ink-primary">{concept.title}</h4>
+      <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-ink-secondary">
+        {concept.rationale}
+      </p>
 
       <div className="mt-3 flex flex-wrap gap-1.5">
         {(concept.genres || []).map((g) => (
-          <span key={g} className="rounded-md bg-studio-800 px-2 py-0.5 text-[11px] text-slate-300">
+          <span
+            key={g}
+            className="rounded-lg border border-line-subtle bg-surface-card-alt px-2.5 py-0.5 text-[11px] font-medium text-ink-secondary"
+          >
             {g}
           </span>
         ))}
       </div>
 
-      <div className="mt-auto grid grid-cols-3 gap-2 border-t border-studio-700/60 pt-3 text-[11px] text-slate-300">
+      <div className="mt-auto grid grid-cols-3 gap-2 border-t border-line-subtle pt-3.5 text-[11px] font-medium text-ink-secondary">
         <div className="flex items-center gap-1">
-          <Gauge className="h-3.5 w-3.5 text-cyan-400" />
+          <Gauge className="h-3.5 w-3.5 shrink-0 text-ocean-accent" />
           <span className="tabular-nums">{mp.tempo_bpm} BPM</span>
         </div>
         <div className="flex items-center gap-1">
-          <Activity className="h-3.5 w-3.5 text-amber-400" />
+          <Activity className="h-3.5 w-3.5 shrink-0 text-amber-500 dark:text-amber-400" />
           <span>{mp.intensity_score}/10</span>
         </div>
         <div className="flex items-center gap-1 truncate">
-          <Music2 className="h-3.5 w-3.5 shrink-0 text-violet-400" />
+          <Music2 className="h-3.5 w-3.5 shrink-0 text-sky-600 dark:text-sky-400" />
           <span className="truncate">{mp.key_signature}</span>
         </div>
       </div>

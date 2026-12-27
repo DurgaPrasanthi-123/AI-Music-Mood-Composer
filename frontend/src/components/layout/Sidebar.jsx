@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router-dom';
-import { Clapperboard, Clock, Home, Library, Sparkles, X } from 'lucide-react';
+import { AudioWaveform, Clapperboard, Clock, Home, Library, Sparkles, X } from 'lucide-react';
 
 const NAV_ITEMS = [
   { to: '/', label: 'Overview', icon: Home, end: true },
@@ -14,25 +14,36 @@ export default function Sidebar({ open, onClose }) {
     <>
       {open && (
         <div
-          className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm lg:hidden"
+          className="fixed inset-0 z-40 bg-navy-950/60 backdrop-blur-sm transition-opacity lg:hidden"
+          aria-hidden="true"
           onClick={onClose}
         />
       )}
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex w-60 shrink-0 flex-col border-r border-studio-700/70 bg-studio-950/95 p-4 transition-transform lg:sticky lg:top-16 lg:z-20 lg:h-[calc(100vh-4rem)] lg:translate-x-0 ${
+        className={`ocean-sidebar fixed inset-y-0 left-0 z-50 flex w-64 shrink-0 flex-col p-4 shadow-2xl transition-all duration-200 ease-out lg:sticky lg:top-16 lg:z-20 lg:h-[calc(100vh-4rem)] lg:w-60 lg:translate-x-0 lg:shadow-none ${
           open ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
-        <div className="mb-4 flex items-center justify-between lg:hidden">
-          <span className="text-sm font-semibold text-white">Navigation</span>
+        <div className="mb-5 flex items-center justify-between border-b border-line-sidebar pb-4 lg:hidden">
+          <div className="flex items-center gap-2.5">
+            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-ocean-500 to-ocean-400 text-white shadow-ocean">
+              <AudioWaveform className="h-4 w-4" />
+            </span>
+            <span className="text-sm font-bold text-white">MoodScore AI</span>
+          </div>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1.5 text-slate-400 hover:bg-studio-800 hover:text-white"
+            aria-label="Close navigation menu"
+            className="rounded-lg p-1.5 text-ink-sidebar-muted transition hover:bg-surface-sidebar-hover hover:text-white"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
+
+        <p className="mb-2.5 px-3 text-[11px] font-semibold uppercase tracking-wider text-ink-sidebar-muted">
+          Studio
+        </p>
 
         <nav className="flex flex-1 flex-col gap-1.5" aria-label="Primary navigation">
           {NAV_ITEMS.map(({ to, label, icon: Icon, end }) => (
@@ -42,10 +53,10 @@ export default function Sidebar({ open, onClose }) {
               end={end}
               onClick={onClose}
               className={({ isActive }) =>
-                `flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition ${
+                `flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-all duration-150 ${
                   isActive
-                    ? 'border border-indigo-400/25 bg-gradient-to-r from-indigo-500/20 to-violet-500/10 text-white shadow-sm'
-                    : 'border border-transparent text-slate-400 hover:bg-studio-900 hover:text-slate-100'
+                    ? 'bg-gradient-to-r from-ocean-500 to-ocean-600 text-white shadow-ocean'
+                    : 'text-ink-sidebar/85 hover:bg-surface-sidebar-hover hover:text-white'
                 }`
               }
             >
@@ -55,11 +66,11 @@ export default function Sidebar({ open, onClose }) {
           ))}
         </nav>
 
-        <div className="mt-6 rounded-xl border border-studio-700/70 bg-studio-900/70 p-3.5 text-xs text-slate-400">
-          <p className="font-semibold text-slate-200">RAG-Grounded AI</p>
+        <div className="mt-6 rounded-2xl border border-line-sidebar bg-surface-sidebar-elevated/90 p-3.5 text-xs text-ink-sidebar-muted">
+          <p className="font-semibold text-white">RAG-Grounded AI</p>
           <p className="mt-1 leading-relaxed">
-            Powered by Groq Llama, Sentence Transformers (<code className="text-cyan-300">all-MiniLM-L6-v2</code>),
-            and FAISS vector search.
+            Powered by Groq Llama, Sentence Transformers (
+            <code className="text-ocean-300">all-MiniLM-L6-v2</code>), and FAISS vector search.
           </p>
         </div>
       </aside>

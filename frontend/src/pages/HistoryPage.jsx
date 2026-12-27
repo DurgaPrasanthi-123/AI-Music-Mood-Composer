@@ -56,11 +56,16 @@ export default function HistoryPage() {
   };
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold text-white">Prompt &amp; Generation History</h1>
-          <p className="mt-1 text-sm text-slate-400">
+    <div className="space-y-6 sm:space-y-8">
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div className="space-y-1.5">
+          <p className="text-xs font-semibold uppercase tracking-wider text-ocean-accent">
+            Activity Log
+          </p>
+          <h1 className="text-2xl font-bold tracking-tight text-ink-primary sm:text-3xl">
+            Prompt &amp; Generation History
+          </h1>
+          <p className="max-w-2xl text-sm leading-relaxed text-ink-secondary">
             Audit your past mood analyses, refined prompts, and generated audio tracks.
           </p>
         </div>
@@ -74,25 +79,35 @@ export default function HistoryPage() {
 
       <div className="flex flex-col gap-3 sm:flex-row">
         <div className="relative flex-1">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted" />
           <input
-            className="studio-input pl-9"
+            className="ocean-input pl-10"
             placeholder="Search prompts, emotions, or summaries..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />
         </div>
         <select
-          className="studio-input sm:w-52"
+          className="ocean-input sm:w-52"
           value={eventType}
           onChange={(e) => setEventType(e.target.value)}
           aria-label="Filter history event type"
         >
-          <option value="">All Events</option>
-          <option value="analyze">Mood Analyses</option>
-          <option value="concept_regenerate">Regenerated Concepts</option>
-          <option value="prompt_refine">Prompt Refinements</option>
-          <option value="audio_generated">Generated Audio</option>
+          <option value="" className="bg-surface-card text-ink-primary">
+            All Events
+          </option>
+          <option value="analyze" className="bg-surface-card text-ink-primary">
+            Mood Analyses
+          </option>
+          <option value="concept_regenerate" className="bg-surface-card text-ink-primary">
+            Regenerated Concepts
+          </option>
+          <option value="prompt_refine" className="bg-surface-card text-ink-primary">
+            Prompt Refinements
+          </option>
+          <option value="audio_generated" className="bg-surface-card text-ink-primary">
+            Generated Audio
+          </option>
         </select>
       </div>
 

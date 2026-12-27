@@ -132,10 +132,15 @@ export default function ComposerPage() {
   };
 
   return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold text-white">AI Music Mood &amp; Scene Composer</h1>
-        <p className="mt-1 text-sm text-slate-400">
+    <div className="space-y-6 sm:space-y-8">
+      <div className="space-y-1.5">
+        <p className="text-xs font-semibold uppercase tracking-wider text-ocean-accent">
+          Studio Workspace
+        </p>
+        <h1 className="text-2xl font-bold tracking-tight text-ink-primary sm:text-3xl">
+          AI Music Mood &amp; Scene Composer
+        </h1>
+        <p className="max-w-3xl text-sm leading-relaxed text-ink-secondary">
           Analyze scenes, detect emotions, compare alternative musical concepts, refine prompts, and generate audio.
         </p>
       </div>
@@ -143,9 +148,12 @@ export default function ComposerPage() {
       <ErrorBanner message={error || genError || pollError} onDismiss={() => { setError(''); setGenError(''); }} />
 
       {successMsg && (
-        <div className="flex items-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-200">
-          <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />
-          {successMsg}
+        <div
+          role="status"
+          className="flex items-center gap-2.5 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800 shadow-sm transition-colors duration-200 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-200"
+        >
+          <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
+          <span>{successMsg}</span>
         </div>
       )}
 
@@ -161,7 +169,7 @@ export default function ComposerPage() {
       )}
 
       {composition && (
-        <div className="space-y-6">
+        <div className="space-y-6 sm:space-y-8">
           <EmotionBreakdown
             emotions={composition.emotions}
             ragRefs={composition.rag_context_refs}

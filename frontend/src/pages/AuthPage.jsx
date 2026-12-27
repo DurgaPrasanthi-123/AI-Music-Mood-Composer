@@ -49,32 +49,40 @@ export default function AuthPage() {
   };
 
   return (
-    <div className="mx-auto max-w-md py-8">
-      <div className="studio-card space-y-6 p-7">
+    <div className="mx-auto max-w-md py-8 sm:py-10">
+      <div className="ocean-card space-y-6 p-6 sm:p-8">
         <div className="flex flex-col items-center text-center">
-          <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-500 to-cyan-400 text-white shadow-lg shadow-indigo-500/25">
+          <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-ocean-600 to-sky-400 text-white shadow-ocean">
             <AudioWaveform className="h-6 w-6" />
           </div>
-          <h1 className="text-xl font-bold text-white">
+          <h1 className="text-xl font-bold tracking-tight text-ink-primary">
             {mode === 'login' ? 'Sign in to MoodScore AI' : 'Create Your Composer Account'}
           </h1>
-          <p className="mt-1 text-xs text-slate-400">
+          <p className="mt-1.5 text-xs leading-relaxed text-ink-secondary">
             Save generated music, organize collections, and keep your full prompt history private.
           </p>
         </div>
 
-        <div className="grid grid-cols-2 rounded-xl border border-studio-700 bg-studio-950 p-1 text-xs font-medium">
+        <div className="grid grid-cols-2 gap-1 rounded-2xl border border-line-subtle bg-surface-card-alt p-1 text-xs font-medium">
           <button
             type="button"
             onClick={() => setMode('login')}
-            className={`rounded-lg py-2 transition ${mode === 'login' ? 'bg-studio-800 text-white' : 'text-slate-400'}`}
+            className={`rounded-xl py-2 transition-all duration-200 ${
+              mode === 'login'
+                ? 'bg-gradient-to-r from-ocean-600 to-ocean-500 text-white shadow-ocean dark:from-ocean-500 dark:to-sky-500'
+                : 'text-ink-secondary hover:text-ink-primary'
+            }`}
           >
             Sign In
           </button>
           <button
             type="button"
             onClick={() => setMode('register')}
-            className={`rounded-lg py-2 transition ${mode === 'register' ? 'bg-studio-800 text-white' : 'text-slate-400'}`}
+            className={`rounded-xl py-2 transition-all duration-200 ${
+              mode === 'register'
+                ? 'bg-gradient-to-r from-ocean-600 to-ocean-500 text-white shadow-ocean dark:from-ocean-500 dark:to-sky-500'
+                : 'text-ink-secondary hover:text-ink-primary'
+            }`}
           >
             Register
           </button>
@@ -85,12 +93,12 @@ export default function AuthPage() {
         <form onSubmit={handleSubmit} className="space-y-4">
           {mode === 'register' && (
             <div>
-              <label className="studio-label" htmlFor="auth-name">
+              <label className="ocean-label" htmlFor="auth-name">
                 Full Name
               </label>
               <input
                 id="auth-name"
-                className="studio-input"
+                className="ocean-input"
                 placeholder="Alex Rivera"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
@@ -99,13 +107,13 @@ export default function AuthPage() {
             </div>
           )}
           <div>
-            <label className="studio-label" htmlFor="auth-email">
+            <label className="ocean-label" htmlFor="auth-email">
               Email Address
             </label>
             <input
               id="auth-email"
               type="email"
-              className="studio-input"
+              className="ocean-input"
               placeholder="you@example.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
@@ -113,14 +121,14 @@ export default function AuthPage() {
             />
           </div>
           <div>
-            <label className="studio-label" htmlFor="auth-password">
+            <label className="ocean-label" htmlFor="auth-password">
               Password
             </label>
             <input
               id="auth-password"
               type="password"
               minLength={6}
-              className="studio-input"
+              className="ocean-input"
               placeholder="Minimum 6 characters"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
@@ -134,12 +142,12 @@ export default function AuthPage() {
         </form>
 
         {(health?.demo_mode_enabled ?? true) && (
-          <div className="border-t border-studio-700/70 pt-4 text-center">
+          <div className="border-t border-line-subtle pt-4 text-center">
             <Button variant="cyan" className="w-full" onClick={handleDemo} loading={demoBusy}>
               <Sparkles className="h-4 w-4" />
               Continue in Demo Workspace
             </Button>
-            <p className="mt-2 text-[11px] text-slate-500">
+            <p className="mt-2 text-[11px] text-ink-muted">
               Instant access to test mood analysis, RAG, and audio previews.
             </p>
           </div>

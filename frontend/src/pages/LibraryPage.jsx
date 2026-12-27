@@ -112,17 +112,22 @@ export default function LibraryPage() {
   };
 
   return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold text-white">Music Library</h1>
-        <p className="mt-1 text-sm text-slate-400">
+    <div className="space-y-6 sm:space-y-8">
+      <div className="space-y-1.5">
+        <p className="text-xs font-semibold uppercase tracking-wider text-ocean-accent">
+          Saved Tracks &amp; Collections
+        </p>
+        <h1 className="text-2xl font-bold tracking-tight text-ink-primary sm:text-3xl">
+          Music Library
+        </h1>
+        <p className="max-w-2xl text-sm leading-relaxed text-ink-secondary">
           Play, organize into collections, favorite, export metadata, and download your generated tracks.
         </p>
       </div>
 
       <ErrorBanner message={error} onDismiss={() => setError('')} />
 
-      <div className="grid gap-6 lg:grid-cols-[240px_1fr]">
+      <div className="grid gap-6 lg:grid-cols-[248px_1fr]">
         <CollectionSidebar
           collections={collections}
           selectedCollectionId={selectedCollectionId}
@@ -163,7 +168,7 @@ export default function LibraryPage() {
               action={
                 <Link
                   to="/composer"
-                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-500 to-violet-500 px-4 py-2.5 text-sm font-medium text-white"
+                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-ocean-600 to-ocean-500 px-4 py-2.5 text-sm font-semibold text-white shadow-ocean transition hover:from-ocean-500 hover:to-ocean-400"
                 >
                   <Sparkles className="h-4 w-4" /> Go to Composer
                 </Link>

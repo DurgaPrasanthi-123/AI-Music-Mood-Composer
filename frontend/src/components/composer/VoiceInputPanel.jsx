@@ -161,12 +161,12 @@ export default function VoiceInputPanel({ values, onChange }) {
 
   if (!isSupported) {
     return (
-      <div className="space-y-2 rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-xs text-amber-200">
+      <div className="space-y-2 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-xs text-amber-900 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-200">
         <div className="flex items-center gap-2 font-semibold">
-          <AlertCircle className="h-4 w-4 shrink-0 text-amber-400" />
+          <AlertCircle className="h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
           Voice input is not supported in this browser
         </div>
-        <p className="leading-relaxed text-amber-100/90">
+        <p className="leading-relaxed text-amber-800 dark:text-amber-100/90">
           This browser does not expose the built-in Web Speech API (<code>SpeechRecognition</code>).
           You can switch to the <strong>Text</strong>, <strong>Mood Picker</strong>, or{' '}
           <strong>Guided Setup</strong> tab instead. Built-in speech recognition is generally
@@ -177,21 +177,21 @@ export default function VoiceInputPanel({ values, onChange }) {
   }
 
   return (
-    <div className="space-y-4 rounded-xl border border-studio-700/80 bg-studio-950/60 p-4">
+    <div className="space-y-4 rounded-2xl border border-line-subtle bg-surface-card-alt/75 p-4 transition-colors duration-200 sm:p-5">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="w-full sm:w-64">
-          <label className="studio-label" htmlFor="voice-lang">
+          <label className="ocean-label" htmlFor="voice-lang">
             Recognition Language
           </label>
           <select
             id="voice-lang"
-            className="studio-input"
+            className="ocean-input"
             value={language}
             disabled={isRecording}
             onChange={(e) => setLanguage(e.target.value)}
           >
             {SPEECH_LANGUAGES.map((lang) => (
-              <option key={lang.code} value={lang.code}>
+              <option key={lang.code} value={lang.code} className="bg-surface-card text-ink-primary">
                 {lang.label}
               </option>
             ))}
@@ -200,7 +200,7 @@ export default function VoiceInputPanel({ values, onChange }) {
 
         <div className="flex flex-wrap items-center gap-2">
           {!isRecording ? (
-            <Button variant="cyan" size="sm" onClick={handleStart}>
+            <Button variant="primary" size="sm" onClick={handleStart}>
               <Mic className="h-4 w-4" />
               Start Recording
             </Button>
@@ -225,9 +225,12 @@ export default function VoiceInputPanel({ values, onChange }) {
       {/* Recording status */}
       <div className="flex flex-wrap items-center gap-2 text-xs">
         <Badge tone={isRecording ? 'rose' : 'slate'}>
+          {isRecording && (
+            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-rose-500 dark:bg-rose-400" />
+          )}
           {isRecording ? 'Listening...' : 'Idle'}
         </Badge>
-        <span className="text-slate-400">
+        <span className="text-ink-secondary">
           Speak naturally to describe your scene, mood, or music idea.
         </span>
       </div>
@@ -235,24 +238,24 @@ export default function VoiceInputPanel({ values, onChange }) {
       {error && (
         <div
           role="alert"
-          className="flex items-start gap-2 rounded-lg border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-xs text-rose-200"
+          className="flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-800 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-200"
         >
-          <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-rose-400" />
+          <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-rose-600 dark:text-rose-400" />
           <span>{error}</span>
         </div>
       )}
 
       {/* Live Interim Transcript */}
       <div className="space-y-1.5">
-        <p className="studio-label mb-0">Live Interim Transcript</p>
-        <div className="min-h-[40px] rounded-lg border border-studio-700/70 bg-studio-900/70 px-3 py-2 text-xs italic text-cyan-200/90">
+        <p className="ocean-label mb-0">Live Interim Transcript</p>
+        <div className="min-h-[42px] rounded-xl border border-line-subtle bg-surface-card px-3.5 py-2.5 text-xs italic text-ocean-accent">
           {interimText || (isRecording ? 'Waiting for speech...' : 'No active speech.')}
         </div>
       </div>
 
       {/* Final Recognized Transcript */}
       <div className="space-y-1.5">
-        <label className="studio-label mb-0" htmlFor="voice-final-transcript">
+        <label className="ocean-label mb-0" htmlFor="voice-final-transcript">
           Recognized Transcript (editable)
         </label>
         <textarea
@@ -261,13 +264,13 @@ export default function VoiceInputPanel({ values, onChange }) {
           value={finalText}
           onChange={(e) => setFinalText(e.target.value)}
           placeholder="Your recognized speech will appear here before you apply it to the scene description..."
-          className="studio-input resize-y text-xs"
+          className="ocean-input resize-y text-xs"
         />
       </div>
 
       {/* Apply to Shared Description */}
-      <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-        <p className="text-[11px] text-slate-400">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line-subtle pt-3">
+        <p className="text-[11px] text-ink-muted">
           Nothing is submitted automatically. Review and edit the description below before analyzing.
         </p>
         <div className="flex flex-wrap gap-2">

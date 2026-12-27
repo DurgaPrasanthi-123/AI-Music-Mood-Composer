@@ -3,16 +3,98 @@
 @tailwind utilities;
 
 @layer base {
-  html {
+  /* Light Mode (default): icy-blue canvas, crisp ice-white cards, navy sidebar */
+  :root {
+    color-scheme: light;
+
+    --surface-canvas: 237 245 253;
+    --surface-canvas-alt: 226 239 252;
+    --surface-card: 255 255 255;
+    --surface-card-alt: 243 249 255;
+    --surface-elevated: 255 255 255;
+    --surface-input: 246 250 255;
+    --surface-navbar: 248 252 255;
+    --surface-player: 255 255 255;
+    --surface-sidebar: 12 31 61;
+    --surface-sidebar-elevated: 18 43 82;
+    --surface-sidebar-hover: 24 55 102;
+
+    --ink-primary: 11 31 58;
+    --ink-secondary: 45 74 109;
+    --ink-muted: 92 120 153;
+    --ink-inverse: 255 255 255;
+    --ink-sidebar: 207 224 245;
+    --ink-sidebar-muted: 138 166 204;
+
+    --line-subtle: 214 230 245;
+    --line-default: 188 214 239;
+    --line-strong: 147 187 224;
+    --line-sidebar: 27 57 102;
+
+    --ocean-accent: 0 113 196;
+    --ocean-accent-hover: 1 89 159;
+    --ocean-accent-soft: 218 238 255;
+    --ocean-glow: 11 143 230;
+
+    --scrollbar-track: #e6f0fa;
+    --scrollbar-thumb: #9ec3e6;
+    --scrollbar-thumb-hover: #6fa6da;
+  }
+
+  /* Dark Mode: deep navy backgrounds, elevated navy cards, vibrant ocean accents */
+  .dark {
     color-scheme: dark;
+
+    --surface-canvas: 7 16 33;
+    --surface-canvas-alt: 10 23 46;
+    --surface-card: 13 28 56;
+    --surface-card-alt: 17 36 70;
+    --surface-elevated: 21 43 82;
+    --surface-input: 9 20 41;
+    --surface-navbar: 9 20 41;
+    --surface-player: 10 23 46;
+    --surface-sidebar: 6 15 31;
+    --surface-sidebar-elevated: 12 27 54;
+    --surface-sidebar-hover: 18 40 77;
+
+    --ink-primary: 234 244 255;
+    --ink-secondary: 180 205 232;
+    --ink-muted: 124 155 191;
+    --ink-inverse: 7 16 33;
+    --ink-sidebar: 210 226 247;
+    --ink-sidebar-muted: 128 158 196;
+
+    --line-subtle: 24 46 82;
+    --line-default: 34 64 112;
+    --line-strong: 52 91 150;
+    --line-sidebar: 22 44 82;
+
+    --ocean-accent: 36 160 245;
+    --ocean-accent-hover: 71 180 255;
+    --ocean-accent-soft: 14 53 94;
+    --ocean-glow: 51 174 255;
+
+    --scrollbar-track: #0a172e;
+    --scrollbar-thumb: #1f3c6e;
+    --scrollbar-thumb-hover: #2d5494;
   }
 
   body {
+    background-color: rgb(var(--surface-canvas));
     background-image:
-      radial-gradient(ellipse 80% 50% at 50% -20%, rgba(99, 102, 241, 0.16), transparent),
-      radial-gradient(ellipse 50% 40% at 95% 20%, rgba(34, 211, 238, 0.08), transparent);
+      radial-gradient(ellipse 80% 50% at 50% -20%, rgba(11, 143, 230, 0.14), transparent),
+      radial-gradient(ellipse 55% 45% at 95% 15%, rgba(51, 174, 255, 0.12), transparent),
+      radial-gradient(ellipse 45% 40% at 10% 85%, rgba(147, 197, 253, 0.14), transparent);
     background-attachment: fixed;
     min-height: 100vh;
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+
+  .dark body {
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -20%, rgba(11, 143, 230, 0.18), transparent),
+      radial-gradient(ellipse 50% 40% at 95% 20%, rgba(34, 211, 238, 0.08), transparent),
+      radial-gradient(ellipse 45% 40% at 5% 90%, rgba(15, 52, 96, 0.28), transparent);
   }
 
   ::-webkit-scrollbar {
@@ -20,18 +102,44 @@
     height: 8px;
   }
   ::-webkit-scrollbar-track {
-    background: #0d111b;
+    background: var(--scrollbar-track);
   }
   ::-webkit-scrollbar-thumb {
-    background: #24304a;
+    background: var(--scrollbar-thumb);
     border-radius: 9999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #334366;
+    background: var(--scrollbar-thumb-hover);
   }
 }
 
 @layer components {
+  /* New Ocean Blue theme-aware utilities (for Stages 2-5) */
+  .ocean-card {
+    @apply rounded-2xl border border-line-subtle bg-surface-card/90 backdrop-blur-md shadow-card transition-colors duration-200 dark:bg-surface-card/85 dark:shadow-card-dark;
+  }
+
+  .ocean-card-hover {
+    @apply ocean-card transition-all duration-200 hover:-translate-y-0.5 hover:border-ocean-400/50 hover:shadow-ocean;
+  }
+
+  .ocean-input {
+    @apply w-full rounded-xl border border-line bg-surface-input px-3.5 py-2.5 text-sm text-ink-primary placeholder-ink-muted transition focus:border-ocean-500 focus:outline-none focus:ring-2 focus:ring-ocean-500/25 dark:focus:border-ocean-400 dark:focus:ring-ocean-400/25;
+  }
+
+  .ocean-label {
+    @apply mb-1.5 block text-xs font-semibold uppercase tracking-wider text-ink-secondary;
+  }
+
+  .ocean-sidebar {
+    @apply border-r border-line-sidebar bg-surface-sidebar text-ink-sidebar;
+  }
+
+  .ocean-slider {
+    @apply h-2 cursor-pointer appearance-none rounded-full bg-ocean-100 accent-ocean-600 dark:bg-navy-800 dark:accent-ocean-400;
+  }
+
+  /* Legacy dark-studio classes preserved intact until Stages 2-5 migrate components */
   .studio-card {
     @apply rounded-2xl border border-studio-700/80 bg-studio-900/85 backdrop-blur-md shadow-xl shadow-black/25;
   }
@@ -42,5 +150,29 @@
 
   .studio-label {
     @apply mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-400;
+  }
+
+  /* Subtle playback-synced waveform bar pulse (Stage 4) */
+  .waveform-bar-playing {
+    animation: ocean-wave-pulse 1.15s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+}
+
+@keyframes ocean-wave-pulse {
+  0% {
+    transform: scaleY(0.86);
+  }
+  50% {
+    transform: scaleY(1.08);
+  }
+  100% {
+    transform: scaleY(0.92);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .waveform-bar-playing {
+    animation: none;
   }
 }
