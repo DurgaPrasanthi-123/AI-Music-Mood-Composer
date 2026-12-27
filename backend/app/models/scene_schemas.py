@@ -3,7 +3,9 @@
 from datetime import datetime
 from typing import Dict, List, Literal, Optional
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
+
+from app.core.languages import normalize_language
 
 from app.models.composition_schemas import (
     CompositionPreferences,
@@ -30,6 +32,12 @@ class ProjectCreateRequest(BaseModel):
     description: Optional[str] = Field(default="", max_length=500)
     project_type: ProjectType = "film"
     overall_mood: Optional[str] = Field(default="", max_length=120)
+    language: str = Field(default="en", description="Preferred sequence language (unsupported values fall back to 'en').")
+
+    @field_validator("language", mode="before")
+    @classmethod
+    def _normalize_lang(cls, v: object) -> str:
+        return normalize_language(str(v) if v is not None else None)
 
 
 class ProjectUpdateRequest(BaseModel):
@@ -37,6 +45,14 @@ class ProjectUpdateRequest(BaseModel):
     description: Optional[str] = Field(default=None, max_length=500)
     project_type: Optional[ProjectType] = None
     overall_mood: Optional[str] = Field(default=None, max_length=120)
+    language: Optional[str] = Field(default=None, description="Preferred sequence language (unsupported values fall back to 'en').")
+
+    @field_validator("language", mode="before")
+    @classmethod
+    def _normalize_lang(cls, v: object) -> Optional[str]:
+        if v is None:
+            return None
+        return normalize_language(str(v))
 
 
 class SceneCreateRequest(BaseModel):
@@ -60,6 +76,17 @@ class SceneUpdateRequest(BaseModel):
 
 class SceneSuggestRequest(BaseModel):
     preferences: CompositionPreferences = Field(default_factory=CompositionPreferences)
+    language: Optional[str] = Field(
+        default=None,
+        description="Optional language override for this scene (defaults to project language; unsupported values fall back to 'en').",
+    )
+
+    @field_validator("language", mode="before")
+    @classmethod
+    def _normalize_lang(cls, v: object) -> Optional[str]:
+        if v is None:
+            return None
+        return normalize_language(str(v))
 
 
 class SceneMoodSummary(BaseModel):
@@ -119,6 +146,7 @@ class ProjectResponse(BaseModel):
     description: str = ""
     project_type: ProjectType = "film"
     overall_mood: str = ""
+    language: str = "en"
     scene_count: int = 0
     created_at: datetime
     updated_at: datetime
@@ -151,6 +179,7 @@ class SceneTransitionItem(BaseModel):
 
 class ContinuityPlanResponse(BaseModel):
     project_id: str
+    language: str = "en"
     source: Literal["groq", "fallback"] = "fallback"
     model_used: Optional[str] = None
     overall_arc_summary: str = ""

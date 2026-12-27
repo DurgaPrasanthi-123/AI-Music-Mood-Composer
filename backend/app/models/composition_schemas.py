@@ -3,9 +3,9 @@
 from datetime import datetime
 from typing import List, Literal, Optional
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
-from app.core.languages import SupportedLanguage
+from app.core.languages import normalize_language
 
 
 class CompositionPreferences(BaseModel):
@@ -28,10 +28,15 @@ class AnalyzeRequest(BaseModel):
     scene_title: Optional[str] = Field(default=None, max_length=120)
     desired_mood_hint: Optional[str] = Field(default=None, max_length=120)
     input_source: Optional[Literal["text", "mood", "guided"]] = Field(default="text")
-    language: SupportedLanguage = Field(
+    language: str = Field(
         default="en",
-        description="Preferred language for user-facing analysis (audio_prompt stays English).",
+        description="Preferred language for user-facing analysis (audio_prompt stays English). Unsupported values fall back to 'en'.",
     )
+
+    @field_validator("language", mode="before")
+    @classmethod
+    def _normalize_lang(cls, v: object) -> str:
+        return normalize_language(str(v) if v is not None else None)
     preferences: CompositionPreferences = Field(default_factory=CompositionPreferences)
     project_id: Optional[str] = None
     scene_id: Optional[str] = None
@@ -85,6 +90,7 @@ class MusicConcept(BaseModel):
     instruments: List[str] = Field(default_factory=list)
     musical_params: MusicalParams
     audio_prompt: str
+    user_prompt: Optional[str] = None
     negative_prompt: str = "vocals, speech, distortion, clipping"
 
 

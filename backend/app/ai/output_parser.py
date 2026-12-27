@@ -115,6 +115,9 @@ def normalize_concept(raw: Dict[str, Any], index: int = 1) -> MusicConcept:
     if not negative_prompt or not is_english_audio_prompt(negative_prompt):
         negative_prompt = "vocals, speech, distortion, clipping"
 
+    raw_user_prompt = str(raw.get("user_prompt") or "").strip()
+    user_prompt = raw_user_prompt[:900] if raw_user_prompt else audio_prompt[:900]
+
     return MusicConcept(
         concept_id=concept_id,
         title=str(raw.get("title") or f"Concept {index}").strip()[:100],
@@ -124,6 +127,7 @@ def normalize_concept(raw: Dict[str, Any], index: int = 1) -> MusicConcept:
         instruments=instruments,
         musical_params=musical_params,
         audio_prompt=audio_prompt[:900],
+        user_prompt=user_prompt,
         negative_prompt=negative_prompt[:250],
     )
 

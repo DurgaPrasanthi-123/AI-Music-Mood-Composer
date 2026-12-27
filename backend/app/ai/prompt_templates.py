@@ -47,6 +47,7 @@ Required JSON schema:
         "time_signature": "4/4"
       },
       "audio_prompt": "Concise AI-music-API-ready prompt...",
+      "user_prompt": "User-facing music-generation prompt in the selected language (same as audio_prompt for English).",
       "negative_prompt": "elements to avoid"
     }
   ],
@@ -119,6 +120,7 @@ def build_analyze_user_prompt(
             f"`emotions.primary`, `emotions.secondary`, `emotions.sentiment`, "
             f"`concepts[].title`, `concepts[].style_label`, `concepts[].rationale`, "
             f"`concepts[].musical_params.tempo_label`, `concepts[].musical_params.rhythm`, "
+            f"`concepts[].user_prompt` (user-facing music-generation prompt in {lang_name}), "
             f"`metadata.suggested_title`, `metadata.tags`, `metadata.use_cases`, `metadata.mood_summary`.\n"
             f"- STRICT EXCEPTION: Write `concepts[].audio_prompt` and `concepts[].negative_prompt` "
             f"ONLY in English (never use {lang_name} script in `audio_prompt` or `negative_prompt`).\n"
@@ -192,12 +194,30 @@ Required JSON schema:
 }"""
 
 
-def build_continuity_user_prompt(project_title: str, overall_mood: str, pairs_summary: str) -> str:
+def build_continuity_user_prompt(
+    project_title: str,
+    overall_mood: str,
+    pairs_summary: str,
+    language: str = "en",
+) -> str:
     """Build user prompt requesting transition recommendations for consecutive scene pairs."""
+    lang_code = normalize_language(language)
+    lang_name = get_language_name(lang_code)
+    native_name = get_native_language_name(lang_code)
+    lang_block = ""
+    if lang_code != "en":
+        lang_block = (
+            f"\n\nResponse Language Rules (CRITICAL):\n"
+            f"- Selected user language: {lang_name} ({native_name}, code: {lang_code}).\n"
+            f"- Write `overall_arc_summary`, `transitions[].transition_label`, "
+            f"`transitions[].description`, and `transitions[].mixing_steps` in {lang_name} ({native_name}).\n"
+            f"- Keep `transition_type`, `from_scene_id`, `to_scene_id`, and `recommended_duration_sec` "
+            f"in their exact schema enum/ID/integer formats."
+        )
     return (
         f"Project: {project_title}\n"
         f"Overall Mood: {overall_mood or 'unspecified'}\n\n"
-        f"Ordered Consecutive Scene Pairs:\n{pairs_summary}\n\n"
+        f"Ordered Consecutive Scene Pairs:\n{pairs_summary}{lang_block}\n\n"
         "Recommend the best musical transition for every listed pair. Return JSON only."
     )
 
