@@ -19,13 +19,15 @@ export default function MetadataPanel({ composition }) {
   };
 
   return (
-    <div className="studio-card space-y-4 p-5">
+    <div className="ocean-card space-y-4 p-5 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-2">
-          <Tags className="h-4 w-4 text-emerald-400" />
-          <h3 className="text-sm font-semibold text-white">Composition Metadata</h3>
+        <div className="flex items-center gap-2.5">
+          <span className="flex h-8 w-8 items-center justify-center rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-400/30 dark:bg-emerald-500/15 dark:text-emerald-300">
+            <Tags className="h-4 w-4" />
+          </span>
+          <h3 className="text-base font-semibold text-ink-primary">Composition Metadata</h3>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <Button variant="secondary" size="sm" onClick={() => exportMetadataJson(composition)}>
             <FileJson className="h-3.5 w-3.5" />
             Export JSON
@@ -37,26 +39,40 @@ export default function MetadataPanel({ composition }) {
         </div>
       </div>
 
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 text-xs">
-        <div className="rounded-xl border border-studio-700/70 bg-studio-950/70 p-3">
-          <p className="text-slate-400">Suggested Title</p>
-          <p className="mt-0.5 font-semibold text-white">{meta.suggested_title}</p>
+      <div className="grid gap-3 text-xs sm:grid-cols-2 lg:grid-cols-4">
+        <div className="rounded-2xl border border-line-subtle bg-surface-card-alt/80 p-3.5">
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+            Suggested Title
+          </p>
+          <p className="mt-1 font-semibold text-ink-primary">{meta.suggested_title}</p>
         </div>
-        <div className="rounded-xl border border-studio-700/70 bg-studio-950/70 p-3">
-          <p className="text-slate-400">LLM Model</p>
-          <p className="mt-0.5 font-mono text-indigo-200">{meta.model_used}</p>
+        <div className="rounded-2xl border border-line-subtle bg-surface-card-alt/80 p-3.5">
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+            LLM Model
+          </p>
+          <p className="mt-1 font-mono text-ocean-accent">{meta.model_used}</p>
         </div>
-        <div className="rounded-xl border border-studio-700/70 bg-studio-950/70 p-3">
-          <p className="text-slate-400">Embedding Model</p>
-          <p className="mt-0.5 font-mono text-cyan-200">{meta.embedding_model}</p>
+        <div className="rounded-2xl border border-line-subtle bg-surface-card-alt/80 p-3.5">
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+            Embedding Model
+          </p>
+          <p className="mt-1 font-mono text-sky-700 dark:text-sky-300">{meta.embedding_model}</p>
         </div>
-        <div className="rounded-xl border border-studio-700/70 bg-studio-950/70 p-3">
-          <p className="text-slate-400">RAG Mode</p>
-          <p className="mt-0.5 font-semibold uppercase text-emerald-300">{meta.rag_mode}</p>
+        <div className="rounded-2xl border border-line-subtle bg-surface-card-alt/80 p-3.5">
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+            RAG Mode
+          </p>
+          <p className="mt-1 font-semibold uppercase text-emerald-700 dark:text-emerald-300">
+            {meta.rag_mode}
+          </p>
         </div>
       </div>
 
-      {meta.mood_summary && <p className="text-xs italic text-slate-300">“{meta.mood_summary}”</p>}
+      {meta.mood_summary && (
+        <p className="rounded-xl border border-line-subtle bg-surface-card-alt/60 px-4 py-2.5 text-xs italic leading-relaxed text-ink-secondary">
+          “{meta.mood_summary}”
+        </p>
+      )}
 
       <div className="flex flex-wrap gap-1.5">
         {(meta.tags || []).map((tag) => (
@@ -65,7 +81,7 @@ export default function MetadataPanel({ composition }) {
           </Badge>
         ))}
         {(meta.use_cases || []).map((uc) => (
-          <Badge key={uc} tone="cyan">
+          <Badge key={uc} tone="ocean">
             {uc}
           </Badge>
         ))}

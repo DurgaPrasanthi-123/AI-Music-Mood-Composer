@@ -98,7 +98,7 @@ export default function ImageUploadPanel({ values, onChange }) {
           : 'Neutral';
 
   return (
-    <div className="space-y-4 rounded-xl border border-studio-700/80 bg-studio-950/60 p-4">
+    <div className="space-y-4 rounded-2xl border border-line-subtle bg-surface-card-alt/75 p-4 transition-colors duration-200 sm:p-5">
       <input
         ref={inputRef}
         type="file"
@@ -129,25 +129,23 @@ export default function ImageUploadPanel({ values, onChange }) {
               inputRef.current?.click();
             }
           }}
-          className={`flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed px-6 py-8 text-center transition ${
+          className={`flex cursor-pointer flex-col items-center justify-center gap-2.5 rounded-2xl border-2 border-dashed px-6 py-9 text-center transition-all duration-200 ${
             dragging
-              ? 'border-cyan-400 bg-cyan-500/10'
-              : 'border-studio-600 bg-studio-900/60 hover:border-indigo-400/60 hover:bg-studio-900'
+              ? 'border-ocean-500 bg-ocean-soft/70 shadow-ocean'
+              : 'border-line bg-surface-card hover:border-ocean-400 hover:bg-ocean-soft/35'
           }`}
         >
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-indigo-400/20 bg-indigo-500/10 text-indigo-300">
+          <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-ocean-200 bg-ocean-soft text-ocean-accent dark:border-ocean-400/30 dark:bg-ocean-500/15">
             <ImagePlus className="h-5 w-5" />
           </div>
-          <p className="text-sm font-medium text-white">
+          <p className="text-sm font-semibold text-ink-primary">
             Drag &amp; drop an image here, or click to browse
           </p>
-          <p className="text-xs text-slate-400">
-            {labels.imageHelper}
-          </p>
+          <p className="text-xs text-ink-muted">{labels.imageHelper}</p>
         </div>
       ) : (
         <div className="grid gap-4 sm:grid-cols-[200px_1fr]">
-          <div className="relative overflow-hidden rounded-xl border border-studio-700 bg-studio-900">
+          <div className="relative overflow-hidden rounded-2xl border border-line-subtle bg-surface-card shadow-sm">
             <img
               src={previewUrl}
               alt="Uploaded scene preview"
@@ -156,25 +154,25 @@ export default function ImageUploadPanel({ values, onChange }) {
           </div>
           <div className="flex flex-col justify-between gap-3">
             <div className="space-y-1">
-              <p className="truncate text-sm font-semibold text-white">{file.name}</p>
-              <p className="text-xs text-slate-400">
+              <p className="truncate text-sm font-semibold text-ink-primary">{file.name}</p>
+              <p className="text-xs text-ink-muted">
                 {(file.size / 1024 / 1024).toFixed(2)} MB • {file.type || 'image'}
               </p>
             </div>
             <div>
-              <label className="studio-label" htmlFor="image-user-note">
+              <label className="ocean-label" htmlFor="image-user-note">
                 {labels.imageNoteLabel}
               </label>
               <input
                 id="image-user-note"
-                className="studio-input"
+                className="ocean-input"
                 placeholder="e.g., Opening shot for a calm travel vlog..."
                 value={userNote}
                 onChange={(e) => setUserNote(e.target.value)}
               />
             </div>
             <div className="flex flex-wrap gap-2">
-              <Button variant="cyan" size="sm" loading={analyzing} onClick={handleAnalyze}>
+              <Button variant="primary" size="sm" loading={analyzing} onClick={handleAnalyze}>
                 <Sparkles className="h-3.5 w-3.5" />
                 {analyzing ? 'Analyzing...' : labels.imageAnalyzeButton}
               </Button>
@@ -198,18 +196,18 @@ export default function ImageUploadPanel({ values, onChange }) {
       {error && (
         <div
           role="alert"
-          className="flex items-start gap-2 rounded-lg border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-xs text-rose-200"
+          className="flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-800 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-200"
         >
-          <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-rose-400" />
+          <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-rose-600 dark:text-rose-400" />
           <span>{error}</span>
         </div>
       )}
 
       {/* Analysis Result */}
       {result && (
-        <div className="space-y-3 rounded-xl border border-cyan-400/25 bg-studio-900/80 p-4 text-xs">
+        <div className="space-y-3.5 rounded-2xl border border-ocean-200 bg-surface-card p-4 text-xs shadow-sm dark:border-ocean-400/25">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="font-semibold text-white">Visual Mood Characteristics</span>
+            <span className="font-semibold text-ink-primary">Visual Mood Characteristics</span>
             <Badge tone="slate">
               {result.width}×{result.height} • {result.format?.toUpperCase()}
             </Badge>
@@ -218,7 +216,7 @@ export default function ImageUploadPanel({ values, onChange }) {
           {/* Mood Tags */}
           <div className="flex flex-wrap gap-1.5">
             {(result.mood_tags || []).map((tag) => (
-              <Badge key={tag} tone="indigo">
+              <Badge key={tag} tone="ocean">
                 {tag}
               </Badge>
             ))}
@@ -226,63 +224,79 @@ export default function ImageUploadPanel({ values, onChange }) {
 
           {/* Dominant Color Swatches */}
           <div className="space-y-1.5">
-            <p className="text-[11px] uppercase tracking-wider text-slate-400">Dominant Colors</p>
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+              Dominant Colors
+            </p>
             <div className="flex flex-wrap gap-2">
               {(result.dominant_colors || []).map((hex) => (
                 <div
                   key={hex}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-studio-700 bg-studio-950 px-2 py-1"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-line-subtle bg-surface-card-alt px-2.5 py-1.5"
                 >
                   <span
-                    className="h-4 w-4 rounded border border-white/15"
+                    className="h-4 w-4 rounded-md border border-black/10 dark:border-white/15"
                     style={{ backgroundColor: hex }}
                   />
-                  <span className="font-mono text-[11px] text-slate-200">{hex}</span>
+                  <span className="font-mono text-[11px] text-ink-primary">{hex}</span>
                 </div>
               ))}
             </div>
           </div>
 
           {/* Visual Metrics */}
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-            <div className="rounded-lg bg-studio-950/80 px-2.5 py-2">
-              <p className="text-[10px] text-slate-400">Brightness</p>
-              <p className="font-mono font-semibold text-white">{Math.round(result.brightness * 100)}%</p>
+          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+            <div className="rounded-xl border border-line-subtle bg-surface-card-alt px-3 py-2.5">
+              <p className="text-[10px] font-semibold uppercase tracking-wider text-ink-muted">
+                Brightness
+              </p>
+              <p className="mt-0.5 font-mono text-sm font-bold text-ink-primary">
+                {Math.round(result.brightness * 100)}%
+              </p>
             </div>
-            <div className="rounded-lg bg-studio-950/80 px-2.5 py-2">
-              <p className="text-[10px] text-slate-400">Warmth</p>
-              <p className="font-mono font-semibold text-white">{warmthLabel}</p>
+            <div className="rounded-xl border border-line-subtle bg-surface-card-alt px-3 py-2.5">
+              <p className="text-[10px] font-semibold uppercase tracking-wider text-ink-muted">
+                Warmth
+              </p>
+              <p className="mt-0.5 font-mono text-sm font-bold text-ink-primary">{warmthLabel}</p>
             </div>
-            <div className="rounded-lg bg-studio-950/80 px-2.5 py-2">
-              <p className="text-[10px] text-slate-400">Saturation</p>
-              <p className="font-mono font-semibold text-white">{Math.round(result.saturation * 100)}%</p>
+            <div className="rounded-xl border border-line-subtle bg-surface-card-alt px-3 py-2.5">
+              <p className="text-[10px] font-semibold uppercase tracking-wider text-ink-muted">
+                Saturation
+              </p>
+              <p className="mt-0.5 font-mono text-sm font-bold text-ink-primary">
+                {Math.round(result.saturation * 100)}%
+              </p>
             </div>
-            <div className="rounded-lg bg-studio-950/80 px-2.5 py-2">
-              <p className="text-[10px] text-slate-400">Contrast</p>
-              <p className="font-mono font-semibold text-white">{Math.round(result.contrast * 100)}%</p>
+            <div className="rounded-xl border border-line-subtle bg-surface-card-alt px-3 py-2.5">
+              <p className="text-[10px] font-semibold uppercase tracking-wider text-ink-muted">
+                Contrast
+              </p>
+              <p className="mt-0.5 font-mono text-sm font-bold text-ink-primary">
+                {Math.round(result.contrast * 100)}%
+              </p>
             </div>
           </div>
 
           {/* Suggested Description */}
-          <div className="space-y-1">
-            <p className="text-[11px] uppercase tracking-wider text-slate-400">
+          <div className="space-y-1.5">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
               Suggested Scene Description
             </p>
-            <p className="rounded-lg bg-studio-950/80 p-2.5 leading-relaxed text-slate-200">
+            <p className="rounded-xl border border-line-subtle bg-surface-card-alt p-3 leading-relaxed text-ink-primary">
               {result.suggested_description}
             </p>
-            <p className="text-[10px] text-slate-500">
+            <p className="text-[10px] text-ink-muted">
               Derived from color, lighting, saturation, and contrast only — does not detect specific objects or activities.
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line-subtle pt-3">
             {applied ? (
-              <span className="flex items-center gap-1 text-emerald-300">
+              <span className="flex items-center gap-1.5 font-medium text-emerald-700 dark:text-emerald-300">
                 <CheckCircle2 className="h-3.5 w-3.5" /> Applied to description below — review or edit before analyzing.
               </span>
             ) : (
-              <span className="text-[11px] text-slate-400">
+              <span className="text-[11px] text-ink-muted">
                 Click to copy this description into the shared Composer form.
               </span>
             )}

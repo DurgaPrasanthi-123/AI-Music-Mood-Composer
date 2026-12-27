@@ -53,11 +53,20 @@ export default function PromptEditorBox({
   };
 
   return (
-    <div className="studio-card space-y-4 p-5">
+    <div className="ocean-card space-y-4 p-5 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h3 className="text-sm font-semibold text-white">AI Music Generation Prompt</h3>
+        <div className="flex items-center gap-2.5">
+          <span className="flex h-8 w-8 items-center justify-center rounded-xl border border-ocean-200 bg-ocean-soft text-ocean-accent dark:border-ocean-400/30 dark:bg-ocean-500/15">
+            <Wand2 className="h-4 w-4" />
+          </span>
+          <h3 className="text-base font-semibold text-ink-primary">AI Music Generation Prompt</h3>
+        </div>
         <Button variant="secondary" size="sm" onClick={handleCopy}>
-          {copied ? <Check className="h-3.5 w-3.5 text-emerald-400" /> : <Copy className="h-3.5 w-3.5" />}
+          {copied ? (
+            <Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+          ) : (
+            <Copy className="h-3.5 w-3.5" />
+          )}
           {copied ? 'Copied!' : 'Copy Prompt'}
         </Button>
       </div>
@@ -66,21 +75,21 @@ export default function PromptEditorBox({
         rows={4}
         value={promptDraft}
         onChange={(e) => setPromptDraft(e.target.value)}
-        className="studio-input resize-y font-mono text-xs leading-relaxed"
+        className="ocean-input resize-y font-mono text-xs leading-relaxed"
         aria-label="Editable AI music prompt"
       />
 
       {concept.negative_prompt && (
-        <p className="text-xs text-slate-400">
-          <span className="font-semibold text-slate-300">Negative Prompt:</span>{' '}
+        <p className="rounded-xl border border-line-subtle bg-surface-card-alt/70 px-3.5 py-2 text-xs text-ink-secondary">
+          <span className="font-semibold text-ink-primary">Negative Prompt:</span>{' '}
           {concept.negative_prompt}
         </p>
       )}
 
       {/* Natural language prompt refinement */}
-      <div className="flex flex-col gap-2 sm:flex-row">
+      <div className="flex flex-col gap-2.5 sm:flex-row">
         <input
-          className="studio-input flex-1"
+          className="ocean-input flex-1"
           placeholder="Refine prompt (e.g., 'make it darker, add solo cello, 15 BPM slower')"
           value={feedback}
           onChange={(e) => setFeedback(e.target.value)}
@@ -98,44 +107,45 @@ export default function PromptEditorBox({
       </div>
 
       {/* Audio Generation Controls */}
-      <div className="border-t border-studio-700/70 pt-4">
-        <div className="grid gap-3 sm:grid-cols-3">
-          <div className="sm:col-span-1">
-            <label className="studio-label" htmlFor="gen-track-title">
+      <div className="rounded-2xl border border-ocean-200/80 bg-ocean-soft/35 p-4 dark:border-ocean-400/25 dark:bg-ocean-500/10">
+        <div className="grid gap-3.5 sm:grid-cols-2 md:grid-cols-3 md:items-end">
+          <div>
+            <label className="ocean-label" htmlFor="gen-track-title">
               Track Title
             </label>
             <input
               id="gen-track-title"
-              className="studio-input"
+              className="ocean-input bg-surface-card"
               value={trackTitle}
               onChange={(e) => setTrackTitle(e.target.value)}
             />
           </div>
           <div>
-            <label className="studio-label" htmlFor="gen-duration">
+            <label className="ocean-label" htmlFor="gen-duration">
               Clip Length
             </label>
             <select
               id="gen-duration"
-              className="studio-input"
+              className="ocean-input bg-surface-card"
               value={durationSec}
               onChange={(e) => setDurationSec(Number(e.target.value))}
             >
               {DURATION_OPTIONS.map((sec) => (
-                <option key={sec} value={sec}>
+                <option key={sec} value={sec} className="bg-surface-card text-ink-primary">
                   {sec} sec
                 </option>
               ))}
             </select>
             {audioProvider === 'replicate' && durationSec > 30 && (
-              <p className="mt-1 text-[11px] text-amber-300">
+              <p className="mt-1 text-[11px] font-medium text-amber-700 dark:text-amber-300">
                 Replicate MusicGen caps clips at 30s; metadata will record 30s.
               </p>
             )}
           </div>
-          <div className="flex items-end">
+          <div className="flex items-end sm:col-span-2 md:col-span-1">
             <Button
-              className="w-full"
+              size="lg"
+              className="w-full py-3 text-sm font-semibold shadow-ocean-lg"
               loading={generating}
               onClick={() =>
                 onGenerateAudio({
@@ -146,23 +156,23 @@ export default function PromptEditorBox({
                 })
               }
             >
-              <Play className="h-4 w-4" />
+              <Play className="h-4 w-4 fill-current" />
               {generating ? 'Generating Audio...' : 'Generate Audio'}
             </Button>
           </div>
         </div>
 
         {job && job.status !== 'failed' && (
-          <div className="mt-3 space-y-1.5 rounded-xl border border-indigo-400/25 bg-indigo-500/10 p-3">
-            <div className="flex items-center justify-between text-xs text-indigo-200">
+          <div className="mt-3.5 space-y-1.5 rounded-xl border border-ocean-200 bg-surface-card p-3 shadow-sm dark:border-ocean-400/25">
+            <div className="flex items-center justify-between text-xs font-medium text-ocean-800 dark:text-ocean-200">
               <span>
                 Status: <strong className="uppercase">{job.status}</strong> ({job.provider})
               </span>
               <span className="tabular-nums">{job.progress_pct}%</span>
             </div>
-            <div className="h-1.5 overflow-hidden rounded-full bg-studio-900">
+            <div className="h-2 overflow-hidden rounded-full bg-ocean-100 dark:bg-navy-800">
               <div
-                className="h-full rounded-full bg-gradient-to-r from-indigo-500 to-cyan-400 transition-all duration-500"
+                className="h-full rounded-full bg-gradient-to-r from-ocean-600 to-sky-400 transition-all duration-500"
                 style={{ width: `${job.progress_pct}%` }}
               />
             </div>

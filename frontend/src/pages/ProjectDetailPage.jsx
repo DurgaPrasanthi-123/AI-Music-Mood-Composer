@@ -402,28 +402,32 @@ export default function ProjectDetailPage() {
   });
 
   return (
-    <div className="space-y-6">
-      <div className="space-y-2">
+    <div className="space-y-6 sm:space-y-7">
+      <div className="space-y-3">
         <Link
           to="/projects"
-          className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-400 hover:text-white"
+          className="inline-flex items-center gap-1.5 rounded-lg text-xs font-medium text-ink-secondary transition hover:text-ocean-accent"
         >
           <ArrowLeft className="h-3.5 w-3.5" /> Back to Projects
         </Link>
         {project && (
-          <div className="flex flex-wrap items-start justify-between gap-3">
-            <div>
+          <div className="flex flex-wrap items-start justify-between gap-4">
+            <div className="space-y-1.5">
               <div className="flex flex-wrap items-center gap-2">
-                <h1 className="text-2xl font-bold text-white">{project.title}</h1>
-                <Badge tone="indigo">{project.project_type}</Badge>
-                {project.overall_mood && <Badge tone="violet">{project.overall_mood}</Badge>}
+                <h1 className="text-2xl font-bold tracking-tight text-ink-primary sm:text-3xl">
+                  {project.title}
+                </h1>
+                <Badge tone="ocean">{project.project_type}</Badge>
+                {project.overall_mood && <Badge tone="cyan">{project.overall_mood}</Badge>}
               </div>
               {project.description && (
-                <p className="mt-1 text-sm text-slate-400">{project.description}</p>
+                <p className="max-w-3xl text-sm leading-relaxed text-ink-secondary">
+                  {project.description}
+                </p>
               )}
-              <div className="mt-2 flex flex-wrap gap-2 text-xs text-slate-400">
+              <div className="flex flex-wrap gap-2 pt-1 text-xs">
                 <Badge tone="slate">{scenes.length} scenes</Badge>
-                <Badge tone="indigo">{analyzedCount} analyzed</Badge>
+                <Badge tone="ocean">{analyzedCount} analyzed</Badge>
                 <Badge tone="emerald">{totalGeneratedAudios} audios generated</Badge>
               </div>
             </div>
@@ -465,11 +469,15 @@ export default function ProjectDetailPage() {
       )}
 
       {continuityPlan && (
-        <div className="studio-card space-y-2 border-cyan-400/25 p-4">
+        <div className="ocean-card space-y-2.5 border-ocean-200 p-5 dark:border-ocean-400/25">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
-              <GitMerge className="h-4 w-4 text-cyan-400" />
-              <h3 className="text-sm font-semibold text-white">Scene-to-Scene Continuity Plan</h3>
+            <div className="flex items-center gap-2.5">
+              <span className="flex h-8 w-8 items-center justify-center rounded-xl border border-ocean-200 bg-ocean-soft text-ocean-accent dark:border-ocean-400/30 dark:bg-ocean-500/15">
+                <GitMerge className="h-4 w-4" />
+              </span>
+              <h3 className="text-sm font-semibold text-ink-primary">
+                Scene-to-Scene Continuity Plan
+              </h3>
             </div>
             <Badge tone={continuityPlan.source === 'groq' ? 'emerald' : 'slate'}>
               {continuityPlan.source === 'groq'
@@ -477,7 +485,7 @@ export default function ProjectDetailPage() {
                 : 'Local Fallback'}
             </Badge>
           </div>
-          <p className="text-xs leading-relaxed text-slate-300">
+          <p className="text-xs leading-relaxed text-ink-secondary">
             {continuityPlan.overall_arc_summary}
           </p>
         </div>
@@ -535,12 +543,12 @@ export default function ProjectDetailPage() {
       >
         <form onSubmit={handleSaveScene} className="space-y-4">
           <div>
-            <label className="studio-label" htmlFor="new-scene-title">
+            <label className="ocean-label" htmlFor="new-scene-title">
               Scene Title *
             </label>
             <input
               id="new-scene-title"
-              className="studio-input"
+              className="ocean-input"
               placeholder="e.g., Rainy Alleyway Intro"
               value={sceneForm.title}
               onChange={(e) => setSceneForm({ ...sceneForm, title: e.target.value })}
@@ -548,14 +556,14 @@ export default function ProjectDetailPage() {
             />
           </div>
           <div>
-            <label className="studio-label" htmlFor="new-scene-desc">
+            <label className="ocean-label" htmlFor="new-scene-desc">
               Scene Description *
             </label>
             <textarea
               id="new-scene-desc"
               rows={3}
               minLength={8}
-              className="studio-input"
+              className="ocean-input resize-y"
               placeholder="What happens visually and emotionally in this scene?"
               value={sceneForm.description}
               onChange={(e) => setSceneForm({ ...sceneForm, description: e.target.value })}
@@ -564,31 +572,31 @@ export default function ProjectDetailPage() {
           </div>
           <div className="grid gap-3 sm:grid-cols-2">
             <div>
-              <label className="studio-label" htmlFor="new-scene-dur">
+              <label className="ocean-label" htmlFor="new-scene-dur">
                 Target Duration
               </label>
               <select
                 id="new-scene-dur"
-                className="studio-input"
+                className="ocean-input"
                 value={sceneForm.target_duration_sec}
                 onChange={(e) =>
                   setSceneForm({ ...sceneForm, target_duration_sec: Number(e.target.value) })
                 }
               >
                 {DURATION_OPTIONS.map((sec) => (
-                  <option key={sec} value={sec}>
+                  <option key={sec} value={sec} className="bg-surface-card text-ink-primary">
                     {sec} seconds
                   </option>
                 ))}
               </select>
             </div>
             <div>
-              <label className="studio-label" htmlFor="new-scene-mood">
+              <label className="ocean-label" htmlFor="new-scene-mood">
                 Mood Hint
               </label>
               <input
                 id="new-scene-mood"
-                className="studio-input"
+                className="ocean-input"
                 placeholder="e.g., tense, reflective"
                 value={sceneForm.desired_mood_hint}
                 onChange={(e) => setSceneForm({ ...sceneForm, desired_mood_hint: e.target.value })}
@@ -596,18 +604,18 @@ export default function ProjectDetailPage() {
             </div>
           </div>
           <div>
-            <label className="studio-label" htmlFor="new-scene-trans">
+            <label className="ocean-label" htmlFor="new-scene-trans">
               Transition Note (Optional)
             </label>
             <input
               id="new-scene-trans"
-              className="studio-input"
+              className="ocean-input"
               placeholder="e.g., Build energy smoothly into the rooftop chase"
               value={sceneForm.transition_note}
               onChange={(e) => setSceneForm({ ...sceneForm, transition_note: e.target.value })}
             />
           </div>
-          <div className="flex justify-end gap-2">
+          <div className="flex justify-end gap-2 border-t border-line-subtle pt-3">
             <Button
               variant="secondary"
               onClick={() => {

@@ -23,17 +23,19 @@ export default function SceneTransitionConnector({ transition }) {
     <div className="relative pl-6 sm:pl-8">
       {/* Vertical connector line */}
       <div className="pointer-events-none absolute inset-y-0 left-3 flex flex-col items-center sm:left-4">
-        <div className="h-full w-px bg-gradient-to-b from-indigo-500/40 via-cyan-400/50 to-indigo-500/40" />
+        <div className="h-full w-px bg-gradient-to-b from-ocean-400/50 via-sky-400/70 to-ocean-400/50" />
       </div>
 
-      <div className="rounded-xl border border-dashed border-cyan-400/30 bg-studio-900/75 px-4 py-3 text-xs">
+      <div className="rounded-2xl border border-dashed border-ocean-300 bg-surface-card/85 px-4 py-3.5 text-xs shadow-sm transition-colors duration-200 dark:border-ocean-400/35 dark:bg-surface-card/75">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex h-6 w-6 items-center justify-center rounded-full border border-cyan-400/30 bg-cyan-500/10 text-cyan-300">
+            <span className="inline-flex h-6 w-6 items-center justify-center rounded-full border border-ocean-200 bg-ocean-soft text-ocean-accent dark:border-ocean-400/30 dark:bg-ocean-500/15">
               <GitMerge className="h-3.5 w-3.5" />
             </span>
-            <span className="font-semibold text-slate-200">
-              S{transition.from_order_index} <ArrowDown className="inline h-3 w-3 -rotate-90 text-slate-500" /> S{transition.to_order_index}
+            <span className="font-semibold text-ink-primary">
+              S{transition.from_order_index}{' '}
+              <ArrowDown className="inline h-3 w-3 -rotate-90 text-ink-muted" /> S
+              {transition.to_order_index}
             </span>
             <Badge tone={tone}>{transition.transition_label}</Badge>
             <Badge tone="slate">~{transition.recommended_duration_sec}s</Badge>
@@ -43,7 +45,7 @@ export default function SceneTransitionConnector({ transition }) {
             <button
               type="button"
               onClick={() => setShowSteps((v) => !v)}
-              className="inline-flex items-center gap-1 text-[11px] font-medium text-cyan-300 hover:text-cyan-200"
+              className="inline-flex items-center gap-1 text-[11px] font-medium text-ocean-accent transition hover:underline"
             >
               {showSteps ? 'Hide steps' : 'Mixing steps'}
               {showSteps ? <ChevronUp className="h-3 w-3" /> : <ChevronDown className="h-3 w-3" />}
@@ -51,9 +53,9 @@ export default function SceneTransitionConnector({ transition }) {
           )}
         </div>
 
-        <p className="mt-2 leading-relaxed text-slate-300">{transition.description}</p>
+        <p className="mt-2 leading-relaxed text-ink-secondary">{transition.description}</p>
 
-        <div className="mt-2 flex flex-wrap gap-1.5">
+        <div className="mt-2.5 flex flex-wrap gap-1.5">
           {transition.emotion_shift && <Badge tone="violet">{transition.emotion_shift}</Badge>}
           {hasBpm && (
             <Badge tone="cyan">
@@ -67,7 +69,7 @@ export default function SceneTransitionConnector({ transition }) {
             </Badge>
           )}
           {transition.key_relationship && (
-            <Badge tone="indigo">
+            <Badge tone="ocean">
               {transition.key_from} → {transition.key_to} ({transition.key_relationship})
             </Badge>
           )}
@@ -77,14 +79,14 @@ export default function SceneTransitionConnector({ transition }) {
         </div>
 
         {showSteps && transition.mixing_steps?.length > 0 && (
-          <ul className="mt-2.5 list-disc space-y-1 border-t border-studio-700/60 pl-5 pt-2 text-[11px] text-slate-300">
+          <ul className="mt-2.5 list-disc space-y-1 border-t border-line-subtle pl-5 pt-2.5 text-[11px] text-ink-secondary">
             {transition.mixing_steps.map((step, i) => (
               <li key={i}>{step}</li>
             ))}
           </ul>
         )}
 
-        <p className="mt-2 flex items-center gap-1 text-[10px] text-slate-500">
+        <p className="mt-2.5 flex items-center gap-1 text-[10px] text-ink-muted">
           <Info className="h-3 w-3 shrink-0" />
           Transition guidance only — individual scene WAV files are not yet crossfaded together.
         </p>

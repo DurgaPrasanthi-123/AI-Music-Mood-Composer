@@ -39,17 +39,17 @@ export default function ScenePromptForm({ values, onChange, onSubmit, loading })
   };
 
   return (
-    <form onSubmit={handleSubmit} className="studio-card space-y-5 p-6">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 className="text-lg font-semibold text-white">{labels.formHeading}</h2>
-          <p className="text-xs text-slate-400">{labels.formSubheading}</p>
+    <form onSubmit={handleSubmit} className="ocean-card space-y-5 p-5 sm:p-6">
+      <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
+        <div className="space-y-1">
+          <h2 className="text-lg font-semibold text-ink-primary">{labels.formHeading}</h2>
+          <p className="text-xs leading-relaxed text-ink-secondary">{labels.formSubheading}</p>
         </div>
 
         {/* Global Language Selector + Input Method Tabs */}
-        <div className="flex flex-wrap items-center gap-2.5">
-          <div className="inline-flex items-center gap-1.5 rounded-xl border border-studio-700 bg-studio-950 px-2.5 py-1.5">
-            <Globe className="h-3.5 w-3.5 text-cyan-400" aria-hidden="true" />
+        <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center lg:justify-end">
+          <div className="inline-flex w-fit items-center gap-1.5 rounded-xl border border-line-subtle bg-surface-input px-3 py-2 shadow-sm transition-colors duration-200 focus-within:border-ocean-500 focus-within:ring-2 focus-within:ring-ocean-500/20">
+            <Globe className="h-3.5 w-3.5 shrink-0 text-ocean-accent" aria-hidden="true" />
             <label htmlFor="global-language" className="sr-only">
               {labels.languageLabel}
             </label>
@@ -57,10 +57,14 @@ export default function ScenePromptForm({ values, onChange, onSubmit, loading })
               id="global-language"
               value={currentLang}
               onChange={(e) => onChange({ ...values, language: e.target.value })}
-              className="bg-transparent text-xs font-medium text-slate-100 focus:outline-none"
+              className="bg-transparent text-xs font-medium text-ink-primary focus:outline-none"
             >
               {SUPPORTED_LANGUAGES.map((lang) => (
-                <option key={lang.code} value={lang.code} className="bg-studio-900 text-slate-100">
+                <option
+                  key={lang.code}
+                  value={lang.code}
+                  className="bg-surface-card text-ink-primary"
+                >
                   {lang.nativeLabel}
                 </option>
               ))}
@@ -68,53 +72,58 @@ export default function ScenePromptForm({ values, onChange, onSubmit, loading })
           </div>
 
           <div
-            className="inline-flex rounded-xl border border-studio-700 bg-studio-950 p-1 text-xs font-medium"
+            className="flex max-w-full flex-wrap gap-1 rounded-2xl border border-line-subtle bg-surface-card-alt p-1.5 text-xs font-medium sm:inline-flex sm:flex-nowrap sm:overflow-x-auto"
             role="tablist"
             aria-label="Input method"
           >
-          {INPUT_TABS.map(({ id, label, icon: Icon }) => {
-            const active = activeTab === id;
-            return (
-              <button
-                key={id}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => setActiveTab(id)}
-                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 transition ${
-                  active
-                    ? 'bg-gradient-to-r from-indigo-500/30 to-violet-500/20 text-white shadow-sm'
-                    : 'text-slate-400 hover:text-slate-100'
-                }`}
-              >
-                <Icon className="h-3.5 w-3.5" />
-                {label}
-              </button>
-            );
-          })}
+            {INPUT_TABS.map(({ id, label, icon: Icon }) => {
+              const active = activeTab === id;
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setActiveTab(id)}
+                  className={`inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl px-3 py-2 transition-all duration-200 ${
+                    active
+                      ? 'bg-gradient-to-r from-ocean-600 to-ocean-500 text-white shadow-ocean dark:from-ocean-500 dark:to-sky-500'
+                      : 'text-ink-secondary hover:bg-surface-card hover:text-ink-primary'
+                  }`}
+                >
+                  <Icon className="h-3.5 w-3.5 shrink-0" />
+                  <span>{label}</span>
+                </button>
+              );
+            })}
           </div>
         </div>
       </div>
 
       {currentLang !== 'en' && (
-        <p className="rounded-lg border border-cyan-500/20 bg-cyan-500/5 px-3 py-1.5 text-[11px] text-cyan-200">
+        <p className="rounded-xl border border-ocean-200 bg-ocean-soft/60 px-3.5 py-2 text-[11px] font-medium text-ocean-800 dark:border-ocean-400/25 dark:bg-ocean-500/10 dark:text-ocean-200">
           {labels.englishPromptNote}
         </p>
       )}
 
       {/* Tab-Specific Input Panels */}
       {activeTab === 'text' && (
-        <div className="flex flex-wrap gap-2">
-          {QUICK_PRESETS.map((preset) => (
-            <button
-              key={preset.label}
-              type="button"
-              onClick={() => applyPreset(preset)}
-              className="rounded-full border border-studio-600/80 bg-studio-800/80 px-3 py-1 text-xs text-slate-300 transition hover:border-indigo-400/50 hover:bg-indigo-500/15 hover:text-white"
-            >
-              {preset.label}
-            </button>
-          ))}
+        <div className="space-y-2">
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+            Quick Scene Presets
+          </p>
+          <div className="flex flex-wrap gap-2">
+            {QUICK_PRESETS.map((preset) => (
+              <button
+                key={preset.label}
+                type="button"
+                onClick={() => applyPreset(preset)}
+                className="rounded-full border border-line-subtle bg-surface-card-alt px-3.5 py-1.5 text-xs font-medium text-ink-secondary transition-all duration-200 hover:-translate-y-0.5 hover:border-ocean-400/60 hover:bg-ocean-soft/70 hover:text-ocean-800 dark:hover:text-ocean-100"
+              >
+                {preset.label}
+              </button>
+            ))}
+          </div>
         </div>
       )}
 
@@ -130,10 +139,10 @@ export default function ScenePromptForm({ values, onChange, onSubmit, loading })
       {(values.preferred_tempo_bpm != null ||
         values.preferred_intensity != null ||
         (values.preferred_instruments || []).length > 0) && (
-        <div className="flex flex-wrap items-center gap-1.5 text-xs">
-          <span className="text-slate-400">Active hints:</span>
+        <div className="flex flex-wrap items-center gap-1.5 rounded-xl border border-line-subtle bg-surface-card-alt/70 px-3 py-2 text-xs">
+          <span className="font-medium text-ink-muted">Active hints:</span>
           {values.input_source && values.input_source !== 'text' && (
-            <Badge tone="indigo">Source: {values.input_source}</Badge>
+            <Badge tone="ocean">Source: {values.input_source}</Badge>
           )}
           {values.preferred_tempo_bpm != null && (
             <Badge tone="cyan">{values.preferred_tempo_bpm} BPM</Badge>
@@ -157,7 +166,7 @@ export default function ScenePromptForm({ values, onChange, onSubmit, loading })
                 input_source: 'text',
               })
             }
-            className="ml-1 text-[11px] text-slate-400 underline hover:text-white"
+            className="ml-1 text-[11px] font-medium text-ocean-accent underline decoration-ocean-400/50 underline-offset-2 transition hover:text-ocean-700 dark:hover:text-ocean-300"
           >
             Clear hints
           </button>
@@ -167,24 +176,24 @@ export default function ScenePromptForm({ values, onChange, onSubmit, loading })
       {/* Shared Editable Fields */}
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label className="studio-label" htmlFor="scene-title">
+          <label className="ocean-label" htmlFor="scene-title">
             {labels.sceneTitleLabel}
           </label>
           <input
             id="scene-title"
-            className="studio-input"
+            className="ocean-input"
             placeholder="e.g., Rainy Alleyway Opening"
             value={values.scene_title}
             onChange={(e) => onChange({ ...values, scene_title: e.target.value })}
           />
         </div>
         <div>
-          <label className="studio-label" htmlFor="mood-hint">
+          <label className="ocean-label" htmlFor="mood-hint">
             {labels.moodHintLabel}
           </label>
           <input
             id="mood-hint"
-            className="studio-input"
+            className="ocean-input"
             placeholder="e.g., mysterious, bittersweet, uplifting"
             value={values.desired_mood_hint}
             onChange={(e) => onChange({ ...values, desired_mood_hint: e.target.value })}
@@ -193,7 +202,7 @@ export default function ScenePromptForm({ values, onChange, onSubmit, loading })
       </div>
 
       <div>
-        <label className="studio-label" htmlFor="scene-description">
+        <label className="ocean-label" htmlFor="scene-description">
           {labels.descriptionLabel}
         </label>
         <textarea
@@ -201,68 +210,80 @@ export default function ScenePromptForm({ values, onChange, onSubmit, loading })
           rows={4}
           required
           minLength={8}
-          className="studio-input resize-y"
+          className="ocean-input resize-y leading-relaxed"
           placeholder="Example: A lone traveler steps into a misty pine forest at dawn after leaving everything behind, feeling both grief and quiet hope..."
           value={values.description}
           onChange={(e) => onChange({ ...values, description: e.target.value })}
         />
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-4">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <div>
-          <label className="studio-label" htmlFor="num-concepts">
+          <label className="ocean-label" htmlFor="num-concepts">
             Alternative Concepts
           </label>
           <select
             id="num-concepts"
-            className="studio-input"
+            className="ocean-input"
             value={values.num_concepts}
             onChange={(e) => onChange({ ...values, num_concepts: Number(e.target.value) })}
           >
-            <option value={2}>2 concepts</option>
-            <option value={3}>3 concepts</option>
-            <option value={4}>4 concepts</option>
+            <option value={2} className="bg-surface-card text-ink-primary">
+              2 concepts
+            </option>
+            <option value={3} className="bg-surface-card text-ink-primary">
+              3 concepts
+            </option>
+            <option value={4} className="bg-surface-card text-ink-primary">
+              4 concepts
+            </option>
           </select>
         </div>
         <div>
-          <label className="studio-label" htmlFor="duration-sec">
+          <label className="ocean-label" htmlFor="duration-sec">
             Target Duration
           </label>
           <select
             id="duration-sec"
-            className="studio-input"
+            className="ocean-input"
             value={values.duration_sec}
             onChange={(e) => onChange({ ...values, duration_sec: Number(e.target.value) })}
           >
             {DURATION_OPTIONS.map((sec) => (
-              <option key={sec} value={sec}>
+              <option key={sec} value={sec} className="bg-surface-card text-ink-primary">
                 {sec} seconds
               </option>
             ))}
           </select>
         </div>
         <div>
-          <label className="studio-label" htmlFor="vocal-mode">
+          <label className="ocean-label" htmlFor="vocal-mode">
             Vocal Mode
           </label>
           <select
             id="vocal-mode"
-            className="studio-input"
+            className="ocean-input"
             value={values.vocal_mode}
             onChange={(e) => onChange({ ...values, vocal_mode: e.target.value })}
           >
-            <option value="instrumental">Instrumental</option>
-            <option value="hybrid">Hybrid / Wordless Choir</option>
-            <option value="vocal">With Vocals</option>
+            <option value="instrumental" className="bg-surface-card text-ink-primary">
+              Instrumental
+            </option>
+            <option value="hybrid" className="bg-surface-card text-ink-primary">
+              Hybrid / Wordless Choir
+            </option>
+            <option value="vocal" className="bg-surface-card text-ink-primary">
+              With Vocals
+            </option>
           </select>
         </div>
         <div>
-          <label className="studio-label" htmlFor="pref-genre">
+          <label className="ocean-label" htmlFor="pref-genre">
             Preferred Genre
           </label>
           <input
             id="pref-genre"
-            className="studio-input"
+            className="ocean-input"
             placeholder="Optional (e.g., Lo-Fi)"
             value={values.preferred_genre}
             onChange={(e) => onChange({ ...values, preferred_genre: e.target.value })}
@@ -270,11 +291,11 @@ export default function ScenePromptForm({ values, onChange, onSubmit, loading })
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-        <p className="text-xs text-slate-400">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line-subtle pt-4">
+        <p className="text-xs text-ink-muted">
           Analyzed via Groq LLM grounded with FAISS music-theory RAG.
         </p>
-        <Button type="submit" size="lg" loading={loading}>
+        <Button type="submit" size="lg" loading={loading} className="w-full sm:w-auto">
           <Sparkles className="h-4 w-4" />
           {labels.submitButton}
         </Button>

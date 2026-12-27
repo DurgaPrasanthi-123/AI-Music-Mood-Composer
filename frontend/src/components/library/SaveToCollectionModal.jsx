@@ -17,7 +17,7 @@ export default function SaveToCollectionModal({ open, track, collections, onClos
     <Modal open={open} title={`Organize "${track?.title || 'Track'}"`} onClose={onClose}>
       <div className="space-y-4">
         {collections.length === 0 ? (
-          <p className="text-sm text-slate-400">
+          <p className="text-sm text-ink-secondary">
             Create a collection folder in the sidebar first to organize tracks.
           </p>
         ) : (
@@ -25,13 +25,13 @@ export default function SaveToCollectionModal({ open, track, collections, onClos
             {collections.map((col) => (
               <label
                 key={col.id}
-                className="flex cursor-pointer items-center gap-3 rounded-xl border border-studio-700 bg-studio-950/80 px-3 py-2.5 text-sm text-slate-200 hover:border-indigo-400/40"
+                className="flex cursor-pointer items-center gap-3 rounded-xl border border-line-subtle bg-surface-card-alt px-3.5 py-2.5 text-sm font-medium text-ink-primary transition hover:border-ocean-400/60"
               >
                 <input
                   type="checkbox"
                   checked={selectedIds.includes(col.id)}
                   onChange={() => toggle(col.id)}
-                  className="h-4 w-4 rounded border-studio-600 accent-indigo-500"
+                  className="h-4 w-4 rounded border-line accent-ocean-600 dark:accent-ocean-400"
                 />
                 <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: col.color }} />
                 <span>{col.name}</span>
@@ -39,7 +39,7 @@ export default function SaveToCollectionModal({ open, track, collections, onClos
             ))}
           </div>
         )}
-        <div className="flex justify-end gap-2">
+        <div className="flex justify-end gap-2 border-t border-line-subtle pt-3">
           <Button variant="secondary" onClick={onClose}>
             Cancel
           </Button>

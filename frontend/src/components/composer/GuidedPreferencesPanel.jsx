@@ -49,10 +49,10 @@ export default function GuidedPreferencesPanel({ values, onChange }) {
   };
 
   return (
-    <div className="space-y-5 rounded-xl border border-studio-700/80 bg-studio-950/60 p-4">
+    <div className="space-y-5 rounded-2xl border border-line-subtle bg-surface-card-alt/75 p-4 transition-colors duration-200 sm:p-5">
       {/* Genres */}
       <div className="space-y-2">
-        <label className="studio-label mb-0">{labels.genreLabel}</label>
+        <label className="ocean-label mb-0">{labels.genreLabel}</label>
         <div className="flex flex-wrap gap-2">
           {GENRE_OPTIONS.map((g) => {
             const active = genre === g;
@@ -60,11 +60,12 @@ export default function GuidedPreferencesPanel({ values, onChange }) {
               <button
                 key={g}
                 type="button"
+                aria-pressed={active}
                 onClick={() => setGenre((prev) => (prev === g ? '' : g))}
-                className={`rounded-full border px-3 py-1.5 text-xs font-medium transition ${
+                className={`rounded-full border px-3.5 py-1.5 text-xs font-medium transition-all duration-200 ${
                   active
-                    ? 'border-violet-400 bg-violet-500/25 text-white'
-                    : 'border-studio-600/80 bg-studio-800/80 text-slate-300 hover:border-violet-400/50 hover:text-white'
+                    ? 'border-ocean-500 bg-gradient-to-r from-ocean-600 to-ocean-500 text-white shadow-ocean dark:border-ocean-300/40 dark:from-ocean-500 dark:to-sky-500'
+                    : 'border-line-subtle bg-surface-card text-ink-secondary hover:border-ocean-400/60 hover:bg-ocean-soft/50 hover:text-ink-primary'
                 }`}
               >
                 {g}
@@ -77,7 +78,7 @@ export default function GuidedPreferencesPanel({ values, onChange }) {
       {/* Instruments */}
       <div className="space-y-2">
         <div className="flex items-center justify-between">
-          <label className="studio-label mb-0">{labels.instrumentsLabel}</label>
+          <label className="ocean-label mb-0">{labels.instrumentsLabel}</label>
           {instruments.length > 0 && (
             <Badge tone="emerald">{instruments.length} selected</Badge>
           )}
@@ -89,11 +90,12 @@ export default function GuidedPreferencesPanel({ values, onChange }) {
               <button
                 key={inst}
                 type="button"
+                aria-pressed={active}
                 onClick={() => toggleInstrument(inst)}
-                className={`rounded-full border px-3 py-1.5 text-xs font-medium transition ${
+                className={`rounded-full border px-3.5 py-1.5 text-xs font-medium transition-all duration-200 ${
                   active
-                    ? 'border-emerald-400 bg-emerald-500/20 text-emerald-100'
-                    : 'border-studio-700 bg-studio-900 text-slate-300 hover:border-emerald-400/40 hover:text-white'
+                    ? 'border-emerald-400 bg-emerald-50 text-emerald-800 shadow-sm dark:border-emerald-400/60 dark:bg-emerald-500/20 dark:text-emerald-100'
+                    : 'border-line-subtle bg-surface-card text-ink-secondary hover:border-emerald-400/50 hover:text-ink-primary'
                 }`}
               >
                 {inst}
@@ -106,10 +108,12 @@ export default function GuidedPreferencesPanel({ values, onChange }) {
       {/* Tempo Bands + Exact BPM */}
       <div className="space-y-2.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <label className="studio-label mb-0" htmlFor="guided-tempo">
+          <label className="ocean-label mb-0" htmlFor="guided-tempo">
             {labels.tempoLabel}
           </label>
-          <span className="font-mono text-xs font-semibold text-cyan-300">{tempoBpm} BPM</span>
+          <span className="rounded-full bg-surface-card px-2.5 py-0.5 font-mono text-xs font-semibold text-ocean-accent ring-1 ring-line-subtle">
+            {tempoBpm} BPM
+          </span>
         </div>
         <div className="flex flex-wrap gap-2">
           {TEMPO_BANDS.map((band) => (
@@ -117,9 +121,9 @@ export default function GuidedPreferencesPanel({ values, onChange }) {
               key={band.id}
               type="button"
               onClick={() => setTempoBpm(band.defaultBpm)}
-              className="rounded-lg border border-studio-600 bg-studio-800/80 px-2.5 py-1 text-[11px] text-slate-300 transition hover:border-cyan-400/50 hover:text-white"
+              className="rounded-xl border border-line-subtle bg-surface-card px-2.5 py-1.5 text-[11px] text-ink-secondary transition hover:border-ocean-400/60 hover:bg-ocean-soft/50 hover:text-ink-primary"
             >
-              <strong>{band.label}:</strong> {band.range}
+              <strong className="text-ink-primary">{band.label}:</strong> {band.range}
             </button>
           ))}
         </div>
@@ -131,18 +135,18 @@ export default function GuidedPreferencesPanel({ values, onChange }) {
           step={1}
           value={tempoBpm}
           onChange={(e) => setTempoBpm(Number(e.target.value))}
-          className="h-2 w-full cursor-pointer appearance-none rounded-full bg-studio-700 accent-cyan-400"
+          className="ocean-slider w-full"
         />
       </div>
 
       {/* Intensity & Duration */}
       <div className="grid gap-4 sm:grid-cols-2">
-        <div className="space-y-1.5">
+        <div className="space-y-2">
           <div className="flex items-center justify-between text-xs">
-            <label className="studio-label mb-0" htmlFor="guided-intensity">
+            <label className="ocean-label mb-0" htmlFor="guided-intensity">
               Intensity
             </label>
-            <span className="font-semibold text-amber-300">
+            <span className="rounded-full bg-surface-card px-2.5 py-0.5 font-semibold text-ocean-accent ring-1 ring-line-subtle">
               {intensity}/10 ({intensityLabel(intensity)})
             </span>
           </div>
@@ -154,21 +158,21 @@ export default function GuidedPreferencesPanel({ values, onChange }) {
             step={1}
             value={intensity}
             onChange={(e) => setIntensity(Number(e.target.value))}
-            className="h-2 w-full cursor-pointer appearance-none rounded-full bg-studio-700 accent-amber-400"
+            className="ocean-slider w-full"
           />
         </div>
         <div>
-          <label className="studio-label" htmlFor="guided-duration">
+          <label className="ocean-label" htmlFor="guided-duration">
             Target Duration
           </label>
           <select
             id="guided-duration"
-            className="studio-input"
+            className="ocean-input"
             value={durationSec}
             onChange={(e) => setDurationSec(Number(e.target.value))}
           >
             {DURATION_OPTIONS.map((sec) => (
-              <option key={sec} value={sec}>
+              <option key={sec} value={sec} className="bg-surface-card text-ink-primary">
                 {sec} seconds
               </option>
             ))}
@@ -178,20 +182,20 @@ export default function GuidedPreferencesPanel({ values, onChange }) {
 
       {/* Optional context note */}
       <div>
-        <label className="studio-label" htmlFor="guided-note">
+        <label className="ocean-label" htmlFor="guided-note">
           Optional Scene Note (to combine with preferences)
         </label>
         <input
           id="guided-note"
-          className="studio-input"
+          className="ocean-input"
           placeholder="e.g., Opening scene of a quiet coastal documentary..."
           value={customNote}
           onChange={(e) => setCustomNote(e.target.value)}
         />
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-        <p className="text-[11px] text-slate-400">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line-subtle pt-3">
+        <p className="text-[11px] text-ink-muted">
           Populates the shared description and musical preference fields for review.
         </p>
         <Button variant="cyan" size="sm" onClick={handleApply}>

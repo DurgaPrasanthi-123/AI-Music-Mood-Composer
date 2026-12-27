@@ -212,19 +212,23 @@ export default function SoundtrackBuilderCard({
   };
 
   return (
-    <div className="studio-card space-y-5 border-indigo-400/30 p-5">
+    <div className="ocean-card space-y-5 border-ocean-200 p-5 dark:border-ocean-400/25 sm:p-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <Disc3 className="h-5 w-5 text-indigo-400" />
-            <h3 className="text-base font-semibold text-white">Complete Soundtrack Builder</h3>
-            <Badge tone="cyan">~{formatDuration(estimatedTotalSec)} est.</Badge>
+            <span className="flex h-8 w-8 items-center justify-center rounded-xl border border-ocean-200 bg-ocean-soft text-ocean-accent dark:border-ocean-400/30 dark:bg-ocean-500/15">
+              <Disc3 className="h-4 w-4" />
+            </span>
+            <h3 className="text-base font-semibold text-ink-primary">
+              Complete Soundtrack Builder
+            </h3>
+            <Badge tone="ocean">~{formatDuration(estimatedTotalSec)} est.</Badge>
             {hasUnsavedChanges && <Badge tone="amber">Unsaved settings</Badge>}
             {!hasUnsavedChanges && changedSinceRender && (
               <Badge tone="violet">Changed since last render</Badge>
             )}
           </div>
-          <p className="mt-1 text-xs text-slate-400">
+          <p className="mt-1.5 text-xs text-ink-secondary">
             Adjust per-scene volume (0%–150%) and manual transitions, then combine. Original scene WAV files are never modified.
           </p>
         </div>
@@ -236,12 +240,12 @@ export default function SoundtrackBuilderCard({
       {/* Soundtrack Title & Primary Actions */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
         <div className="flex-1">
-          <label className="studio-label" htmlFor="soundtrack-title">
+          <label className="ocean-label" htmlFor="soundtrack-title">
             Soundtrack Title
           </label>
           <input
             id="soundtrack-title"
-            className="studio-input"
+            className="ocean-input"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             placeholder="Project Complete Soundtrack"
@@ -273,15 +277,15 @@ export default function SoundtrackBuilderCard({
       </div>
 
       {saveFeedback && (
-        <p className="flex items-center gap-1.5 text-xs text-emerald-300">
+        <p className="flex items-center gap-1.5 text-xs font-medium text-emerald-700 dark:text-emerald-300">
           <CheckCircle2 className="h-3.5 w-3.5" /> {saveFeedback}
         </p>
       )}
 
       {/* Missing Audio Warning */}
       {missingScenes.length > 0 && (
-        <div className="flex items-start gap-2 rounded-xl border border-amber-500/30 bg-amber-500/10 px-3.5 py-2.5 text-xs text-amber-200">
-          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
+        <div className="flex items-start gap-2.5 rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-xs text-amber-900 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-200">
+          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
           <div>
             <p className="font-semibold">Selected audio required for every scene before combining:</p>
             <p className="mt-0.5">
@@ -292,7 +296,7 @@ export default function SoundtrackBuilderCard({
       )}
 
       {scenes.length < 2 && (
-        <p className="text-xs text-slate-400">Add at least 2 scenes to stitch a complete soundtrack.</p>
+        <p className="text-xs text-ink-muted">Add at least 2 scenes to stitch a complete soundtrack.</p>
       )}
 
       {/* Ordered Scenes with Volume Sliders & Manual Transition Controls */}
@@ -306,17 +310,19 @@ export default function SoundtrackBuilderCard({
 
           return (
             <div key={scene.id} className="space-y-2">
-              <div className="rounded-xl border border-studio-700/70 bg-studio-950/75 px-3.5 py-3 text-xs">
+              <div className="rounded-xl border border-line-subtle bg-surface-card-alt/80 px-3.5 py-3 text-xs">
                 <div className="flex flex-wrap items-center gap-3">
-                  <Badge tone="indigo">S{scene.order_index}</Badge>
+                  <Badge tone="ocean">S{scene.order_index}</Badge>
                   <div className="min-w-0 flex-1">
-                    <p className="truncate font-semibold text-white">{scene.title}</p>
+                    <p className="truncate font-semibold text-ink-primary">{scene.title}</p>
                     {track ? (
-                      <p className="truncate text-[11px] text-emerald-300">
+                      <p className="truncate text-[11px] font-medium text-emerald-700 dark:text-emerald-300">
                         {track.title} • {track.metadata?.duration_sec}s • {track.metadata?.bpm} BPM
                       </p>
                     ) : (
-                      <p className="text-[11px] text-amber-300">No audio selected yet</p>
+                      <p className="text-[11px] font-medium text-amber-700 dark:text-amber-300">
+                        No audio selected yet
+                      </p>
                     )}
                   </div>
 
@@ -326,12 +332,12 @@ export default function SoundtrackBuilderCard({
                       type="button"
                       onClick={() => setSceneVolume(scene.id, vol === 0 ? 100 : 0)}
                       title={vol === 0 ? 'Unmute scene (100%)' : 'Mute scene (0%)'}
-                      className="rounded p-1 text-slate-400 hover:bg-studio-800 hover:text-white"
+                      className="rounded-lg p-1 text-ink-secondary transition hover:bg-ocean-soft/60 hover:text-ink-primary"
                     >
                       {vol === 0 ? (
-                        <VolumeX className="h-3.5 w-3.5 text-rose-400" />
+                        <VolumeX className="h-3.5 w-3.5 text-rose-600 dark:text-rose-400" />
                       ) : (
-                        <Volume2 className="h-3.5 w-3.5 text-cyan-400" />
+                        <Volume2 className="h-3.5 w-3.5 text-ocean-accent" />
                       )}
                     </button>
                     <input
@@ -342,9 +348,9 @@ export default function SoundtrackBuilderCard({
                       value={vol}
                       onChange={(e) => setSceneVolume(scene.id, Number(e.target.value))}
                       aria-label={`Volume for Scene ${scene.order_index} (${scene.title})`}
-                      className="h-1.5 w-28 cursor-pointer appearance-none rounded-full bg-studio-700 accent-cyan-400 sm:w-32"
+                      className="ocean-slider h-1.5 flex-1 sm:w-32 sm:flex-none"
                     />
-                    <span className="w-10 text-right font-mono text-[11px] tabular-nums text-slate-200">
+                    <span className="w-10 text-right font-mono text-[11px] font-semibold tabular-nums text-ink-primary">
                       {vol}%
                     </span>
                     {vol !== 100 && (
@@ -352,7 +358,7 @@ export default function SoundtrackBuilderCard({
                         type="button"
                         onClick={() => setSceneVolume(scene.id, 100)}
                         title="Reset volume to 100%"
-                        className="rounded p-1 text-slate-500 hover:bg-studio-800 hover:text-white"
+                        className="rounded-lg p-1 text-ink-muted transition hover:bg-ocean-soft/60 hover:text-ink-primary"
                       >
                         <RotateCcw className="h-3 w-3" />
                       </button>
@@ -364,7 +370,7 @@ export default function SoundtrackBuilderCard({
                       type="button"
                       onClick={() => playTrack(track)}
                       aria-label={isScenePlaying ? `Pause ${track.title}` : `Preview ${track.title}`}
-                      className="inline-flex items-center gap-1 rounded-lg border border-studio-600 bg-studio-800 px-2.5 py-1 text-[11px] font-medium text-slate-200 hover:border-indigo-400/50 hover:text-white"
+                      className="inline-flex items-center gap-1 rounded-lg border border-line bg-surface-card px-2.5 py-1.5 text-[11px] font-medium text-ink-primary shadow-sm transition hover:border-ocean-400/60 hover:text-ocean-accent"
                     >
                       {isScenePlaying ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3" />}
                       {isScenePlaying ? 'Pause' : 'Preview'}
@@ -375,9 +381,9 @@ export default function SoundtrackBuilderCard({
 
               {/* Manual Transition Editor */}
               {nextScene && trInfo && (
-                <div className="flex flex-wrap items-center gap-2 rounded-lg border border-dashed border-cyan-400/25 bg-studio-900/60 px-3 py-2 text-[11px]">
-                  <GitMerge className="h-3.5 w-3.5 shrink-0 text-cyan-400" />
-                  <span className="font-medium text-slate-300">
+                <div className="flex flex-wrap items-center gap-2 rounded-xl border border-dashed border-ocean-300 bg-ocean-soft/30 px-3 py-2 text-[11px] dark:border-ocean-400/30 dark:bg-ocean-500/5">
+                  <GitMerge className="h-3.5 w-3.5 shrink-0 text-ocean-accent" />
+                  <span className="font-semibold text-ink-primary">
                     S{scene.order_index}→S{nextScene.order_index}
                   </span>
                   <select
@@ -386,10 +392,14 @@ export default function SoundtrackBuilderCard({
                       updatePairOverride(scene, nextScene, { transition_type: e.target.value })
                     }
                     aria-label={`Transition type between Scene ${scene.order_index} and Scene ${nextScene.order_index}`}
-                    className="rounded-md border border-studio-600 bg-studio-950 px-2 py-1 text-[11px] text-slate-100 focus:border-cyan-400 focus:outline-none"
+                    className="rounded-lg border border-line bg-surface-card px-2 py-1 text-[11px] text-ink-primary focus:border-ocean-500 focus:outline-none"
                   >
                     {TRANSITION_OPTIONS.map((opt) => (
-                      <option key={opt.value} value={opt.value}>
+                      <option
+                        key={opt.value}
+                        value={opt.value}
+                        className="bg-surface-card text-ink-primary"
+                      >
                         {opt.label}
                       </option>
                     ))}
@@ -404,17 +414,19 @@ export default function SoundtrackBuilderCard({
                       updatePairOverride(scene, nextScene, { duration_sec: Number(e.target.value) })
                     }
                     aria-label={`Transition duration between Scene ${scene.order_index} and Scene ${nextScene.order_index}`}
-                    className="h-1.5 w-24 cursor-pointer appearance-none rounded-full bg-studio-700 accent-indigo-400"
+                    className="ocean-slider h-1.5 w-24"
                   />
-                  <span className="font-mono tabular-nums text-cyan-200">{trInfo.activeDur.toFixed(1)}s</span>
-                  <span className="text-slate-500">
+                  <span className="font-mono font-semibold tabular-nums text-ocean-accent">
+                    {trInfo.activeDur.toFixed(1)}s
+                  </span>
+                  <span className="text-ink-muted">
                     (rec: {trInfo.recLabel} {trInfo.recDur}s)
                   </span>
                   {trInfo.isCustom && (
                     <button
                       type="button"
                       onClick={() => restoreRecommended(trInfo.pairKey)}
-                      className="ml-auto inline-flex items-center gap-1 rounded-md border border-studio-600 bg-studio-800 px-2 py-0.5 text-[10px] font-medium text-indigo-200 hover:bg-studio-700"
+                      className="ml-auto inline-flex items-center gap-1 rounded-lg border border-line bg-surface-card px-2 py-0.5 text-[10px] font-medium text-ocean-accent transition hover:bg-ocean-soft/60"
                     >
                       <RotateCcw className="h-3 w-3" />
                       Restore recommended
@@ -428,35 +440,39 @@ export default function SoundtrackBuilderCard({
       </div>
 
       {/* Review Summary Strip */}
-      <div className="rounded-xl border border-studio-700/70 bg-studio-950/60 px-3.5 py-2.5 text-[11px] text-slate-300">
-        <span className="font-semibold text-slate-200">Mix Summary: </span>
+      <div className="rounded-xl border border-line-subtle bg-surface-card-alt/65 px-3.5 py-2.5 text-[11px] text-ink-secondary">
+        <span className="font-semibold text-ink-primary">Mix Summary: </span>
         {scenes.map((s, i) => (
           <span key={s.id}>
             {i > 0 && ' · '}S{s.order_index}: {getSceneVolume(s.id)}%
           </span>
         ))}
-        <span className="text-slate-500"> · Est. final length: {formatDuration(estimatedTotalSec)}</span>
+        <span className="text-ink-muted"> · Est. final length: {formatDuration(estimatedTotalSec)}</span>
       </div>
 
       {/* Final Combined Soundtrack Player & Download */}
       {fs && (
-        <div className="space-y-3 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4">
+        <div className="space-y-3 rounded-2xl border border-emerald-200 bg-emerald-50/80 p-4 dark:border-emerald-500/30 dark:bg-emerald-500/10">
           <div className="flex flex-wrap items-center gap-3">
             <button
               type="button"
               onClick={() => playTrack(fsPlayerTrack)}
               aria-label={isFinalPlaying ? 'Pause final soundtrack' : 'Play final soundtrack'}
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 text-white shadow-lg shadow-emerald-500/20 transition hover:scale-105"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-r from-emerald-500 to-ocean-500 text-white shadow-ocean transition hover:scale-105"
             >
-              {isFinalPlaying ? <Pause className="h-5 w-5" /> : <Play className="ml-0.5 h-5 w-5" />}
+              {isFinalPlaying ? (
+                <Pause className="h-5 w-5 fill-current" />
+              ) : (
+                <Play className="ml-0.5 h-5 w-5 fill-current" />
+              )}
             </button>
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2">
-                <p className="truncate text-sm font-semibold text-white">{fs.title}</p>
+                <p className="truncate text-sm font-semibold text-ink-primary">{fs.title}</p>
                 <Badge tone="emerald">Final Soundtrack</Badge>
               </div>
-              <p className="text-xs text-slate-300">
-                Actual duration: <strong>{formatDuration(fs.duration_sec)}</strong> ({fs.duration_sec}s) •{' '}
+              <p className="text-xs text-ink-secondary">
+                Actual duration: <strong className="text-ink-primary">{formatDuration(fs.duration_sec)}</strong> ({fs.duration_sec}s) •{' '}
                 {fs.scene_count} scenes • {(fs.file_size_bytes / 1024 / 1024).toFixed(2)} MB WAV • Saved in GridFS &amp; Library
               </p>
             </div>
@@ -464,7 +480,7 @@ export default function SoundtrackBuilderCard({
               <a
                 href={resolveBackendUrl(fs.download_url)}
                 download
-                className="inline-flex items-center gap-1.5 rounded-xl border border-cyan-400/40 bg-studio-900 px-3.5 py-2 text-xs font-semibold text-cyan-200 transition hover:bg-studio-800"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-ocean-300 bg-surface-card px-3.5 py-2 text-xs font-semibold text-ocean-accent shadow-sm transition hover:bg-ocean-soft/60 dark:border-ocean-400/40"
               >
                 <Download className="h-4 w-4" />
                 Download WAV
@@ -473,7 +489,7 @@ export default function SoundtrackBuilderCard({
           </div>
 
           {fs.applied_transitions?.length > 0 && (
-            <div className="flex flex-wrap gap-1.5 border-t border-emerald-500/20 pt-2.5 text-[11px]">
+            <div className="flex flex-wrap gap-1.5 border-t border-emerald-200 pt-2.5 text-[11px] dark:border-emerald-500/20">
               {fs.applied_transitions.map((t, idx) => (
                 <Badge key={idx} tone={t.was_clamped ? 'amber' : 'cyan'}>
                   S{t.from_order_index}→S{t.to_order_index}: {t.transition_label}
@@ -487,7 +503,7 @@ export default function SoundtrackBuilderCard({
           )}
 
           {fs.included_scenes?.length > 0 && (
-            <div className="flex flex-wrap gap-1.5 text-[11px] text-slate-300">
+            <div className="flex flex-wrap gap-1.5 text-[11px]">
               {fs.included_scenes.map((sc) => (
                 <Badge key={sc.scene_id} tone="slate">
                   S{sc.order_index} vol: {sc.volume_pct ?? 100}%
