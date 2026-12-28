@@ -34,6 +34,12 @@ class Settings(BaseSettings):
     JWT_EXPIRE_MINUTES: int = 1440
     AUDIO_URL_TOKEN_EXPIRE_MINUTES: int = 60
     DEMO_MODE_ENABLED: bool = True
+    # Prometheus Metrics Authentication
+
+    # Prometheus Metrics Authentication
+    METRICS_USERNAME: str = ""
+    METRICS_PASSWORD: str = ""
+
 
     # Groq Cloud API
     GROQ_API_KEY: str = ""

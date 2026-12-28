@@ -5,7 +5,12 @@ messages are ever emitted as Prometheus labels.
 """
 
 from __future__ import annotations
+import secrets
 
+from fastapi import Depends, HTTPException, status
+from fastapi.security import HTTPBasic, HTTPBasicCredentials
+
+from app.core.config import get_settings
 import logging
 import threading
 import time
@@ -325,12 +330,44 @@ class PrometheusMiddleware(BaseHTTPMiddleware):
                     status_code=status_str,
                 ).inc()
 
+metrics_basic_auth = HTTPBasic(auto_error=False)
+
+
+def verify_metrics_credentials(
+    credentials: Optional[HTTPBasicCredentials] = Depends(metrics_basic_auth),
+) -> None:
+    settings = get_settings()
+
+    if not settings.METRICS_USERNAME or not settings.METRICS_PASSWORD:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Metrics authentication is not configured",
+        )
+
+    if credentials is None or not (
+        secrets.compare_digest(
+            credentials.username, settings.METRICS_USERNAME
+        )
+        and secrets.compare_digest(
+            credentials.password, settings.METRICS_PASSWORD
+        )
+    ):
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Invalid metrics credentials",
+            headers={"WWW-Authenticate": "Basic"},
+        )
 
 def register_metrics(app: FastAPI) -> None:
     """Attach Prometheus middleware and expose the /metrics scrape endpoint."""
     app.add_middleware(PrometheusMiddleware)
 
     @app.get("/metrics", include_in_schema=False, tags=["Monitoring"])
-    async def metrics_endpoint() -> Response:
+    async def metrics_endpoint(
+        _: None = Depends(verify_metrics_credentials),
+    ) -> Response:
         update_system_metrics()
-        return Response(content=generate_latest(), media_type=CONTENT_TYPE_LATEST)
+        return Response(
+            content=generate_latest(),
+            media_type=CONTENT_TYPE_LATEST,
+        )
