@@ -1,0 +1,19 @@
+global:
+  scrape_interval: 10s
+  evaluation_interval: 10s
+
+scrape_configs:
+  - job_name: "ai-music-composer-backend"
+    metrics_path: /metrics
+    static_configs:
+      # Scrapes FastAPI running locally on port 8000 (Docker Desktop host gateway).
+      # If running the backend inside Docker Compose (`docker compose --profile full up`),
+      # switch this target to "backend:8000" or add a second target.
+      - targets: ["host.docker.internal:8000"]
+        labels:
+          service: "ai-music-composer-api"
+          env: "local"
+
+  - job_name: "prometheus"
+    static_configs:
+      - targets: ["localhost:9090"]

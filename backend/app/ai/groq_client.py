@@ -2,12 +2,14 @@
 
 import asyncio
 import logging
+import time
 from typing import Tuple
 
 from groq import AsyncGroq
 
 from app.core.config import get_settings
 from app.core.exceptions import ExternalServiceError
+from app.core.metrics import record_llm_call
 
 logger = logging.getLogger(__name__)
 
@@ -55,6 +57,8 @@ class GroqLLMClient:
 
         last_err: Exception | None = None
         for attempt in range(2):
+            tier = "fast" if model == settings.GROQ_MODEL_FAST else "primary"
+            start = time.perf_counter()
             try:
                 response = await client.chat.completions.create(
                     model=model,
@@ -66,12 +70,35 @@ class GroqLLMClient:
                     max_tokens=max_tokens,
                     response_format={"type": "json_object"},
                 )
+                duration = time.perf_counter() - start
                 content = response.choices[0].message.content or ""
                 if not content.strip():
                     raise ValueError("Empty response from Groq LLM.")
+
+                usage = getattr(response, "usage", None)
+                prompt_tokens = getattr(usage, "prompt_tokens", None) if usage is not None else None
+                completion_tokens = (
+                    getattr(usage, "completion_tokens", None) if usage is not None else None
+                )
+                total_tokens = getattr(usage, "total_tokens", None) if usage is not None else None
+                record_llm_call(
+                    model=model,
+                    tier=tier,
+                    status="success",
+                    duration_sec=duration,
+                    prompt_tokens=prompt_tokens,
+                    completion_tokens=completion_tokens,
+                    total_tokens=total_tokens,
+                )
                 return content, model
             except Exception as exc:
                 last_err = exc
+                record_llm_call(
+                    model=model,
+                    tier=tier,
+                    status="failure",
+                    duration_sec=time.perf_counter() - start,
+                )
                 logger.warning("Groq call attempt %d failed (%s): %s", attempt + 1, model, exc.__class__.__name__)
                 if attempt == 0:
                     await asyncio.sleep(1.0)

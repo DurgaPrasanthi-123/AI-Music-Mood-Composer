@@ -11,6 +11,7 @@ from app.core.config import get_settings
 from app.core.database import db_manager
 from app.core.exceptions import register_exception_handlers
 from app.core.logging_config import setup_logging
+from app.core.metrics import register_metrics
 from app.rag.retriever import rag_retriever
 
 logger = logging.getLogger(__name__)
@@ -48,6 +49,7 @@ def create_app() -> FastAPI:
     )
 
     register_exception_handlers(app)
+    register_metrics(app)
     app.include_router(api_router, prefix=settings.API_V1_PREFIX)
 
     @app.get("/", tags=["Root"])

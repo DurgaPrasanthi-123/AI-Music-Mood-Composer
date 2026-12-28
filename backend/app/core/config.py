@@ -43,6 +43,7 @@ class Settings(BaseSettings):
 
     # RAG Settings
     EMBEDDING_MODEL: str = "all-MiniLM-L6-v2"
+    RAG_USE_FAISS: bool = True
     RAG_TOP_K: int = 12
     RAG_MIN_SCORE: float = 0.25
     FAISS_INDEX_PATH: str = "data/faiss_index/music_kb.index"

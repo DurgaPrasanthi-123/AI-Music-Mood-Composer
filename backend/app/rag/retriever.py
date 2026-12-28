@@ -4,11 +4,13 @@ import asyncio
 import logging
 import math
 import re
+import time
 from collections import Counter, defaultdict
 from typing import Any, Dict, List, Tuple
 
 from app.core.config import get_settings
 from app.core.languages import has_non_latin_script, normalize_language
+from app.core.metrics import record_rag_retrieval
 from app.rag.embedder import EmbeddingEngine
 from app.rag.kb_loader import load_knowledge_base
 from app.rag.vector_store import FaissVectorStore
@@ -111,8 +113,13 @@ class MusicRAGRetriever:
         settings = get_settings()
         self.kb_records = load_knowledge_base(settings.KB_DIR)
 
-        index_ok = self.store.load()
-        embed_ok = self.embedder.load() if index_ok else False
+        if settings.RAG_USE_FAISS:
+            index_ok = self.store.load()
+            embed_ok = self.embedder.load() if index_ok else False
+        else:
+            index_ok = False
+            embed_ok = False
+            logger.info("FAISS disabled by configuration. Using lexical RAG fallback.")
 
         if index_ok and embed_ok:
             self.mode = "faiss"
@@ -153,37 +160,59 @@ class MusicRAGRetriever:
     def retrieve_sync(self, query: str) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
         """Return (selected_records_for_prompt, reference_metadata_for_db)."""
         settings = get_settings()
-        if self.mode == "faiss":
-            q_vec = self.embedder.encode([query])
-            raw_hits = self.store.search(q_vec[0], top_k=settings.RAG_TOP_K)
-            selected = self._select_balanced(raw_hits, min_score=settings.RAG_MIN_SCORE)
-        elif self.kb_records:
-            scored = [(rec, _lexical_similarity(query, rec)) for rec in self.kb_records]
-            selected = self._select_balanced(scored, min_score=0.08)
-        else:
-            selected = []
+        start = time.perf_counter()
+        mode = self.mode
+        try:
+            if self.mode == "faiss":
+                q_vec = self.embedder.encode([query])
+                raw_hits = self.store.search(q_vec[0], top_k=settings.RAG_TOP_K)
+                selected = self._select_balanced(raw_hits, min_score=settings.RAG_MIN_SCORE)
+            elif self.kb_records:
+                scored = [(rec, _lexical_similarity(query, rec)) for rec in self.kb_records]
+                selected = self._select_balanced(scored, min_score=0.08)
+            else:
+                selected = []
 
-        context_docs: List[Dict[str, Any]] = []
-        refs: List[Dict[str, Any]] = []
-        for rec, score in selected:
-            context_docs.append(
-                {
-                    "id": rec["id"],
-                    "category": rec["category"],
-                    "title": rec["title"],
-                    "content": rec["content"],
-                    "score": round(float(score), 4),
-                }
+            context_docs: List[Dict[str, Any]] = []
+            refs: List[Dict[str, Any]] = []
+            for rec, score in selected:
+                context_docs.append(
+                    {
+                        "id": rec["id"],
+                        "category": rec["category"],
+                        "title": rec["title"],
+                        "content": rec["content"],
+                        "score": round(float(score), 4),
+                    }
+                )
+                refs.append(
+                    {
+                        "kb_id": rec["id"],
+                        "category": rec["category"],
+                        "title": rec["title"],
+                        "score": round(float(score), 4),
+                    }
+                )
+
+            duration = time.perf_counter() - start
+            mean_score = (
+                sum(float(score) for _, score in selected) / len(selected) if selected else None
             )
-            refs.append(
-                {
-                    "kb_id": rec["id"],
-                    "category": rec["category"],
-                    "title": rec["title"],
-                    "score": round(float(score), 4),
-                }
+            record_rag_retrieval(
+                mode=mode,
+                status="success",
+                duration_sec=duration,
+                num_docs=len(selected),
+                mean_score=mean_score,
             )
-        return context_docs, refs
+            return context_docs, refs
+        except Exception:
+            record_rag_retrieval(
+                mode=mode,
+                status="failure",
+                duration_sec=time.perf_counter() - start,
+            )
+            raise
 
     async def retrieve(self, query: str) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
         """Run embedding/search in a worker thread so FastAPI's event loop stays unblocked."""
